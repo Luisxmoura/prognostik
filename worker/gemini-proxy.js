@@ -1,12 +1,16 @@
 // Cloudflare Worker — Consultor IA gratuito sem expor chaves no GitHub Pages
 // Suporta dois motores automaticamente:
 //   1) Se env.GEMINI_API_KEY existir como Secret -> usa Gemini 2.5 Flash
-//   2) Caso contrário -> usa Cloudflare Workers AI (env.AI): Google Gemma 4 26B A4B (fallback Llama 3.1 8B Fast)
+//   2) Caso contrário -> usa Cloudflare Workers AI (env.AI): Google Gemma 4 26B A4B (thinking off) -> Llama 3.3 70B FP8 -> Llama 3.1 8B Fast
 
 const GEMINI_MODEL = 'gemini-2.5-flash';
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
-const WORKERS_AI_MODELS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/meta/llama-3.1-8b-instruct-fast'];
-const MAX_BODY_BYTES = 24000;
+const WORKERS_AI_MODELS = [
+  '@cf/google/gemma-4-26b-a4b-it',
+  '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+  '@cf/meta/llama-3.1-8b-instruct-fast',
+];
+const MAX_BODY_BYTES = 48000;
 const RATE_LIMIT_MAX = 20;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 
@@ -70,10 +74,10 @@ function checkRateLimit(ip) {
 function sanitizeContents(rawContents) {
   if (!Array.isArray(rawContents)) return [];
   return rawContents
-    .slice(-8)
+    .slice(-10)
     .map((m) => {
       const role = m?.role === 'model' ? 'model' : 'user';
-      const txt = String(m?.parts?.[0]?.text ?? m?.text ?? '').slice(0, 1500).trim();
+      const txt = String(m?.parts?.[0]?.text ?? m?.text ?? '').slice(0, 2000).trim();
       return txt ? { role, parts: [{ text: txt }] } : null;
     })
     .filter(Boolean);
@@ -83,8 +87,8 @@ async function runGemini(systemPrompt, contents, apiKey) {
   const body = {
     contents,
     generationConfig: {
-      temperature: 0.7,
-      maxOutputTokens: 550,
+      temperature: 0.45,
+      maxOutputTokens: 950,
     },
   };
   if (systemPrompt) {
@@ -121,14 +125,20 @@ async function runWorkersAI(systemPrompt, contents, aiBinding) {
   let lastErr = null;
   for (const model of WORKERS_AI_MODELS) {
     try {
-      const out = await aiBinding.run(model, {
+      const opts = {
         messages,
-        max_tokens: 550,
-        temperature: 0.7,
-      });
-      const text = out?.response || out?.choices?.[0]?.message?.content || '';
-      if (text && String(text).trim()) {
-        return { text: String(text).trim(), provider: model };
+        max_tokens: 950,
+        temperature: 0.45,
+      };
+      // Gemma 4 has thinking mode ON by default on Workers AI; disable it so it doesn't exhaust max_tokens
+      if (model.includes('gemma-4')) {
+        opts.chat_template_kwargs = { enable_thinking: false };
+      }
+      const out = await aiBinding.run(model, opts);
+      const rawText = out?.choices?.[0]?.message?.content || out?.response || '';
+      const text = String(rawText).replace(/<thought>[\s\S]*?<\/thought>/gi, '').trim();
+      if (text) {
+        return { text, provider: model };
       }
       lastErr = new Error(`${model} devolveu resposta vazia`);
     } catch (e) {
@@ -658,7 +668,7 @@ export default {
       return json({ error: 'JSON inválido.' }, 400, origin);
     }
 
-    const systemPrompt = String(payload?.systemPrompt || '').slice(0, 10000);
+    const systemPrompt = String(payload?.systemPrompt || '').slice(0, 22000);
     const contents = sanitizeContents(payload?.contents);
     if (!contents.length) {
       return json({ error: 'Mensagem vazia.' }, 400, origin);
