@@ -50,7 +50,7 @@ a{color:var(--ink)}
 /* ---------- Header ---------- */
 header.top{
   position:sticky;top:0;z-index:20;
-  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:var(--glass);
   border-bottom:1px solid var(--line);
 }
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 10px;flex-wrap:wrap}
@@ -330,7 +330,7 @@ html[data-theme="light"] .leg.leg-RED,html[data-theme="light"] .card.bank-bet .l
 html[data-theme="light"] .slip-fab{background:#0f172a;color:#fff}
 .slip-panel{
   width:min(340px,calc(100vw - 36px));max-height:58vh;display:flex;flex-direction:column;
-  background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--line2);
+  background:var(--card);border:1px solid var(--line2);
   border-radius:16px;box-shadow:var(--shadow);overflow:hidden;
 }
 .slip-hd{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--line);font-weight:700}
@@ -629,7 +629,6 @@ img.emj{
   pointer-events:none;
   user-select:none;
   flex-shrink:0;
-  filter:drop-shadow(0 1px 2px rgba(0,0,0,.25));
 }
 
 /* ---------- Match Center Modal (Ao Vivo & Resultados) ---------- */
@@ -750,7 +749,6 @@ body{
   font-variant-ligatures:none;
   background:
     linear-gradient(180deg,#09172b 0%,#061020 120px,#050b16 55%,#03060d 100%);
-  background-attachment:fixed;
 }
 button,input,select,textarea,h1,h2,h3,.num,.ag-bank,.dash-card b.dv,.mc-pts,.brand-sub,.lcard-row .sc,.sync-ta{
   font-family:'Departure Mono',ui-monospace,SFMono-Regular,Menlo,monospace!important;
@@ -762,29 +760,34 @@ html[data-theme="light"] body{
   background:
     radial-gradient(220px 220px at 90% 44px,rgba(255,223,115,.45),rgba(255,223,115,.08) 45%,transparent 72%),
     linear-gradient(180deg,#b7def4 0%,#d7eef9 240px,#edf7fc 60%,#dceef8 100%);
-  background-attachment:fixed;
 }
-/* CRT Scanlines subtis (toggle via botão CRT no topo) */
-html:not([data-scanlines="off"]) body::before{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:999;
-  background:repeating-linear-gradient(
-    0deg,
-    rgba(255,255,255,0) 0px,
-    rgba(255,255,255,0) 2px,
-    rgba(0,0,0,.11) 2px,
-    rgba(0,0,0,.11) 3px
-  );
-  opacity:.42;
+/* CRT Scanlines subtis (toggle via botão CRT no topo; desativado em mobile p/ fluidez máxima) */
+@media (min-width:769px){
+  html:not([data-scanlines="off"]) body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;z-index:999;contain:strict;
+    background:repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0) 0px,
+      rgba(255,255,255,0) 2px,
+      rgba(0,0,0,.11) 2px,
+      rgba(0,0,0,.11) 3px
+    );
+    opacity:.42;
+  }
+  html[data-theme="light"]:not([data-scanlines="off"]) body::before{
+    background:repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0) 0px,
+      rgba(255,255,255,0) 2px,
+      rgba(10,22,40,.065) 2px,
+      rgba(10,22,40,.065) 3px
+    );
+    opacity:.55;
+  }
 }
-html[data-theme="light"]:not([data-scanlines="off"]) body::before{
-  background:repeating-linear-gradient(
-    0deg,
-    rgba(255,255,255,0) 0px,
-    rgba(255,255,255,0) 2px,
-    rgba(10,22,40,.065) 2px,
-    rgba(10,22,40,.065) 3px
-  );
-  opacity:.55;
+.gcard,.lcard,.card.bank-bet{
+  content-visibility:auto;
+  contain-intrinsic-size:0 180px;
 }
 /* Régua vertical de profundidade na margem direita em desktop */
 @media (min-width:1280px){
@@ -818,12 +821,12 @@ h1,h2,h3,.num,.ag-bank,.dash-card b.dv,.mc-pts{
 
 /* Cabeçalho estilo horizonte Krillion */
 header.top{
-  background:rgba(5,12,24,.90);
+  background:rgba(5,12,24,.97);
   border-bottom:1px solid rgba(76,232,255,.38);
   box-shadow:0 2px 20px rgba(76,232,255,.12);
 }
 html[data-theme="light"] header.top{
-  background:rgba(196,229,246,.88);
+  background:rgba(196,229,246,.97);
   border-bottom:2px solid #0a1628;
   box-shadow:0 2px 14px rgba(10,22,40,.10);
 }

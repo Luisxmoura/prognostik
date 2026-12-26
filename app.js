@@ -1168,8 +1168,18 @@ const PREV={b1:[221,235,230,218,242,227,233,238,225,231,229,240],b2:[158,171,166
 
 const manual={};let LEGS=[];
 const IN_PLAY_EVS = new Set();
+let _fiveCache = { key: '', data: null };
+let _votesCache = { key: '', map: new Map() };
+let _goldTrioCache = { key: '', data: null };
+let gLimit = 36, resLimit = 36;
+function clearPerfCaches(){
+  _fiveCache = { key: '', data: null };
+  _votesCache = { key: '', map: new Map() };
+  _goldTrioCache = { key: '', data: null };
+}
 function build(){
   LEGS=[];EVENT_RAW={};EXTRA_LEGS={};ALL_LEGS_BY_ID={};IN_PLAY_EVS.clear();
+  clearPerfCaches();
   for(const k in LG)delete LG[k];for(const k in TM)delete TM[k];for(const k in EV)if(!(k in DEMO_EV))delete EV[k];
   if(live)return buildLive();
   Object.assign(EV,DEMO_EV);
@@ -1197,25 +1207,29 @@ let gen=0,onlyEV=false,noRisk=false,sgm=false;
 function subsets(a,k,f=0,c=[],r=[]){if(c.length==k){r.push(c);return r}for(let i=f;i<a.length;i++){const l=a[i];if(c.some(x=>x.e==l.e&&(!sgm||x.mkt==l.mkt||x.g&&x.g==l.g&&x.e==l.e||x.e[0]=='t'&&x.mkt[0]==l.mkt[0])))continue;subsets(a,k,i+1,[...c,l],r)}return r}
 const P = c => c.reduce((s,l)=>s*l.p,1), O = c => c.reduce((s,l)=>s*l.o,1);
 function five(){
+  const cKey = `${LEGS.length}|${gen}|${onlyEV?1:0}|${noRisk?1:0}|${sgm?1:0}|${IN_PLAY_EVS.size}|${live?.at||0}`;
+  if (_fiveCache.key === cKey && _fiveCache.data) return _fiveCache.data;
   const base=agentEligibleLegs().filter(l=>!IN_PLAY_EVS.has(l.e)&&(!onlyEV||ev(l.p,l.o)>0)&&(!noRisk||!l.flag)),used=new Set;
   const posAll=[...base].filter(l=>ev(l.p,l.o)>0).sort((a,b)=>ev(b.p,b.o)-ev(a.p,a.o));
   const posReal=posAll.filter(l=>l.p>=0.30&&l.o<=4.0&&l.refSource!=='Power De-Vig');
   const posFallback=base.filter(l=>l.p>=0.35&&l.o<=3.6&&ev(l.p,l.o)>=-0.025).sort((a,b)=>ev(b.p,b.o)-ev(a.p,a.o));
-  const pos=posReal.length>=3?posReal:[...posReal,...posFallback.filter(x=>!posReal.includes(x))].slice(0,15);
-  const multiPool=['B','F','T'].flatMap(s=>base.filter(l=>EV[l.e][0]==s&&l.p>.38&&l.o<=3.6).sort((a,b)=>ev(b.p,b.o)-ev(a.p,a.o)).slice(0,7));
+  const pos=posReal.length>=3?posReal.slice(0,11):[...posReal,...posFallback.filter(x=>!posReal.includes(x))].slice(0,11);
+  const multiPool=['B','F','T'].flatMap(s=>base.filter(l=>EV[l.e][0]==s&&l.p>.38&&l.o<=3.6).sort((a,b)=>ev(b.p,b.o)-ev(a.p,a.o)).slice(0,4));
   const max1Synth=c=>c.filter(l=>!l.derived).length>=Math.max(1,c.length-1);
   const riskCand=base.filter(l=>!l.derived&&l.p>=0.35&&l.o>=1.50&&l.o<=2.85);
-  const riskBase=(riskCand.length>=6?riskCand:base.filter(l=>l.p>=0.26&&l.o<=3.2)).sort((a,b)=>(ev(b.p,b.o)+b.p*.15)-(ev(a.p,a.o)+a.p*.15)).slice(0,15);
-  return[
+  const riskBase=(riskCand.length>=6?riskCand:base.filter(l=>l.p>=0.26&&l.o<=3.2)).sort((a,b)=>(ev(b.p,b.o)+b.p*.15)-(ev(a.p,a.o)+a.p*.15)).slice(0,10);
+  const out = [
     ['Conservadora',base.filter(l=>!l.flag&&l.conf>=58).sort((a,b)=>b.p-a.p).slice(0,10),[2],c=>P(c),c=>P(c)>=0.35&&O(c)<=4.0],
-    ['Valor (+EV)',pos.slice(0,15),[2,3],c=>ev(P(c),O(c))*P(c)**.35,c=>P(c)>=0.10&&O(c)<=15.0&&max1Synth(c)],
-    ['Basquetebol',base.filter(l=>EV[l.e][0]=='B'&&l.p>=.34).sort((a,b)=>ev(b.p,b.o)+b.p*.4-(ev(a.p,a.o)+a.p*.4)).slice(0,15),[2,3],c=>P(c)*(1+2*ev(P(c),O(c))),c=>P(c)>=0.14&&O(c)<=12.0],
+    ['Valor (+EV)',pos,[2,3],c=>ev(P(c),O(c))*P(c)**.35,c=>P(c)>=0.10&&O(c)<=15.0&&max1Synth(c)],
+    ['Basquetebol',base.filter(l=>EV[l.e][0]=='B'&&l.p>=.34).sort((a,b)=>ev(b.p,b.o)+b.p*.4-(ev(a.p,a.o)+a.p*.4)).slice(0,11),[2,3],c=>P(c)*(1+2*ev(P(c),O(c))),c=>P(c)>=0.14&&O(c)<=12.0],
     ['Multi-desporto',multiPool,[3],c=>new Set(c.map(l=>EV[l.e][0])).size*10+ev(P(c),O(c)),c=>P(c)>=0.12&&O(c)<=15.0],
     ['Arriscada',riskBase,[4,3],c=>O(c)*P(c)**.65,c=>P(c)>=0.04&&O(c)<=25.0&&max1Synth(c)]
   ].map(([n,pool,ks,score,ok],i)=>{
     const all=ks.flatMap(k=>subsets(pool,k)).filter(ok).sort((a,b)=>score(b)-score(a)).filter(c=>!used.has(c.map(l=>l.id).sort().join()));
     const c=all.length?all[gen%all.length]:null;if(c)used.add(c.map(l=>l.id).sort().join());return{n,c,i}
   });
+  _fiveCache = { key: cKey, data: out };
+  return out;
 }
 
 // ---------- Banca manual ----------
@@ -1287,9 +1301,13 @@ function renderSlip(){
 
 // ---------- Votos dos 5 Agentes sobre qualquer seleção (com forma recente e lesões) ----------
 function agentVotesForLeg(l){
+  const vKey = `${agentsState.updatedAt||0}|${localAgentSim?.updatedAt||0}|${liveScoresAt||0}|${Object.keys(matchContext).length}|${LEGS.length}`;
+  if (_votesCache.key !== vKey) _votesCache = { key: vKey, map: new Map() };
+  const cid = `${l.id}@${l.o}`;
+  if (_votesCache.map.has(cid)) return _votesCache.map.get(cid);
   const sp = EV[l.e][0];
   const c = evalLegContext(l);
-  return getActiveAgents().filter(ag => {
+  const res = getActiveAgents().filter(ag => {
     const s = ag.strategy || {};
     if (!(s.sports || ['B','F','T']).includes(sp)) return false;
     if (l.o < (s.minOdd ?? 1.2) || l.o > (s.maxOdd ?? 4)) return false;
@@ -1303,6 +1321,8 @@ function agentVotesForLeg(l){
     }
     return true;
   });
+  _votesCache.map.set(cid, res);
+  return res;
 }
 
 // ---------- Interface Principal ----------
@@ -1615,25 +1635,21 @@ async function fetchOneFinishedOdd(m) {
   }
 }
 
-async function loadFinishedOddsForVisible(limit = 24) {
+async function loadFinishedOddsForVisible(limit = 12) {
   if (finishedOddsLoading) { pendingOddsReload = true; return; }
   const targets = liveScores
     .filter(m => m.state === 'post' && (!resSport || m.sport === resSport) && !finishedOddsCache[m.id])
     .slice(0, limit);
   if (!targets.length) return;
   finishedOddsLoading = true;
-  if (tab === 'Resultados') render();
   try {
-    for (let i = 0; i < targets.length; i += 6) {
-      await Promise.allSettled(targets.slice(i, i + 6).map(fetchOneFinishedOdd));
-      if (tab === 'Resultados') render();
-    }
+    await Promise.allSettled(targets.map(fetchOneFinishedOdd));
   } finally {
     finishedOddsLoading = false;
     if (tab === 'Resultados') render();
     if (pendingOddsReload) {
       pendingOddsReload = false;
-      loadFinishedOddsForVisible(24);
+      loadFinishedOddsForVisible(12);
     }
   }
 }
@@ -2714,13 +2730,17 @@ function renderResultados() {
     return true;
   }).sort((a, b) => (isFavMatch(b.home, b.away) ? 1 : 0) - (isFavMatch(a.home, a.away) ? 1 : 0));
 
+  const visiblePosts = resQuery ? filtered : filtered.slice(0, resLimit);
   const byLeague = {};
-  for (const m of filtered) (byLeague[m.league] ||= []).push(m);
-  const body = filtered.length
+  for (const m of visiblePosts) (byLeague[m.league] ||= []).push(m);
+  const moreResBtn = (!resQuery && filtered.length > resLimit)
+    ? `<div style="display:flex;justify-content:center;margin:16px 0"><button type="button" class="btn-pri" data-a="moreres">Mostrar mais resultados (+36 · faltam ${filtered.length - resLimit})</button></div>`
+    : '';
+  const body = visiblePosts.length
     ? Object.entries(byLeague).map(([lg, list]) => {
         const sp = list[0].sport;
         return `<div class="sec-title">${leagueLogoHtml(lg,'',22)||`<span class="tag ${sp}">${ICO[sp]} ${SP[sp]}</span>`}<span>${clean(lg)} (${list.length})</span></div><div class="live-grid">${list.map(m => renderScoreCard(m, true)).join('')}</div>`;
-      }).join('')
+      }).join('') + moreResBtn
     : `<div class="card"><p class="m" style="margin:0">${liveScoresLoading ? 'A carregar resultados...' : `Nenhum resultado de ${clean(spLabel)} corresponde aos filtros atuais.`}</p></div>`;
 
   const uncachedCount = sportPosts.filter(m => !finishedOddsCache[m.id]).length;
@@ -2770,6 +2790,8 @@ const legCard = l => {
 };
 
 function computeGoldTrio(comboN = goldComboN){
+  const gKey = `${LEGS.length}|${comboN}|${agentsState.updatedAt||0}|${localAgentSim?.updatedAt||0}|${IN_PLAY_EVS.size}|${Object.keys(matchContext).length}|${live?.at||0}`;
+  if (_goldTrioCache.key === gKey && _goldTrioCache.data) return _goldTrioCache.data;
   const endOfTomorrow = new Date();
   endOfTomorrow.setDate(endOfTomorrow.getDate() + 1);
   endOfTomorrow.setHours(23, 59, 59, 999);
@@ -2866,7 +2888,9 @@ function computeGoldTrio(comboN = goldComboN){
     goldCombo = summarizeGoldCombo(chosen);
   }
 
-  return { goldPick, goldDouble, goldCombo, goldUniquePool };
+  const res = { goldPick, goldDouble, goldCombo, goldUniquePool };
+  _goldTrioCache = { key: gKey, data: res };
+  return res;
 }
 
 function renderJogos(){
@@ -3018,8 +3042,9 @@ function renderJogos(){
     return (Date.parse(TM[a[0]]||0)||0)-(Date.parse(TM[b[0]]||0)||0) || String(LG[a[0]]).localeCompare(String(LG[b[0]]));
   });
 
+  const visibleEntries = gQuery ? entries : entries.slice(0, gLimit);
   const byLeague={};
-  for(const [e,ls] of entries){
+  for(const [e,ls] of visibleEntries){
     const lg=LG[e]||SP[EV[e][0]];
     (byLeague[lg]||=[]).push([e,ls]);
   }
@@ -3099,7 +3124,10 @@ function renderJogos(){
     const lgKey = EVENT_RAW[list[0][0]]?.sport_key || '';
     return`<div class="sec-title">${leagueLogoHtml(lg,lgKey,22)||`<span class="tag ${sp}">${ICO[sp]} ${SP[sp]}</span>`}<span>${clean(lg)}</span></div><div class="games-grid">${cards}</div>`;
   }).join('');
-  return toolbar + body;
+  const moreGamesBtn = (!gQuery && entries.length > gLimit)
+    ? `<div style="display:flex;justify-content:center;margin:16px 0"><button type="button" class="btn-pri" data-a="moregames">Mostrar mais jogos (+36 · faltam ${entries.length - gLimit})</button></div>`
+    : '';
+  return toolbar + body + moreGamesBtn;
 }
 
 function renderMiniForm(t){
@@ -4360,7 +4388,7 @@ function render(){
   const gc=$('gCasa');
   if(gc)gc.onchange=()=>{if($('casa'))$('casa').value=gc.value;try{localStorage.setItem('bq_casa_v2',gc.value)}catch(e){}for(const x in manual)delete manual[x];scheduleCloudPush();build();render()};
   const glg=$('gLeague');
-  if(glg)glg.onchange=()=>{gLeague=glg.value;render()};
+  if(glg)glg.onchange=()=>{gLeague=glg.value;gLimit=36;render()};
   const gs=$('gSearch');
   if(gs)gs.oninput=()=>{gQuery=gs.value;const pos=gs.selectionStart;render();const n=$('gSearch');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}};
   const lvs=$('lvSearch');
@@ -4410,7 +4438,9 @@ document.addEventListener('click', e => {
   if(d.cview){comboView=d.cview;render();return}
   if(d.jumpres!=null){resSport=d.jumpres;tab='Resultados';render();loadFinishedOddsForVisible(24);return}
   if(d.lvsp!=null){lvSport=d.lvsp;render();return}
-  if(d.ressp!=null){resSport=d.ressp;render();loadFinishedOddsForVisible(24);return}
+  if(d.ressp!=null){resSport=d.ressp;resLimit=36;render();loadFinishedOddsForVisible(12);return}
+  if(a==='moregames'){gLimit+=36;render();return}
+  if(a==='moreres'){resLimit+=36;render();return}
   if(d.loadodd){loadSingleFinishedOdd(d.loadodd);return}
   if(a==='resupset'){resUpsets=!resUpsets;render();return}
   if(a==='reswithodds'){resWithOdds=!resWithOdds;render();return}
@@ -4440,17 +4470,17 @@ document.addEventListener('click', e => {
   }
   if(d.x)return xray(d.x);
   if(d.r)return reg(d.r, d.fromslip==='1');
-  if(d.t){tab=d.t;if(tab==='Banca')runBankAutoSettle(false);if(tab==='Resultados'){render();loadFinishedOddsForVisible(24);return}}
-  if(d.f!=null)evFlt=d.f;
-  if(d.gs!=null){gSport=d.gs;gLeague=''}
-  if(a==='gtoday'){gToday=!gToday;render();return}
-  if(a==='gfav'){gFav=!gFav;render();return}
+  if(d.t){tab=d.t;if(tab==='Banca')runBankAutoSettle(false);render();if(tab==='Resultados')loadFinishedOddsForVisible(12);return}
+  if(d.f!=null){evFlt=d.f;render();return}
+  if(d.gs!=null){gSport=d.gs;gLeague='';gLimit=36;render();return}
+  if(a==='gtoday'){gToday=!gToday;gLimit=36;render();return}
+  if(a==='gfav'){gFav=!gFav;gLimit=36;render();return}
   if(a==='lvfav'){lvFav=!lvFav;render();return}
-  if(a==='resfav'){resFav=!resFav;render();return}
-  if(a==='gsteam'){gSteam=!gSteam;render();return}
-  if(d.ag)activeAgentId=d.ag;
-  if(d.sf)simFlt=d.sf;
-  if(d.w){const[i,r]=d.w.split(',');bank.bets[i].r=+r;save()}
+  if(a==='resfav'){resFav=!resFav;resLimit=36;render();return}
+  if(a==='gsteam'){gSteam=!gSteam;gLimit=36;render();return}
+  if(d.ag){activeAgentId=d.ag;render();return}
+  if(d.sf){simFlt=d.sf;render();return}
+  if(d.w){const[i,r]=d.w.split(',');bank.bets[i].r=+r;save();render();return}
   if(d.s){const v=+$('odd').value;if(v>1.01){manual[d.s]=v;build();render();xray(d.s)}return}
   if(a==='close')$('dlg').close();
   if(a==='closesim'){$('simDlg').close();return}
@@ -4502,11 +4532,15 @@ document.addEventListener('click', e => {
     }else prompt('Copia o texto do boletim:',txt);
     return;
   }
-  if(a==='gen')gen++;if(a==='ev')onlyEV=!onlyEV;if(a==='risk')noRisk=!noRisk;if(a==='sgm')sgm=!sgm;
-  if(a==='gev')gEV=!gEV;if(a==='gval')gByVal=!gByVal;
+  if(a==='gen'){gen++;_fiveCache={key:'',data:null};render();return}
+  if(a==='ev'){onlyEV=!onlyEV;render();return}
+  if(a==='risk'){noRisk=!noRisk;render();return}
+  if(a==='sgm'){sgm=!sgm;render();return}
+  if(a==='gev'){gEV=!gEV;gLimit=36;render();return}
+  if(a==='gval'){gByVal=!gByVal;render();return}
   if(a==='paste')return parse($('paste').value);
-  if(a==='exp'){const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([JSON.stringify(bank)],{type:'application/json'}));x.download='banca.json';x.click()}
-  build();render();
+  if(a==='exp'){const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([JSON.stringify(bank)],{type:'application/json'}));x.download='banca.json';x.click();return}
+  render();
 });
 
 // ---------- Live Odds Loader ----------
@@ -6226,14 +6260,20 @@ function upgradeEmojis(root) {
 }
 upgradeEmojis(document.body);
 if (typeof MutationObserver !== 'undefined') {
+  const obsCfg = { childList: true, subtree: true, characterData: true };
   const emjObs = new MutationObserver((muts) => {
-    for (const mu of muts) {
-      if (mu.type === 'characterData') { upgradeEmojiTextNode(mu.target); continue; }
-      for (const node of mu.addedNodes) {
-        if (node.nodeType === 1 && node.classList?.contains('emj')) continue;
-        upgradeEmojis(node);
+    emjObs.disconnect();
+    try {
+      for (const mu of muts) {
+        if (mu.type === 'characterData') { upgradeEmojiTextNode(mu.target); continue; }
+        for (const node of mu.addedNodes) {
+          if (node.nodeType === 1 && node.classList?.contains('emj')) continue;
+          upgradeEmojis(node);
+        }
       }
+    } finally {
+      emjObs.observe(document.body, obsCfg);
     }
   });
-  emjObs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  emjObs.observe(document.body, obsCfg);
 }
