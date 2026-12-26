@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798298944052,
+  "updatedAt": 1798306223277,
   "agents": [
     {
       "id": "conservador",
@@ -13,7 +13,7 @@
         "greens": 4,
         "reds": 1,
         "voids": 0,
-        "pending": 7,
+        "pending": 8,
         "staked": 24.5,
         "pnl": -3.81,
         "roi": -0.1555,
@@ -175,7 +175,7 @@
       "journal": [
         {
           "date": "2026-12-26",
-          "at": 1798298944052,
+          "at": 1798306223277,
           "settled": 2,
           "greens": 1,
           "reds": 1,
@@ -269,14 +269,14 @@
       "name": "Caçador de Valor",
       "icon": "💎",
       "color": "#10b981",
-      "role": "Especialista em +EV, CLV, Steam Moves e ineficiências de mercado.",
+      "role": "Especialista em +EV, CLV, Steam Moves e mercados alternativos (Cantos, Cartões, BTTS, Remates).",
       "bankStart": 100,
       "bankCurrent": 114.57,
       "stats": {
         "greens": 3,
         "reds": 1,
         "voids": 0,
-        "pending": 11,
+        "pending": 13,
         "staked": 13,
         "pnl": 14.57,
         "roi": 1.1208,
@@ -287,11 +287,11 @@
       },
       "strategy": {
         "minProb": 0.34,
-        "minEdge": 0.006,
+        "minEdge": 0.003,
         "minOdd": 1.45,
         "maxOdd": 3.6,
         "stakePct": 0.1,
-        "picksPerDay": 4,
+        "picksPerDay": 5,
         "sports": [
           "B",
           "F",
@@ -471,7 +471,7 @@
       "journal": [
         {
           "date": "2026-12-26",
-          "at": 1798298944052,
+          "at": 1798306223277,
           "settled": 1,
           "greens": 1,
           "reds": 0,
@@ -485,6 +485,7 @@
             "1 resolvidas agora: 1G / 0R (+13.80€)."
           ],
           "changes": [
+            "EV mín. +0.6% → +0.3%",
             "EV mín. +0.9% → +0.6%",
             "Futebol · Vencedor · underdogs >2.15: peso 1.00 → 1.04 ↑ (GREEN)",
             "🧠 Gradiente IA: +1 aposta(s) própria(s) e +19 observada(s) (shadow)",
@@ -568,14 +569,14 @@
       "name": "Especialista Futebol",
       "icon": "⚽",
       "color": "#22c55e",
-      "role": "Foco exclusivo em ligas europeias de futebol (1X2, Dupla Hipótese 1X/X2, DNB e Mais/Menos golos).",
+      "role": "Foco exclusivo em futebol (1X2, 1X/X2, DNB, Golos, BTTS, Cantos, Cartões, Remates e Golos de Equipa).",
       "bankStart": 100,
       "bankCurrent": 113.8,
       "stats": {
         "greens": 1,
         "reds": 0,
         "voids": 0,
-        "pending": 11,
+        "pending": 13,
         "staked": 10,
         "pnl": 13.8,
         "roi": 1.38,
@@ -590,7 +591,7 @@
         "minOdd": 1.4,
         "maxOdd": 3.2,
         "stakePct": 0.07,
-        "picksPerDay": 3,
+        "picksPerDay": 4,
         "sports": [
           "F"
         ],
@@ -717,7 +718,7 @@
       "journal": [
         {
           "date": "2026-12-26",
-          "at": 1798298944052,
+          "at": 1798306223277,
           "settled": 1,
           "greens": 1,
           "reds": 0,
@@ -812,8 +813,8 @@
         "clvBeatRate": 0
       },
       "strategy": {
-        "minProb": 0.5,
-        "minEdge": 0.021,
+        "minProb": 0.51,
+        "minEdge": 0.024,
         "minOdd": 1.35,
         "maxOdd": 2.85,
         "stakePct": 0.0506,
@@ -1085,7 +1086,7 @@
       "journal": [
         {
           "date": "2026-12-26",
-          "at": 1798298944052,
+          "at": 1798306223277,
           "settled": 4,
           "greens": 2,
           "reds": 2,
@@ -1102,14 +1103,14 @@
             "1 resolvidas agora: 1G / 0R (+4.08€)."
           ],
           "changes": [
+            "EV mín. +2.1% → +2.4% · Prob. mín. +50.0% → +51.0%",
             "EV mín. +1.8% → +2.1% · Prob. mín. +49.0% → +50.0%",
             "EV mín. +1.5% → +1.8% · Prob. mín. +48.0% → +49.0%",
             "EV mín. +1.2% → +1.5% · Prob. mín. +47.0% → +48.0%",
             "Basquetebol · Vencedor · odds 1.50–2.15: peso 0.90 → 0.94 ↑ (GREEN)",
             "🧠 Gradiente IA: +1 aposta(s) própria(s) e +10 observada(s) (shadow)",
             "EV mín. +0.9% → +1.2% · Prob. mín. +46.0% → +47.0%",
-            "EV mín. +0.6% → +0.9% · Prob. mín. +45.0% → +46.0%",
-            "Stake base 5.9% → 5.1%"
+            "EV mín. +0.6% → +0.9% · Prob. mín. +45.0% → +46.0%"
           ]
         },
         {
@@ -1176,7 +1177,7 @@
       "name": "Estrategista Combinadas",
       "icon": "🎯",
       "color": "#a855f7",
-      "role": "Constrói 1–2 bilhetes combinados diários (duplas/triplas sem correlação com 1X/X2).",
+      "role": "Constrói 1–2 combinadas diárias sem correlação (1X/X2, BTTS, Cantos, Golos e Totais).",
       "bankStart": 100,
       "bankCurrent": 93.5,
       "stats": {
@@ -1476,7 +1477,7 @@
       "journal": [
         {
           "date": "2026-12-26",
-          "at": 1798298944052,
+          "at": 1798306223277,
           "settled": 1,
           "greens": 0,
           "reds": 1,

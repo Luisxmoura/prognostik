@@ -6,10 +6,25 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const pct = (x) => `${x >= 0 ? '+' : ''}${(x * 100).toFixed(1)}%`;
 
 export const oddTier = (o) => (o < 1.5 ? 'fav' : o < 2.15 ? 'mid' : 'dog');
-export const segKey = (p) => `${p.sport}|${p.market === 'totals' ? 'totals' : p.market === 'dc' ? 'dc' : p.market === 'dnb' ? 'dnb' : p.market === 'spreads' ? 'spreads' : 'h2h'}|${oddTier(p.odd)}`;
+export const SPECIAL_MARKETS = new Set(['corners', 'cards', 'sot', 'btts', 'team_totals']);
+export const segKey = (p) => {
+  const m = ['totals', 'dc', 'dnb', 'spreads', 'btts', 'team_totals', 'corners', 'cards', 'sot'].includes(p.market) ? p.market : 'h2h';
+  return `${p.sport}|${m}|${oddTier(p.odd)}`;
+};
 
 const SPORT = { B: 'Basquetebol', F: 'Futebol', T: 'Ténis' };
-const MKT = { h2h: 'Vencedor', totals: 'Totais', dc: 'Dupla Hipótese', dnb: 'Empate Anula', spreads: 'Handicap/Spread' };
+const MKT = {
+  h2h: 'Vencedor',
+  totals: 'Totais',
+  dc: 'Dupla Hipótese',
+  dnb: 'Empate Anula',
+  spreads: 'Handicap/Spread',
+  btts: 'Ambas Marcam',
+  team_totals: 'Golos Equipa',
+  corners: 'Cantos',
+  cards: 'Cartões',
+  sot: 'Remates Baliza',
+};
 const TIER = { fav: 'favoritos <1.50', mid: 'odds 1.50–2.15', dog: 'underdogs >2.15' };
 export const PILLAR_KEYS = ['form', 'off', 'def', 'home', 'inj', 'h2hRest'];
 export const PILLAR_LABELS = { form: 'Forma U5', off: 'Ataque/xG', def: 'Defesa', home: 'Fator Casa', inj: 'Boletim Médico', h2hRest: 'H2H/Fadiga' };
@@ -43,7 +58,7 @@ export const AGENT_PROFILES = [
     name: 'Caçador de Valor',
     icon: '💎',
     color: '#10b981',
-    role: 'Especialista em +EV, CLV, Steam Moves e ineficiências de mercado.',
+    role: 'Especialista em +EV, CLV, Steam Moves e mercados alternativos (Cantos, Cartões, BTTS, Remates).',
     basePillarWeights: { form: 0.85, off: 1.05, def: 1.00, home: 0.90, inj: 1.30, h2hRest: 1.15 },
     baseStrategy: {
       minProb: 0.34,
@@ -51,7 +66,7 @@ export const AGENT_PROFILES = [
       minOdd: 1.45,
       maxOdd: 3.6,
       stakePct: 0.07,
-      picksPerDay: 4,
+      picksPerDay: 5,
       sports: ['B', 'F', 'T'],
       mode: 'singles',
       weights: {},
@@ -62,7 +77,7 @@ export const AGENT_PROFILES = [
     name: 'Especialista Futebol',
     icon: '⚽',
     color: '#22c55e',
-    role: 'Foco exclusivo em ligas europeias de futebol (1X2, Dupla Hipótese 1X/X2, DNB e Mais/Menos golos).',
+    role: 'Foco exclusivo em futebol (1X2, 1X/X2, DNB, Golos, BTTS, Cantos, Cartões, Remates e Golos de Equipa).',
     basePillarWeights: { form: 1.05, off: 1.30, def: 1.25, home: 1.25, inj: 1.10, h2hRest: 0.95 },
     baseStrategy: {
       minProb: 0.38,
@@ -70,7 +85,7 @@ export const AGENT_PROFILES = [
       minOdd: 1.4,
       maxOdd: 3.2,
       stakePct: 0.07,
-      picksPerDay: 3,
+      picksPerDay: 4,
       sports: ['F'],
       mode: 'singles',
       weights: {},
@@ -100,7 +115,7 @@ export const AGENT_PROFILES = [
     name: 'Estrategista Combinadas',
     icon: '🎯',
     color: '#a855f7',
-    role: 'Constrói 1–2 bilhetes combinados diários (duplas/triplas sem correlação com 1X/X2).',
+    role: 'Constrói 1–2 combinadas diárias sem correlação (1X/X2, BTTS, Cantos, Golos e Totais).',
     basePillarWeights: { form: 1.10, off: 1.05, def: 1.15, home: 1.15, inj: 1.25, h2hRest: 1.15 },
     baseStrategy: {
       minProb: 0.52,
@@ -203,6 +218,7 @@ export function loadAgents(path) {
           ...profile.baseStrategy,
           ...(prev.strategy || {}),
           stakePct: migratedStake,
+          picksPerDay: Math.max(Number(prev.strategy?.picksPerDay) || 0, profile.baseStrategy.picksPerDay),
           sports: [...profile.baseStrategy.sports],
           mode: profile.baseStrategy.mode,
           weights: { ...(prev.strategy?.weights || {}) },
@@ -326,7 +342,70 @@ export function computeContextAdjustment(candidate, ctx, agent = null) {
     const hPoss = Number(hs.poss), aPoss = Number(as.poss);
     const hF = Number(h.avgF), aF = Number(a.avgF);
     const hA = Number(h.avgA), aA = Number(a.avgA);
-    if (candidate.market === 'totals' && candidate.line != null) {
+    if (candidate.market === 'corners' && candidate.line != null) {
+      const hC = Number(hs.corners), aC = Number(as.corners);
+      const hCA = Number(hs.cornersA), aCA = Number(as.cornersA);
+      const dirO = side === 'under' ? -1 : 1;
+      if (Number.isFinite(hC) && Number.isFinite(aC)) {
+        const est = (Number.isFinite(hCA) && Number.isFinite(aCA)) ? ((hC + aCA) / 2 + (aC + hCA) / 2) : (hC + aC);
+        const diff = est - Number(candidate.line);
+        const shF = Number.isFinite(hSh) && Number.isFinite(aSh) ? clamp((hSh + aSh - 25) / 14, -1, 1) * 0.010 : 0;
+        offDelta = clamp((clamp(diff / 3.2, -1, 1) * 0.028 + shF) * dirO, -0.036, 0.036);
+        reasons.push(`🚩 Cantos U3: Casa ${hC} + Fora ${aC} (est. ${est.toFixed(1)} vs ${candidate.line})`);
+      }
+    } else if (candidate.market === 'cards' && candidate.line != null) {
+      const hCd = Number(hs.cardsF), aCd = Number(as.cardsF);
+      const hCdA = Number(hs.cardsA), aCdA = Number(as.cardsA);
+      const hFl = Number(hs.foulsF), aFl = Number(as.foulsF);
+      const dirO = side === 'under' ? -1 : 1;
+      if (Number.isFinite(hCd) && Number.isFinite(aCd)) {
+        const est = (Number.isFinite(hCdA) && Number.isFinite(aCdA)) ? ((hCd + aCdA) / 2 + (aCd + hCdA) / 2) : (hCd + aCd);
+        const diff = est - Number(candidate.line);
+        const flSig = (Number.isFinite(hFl) && Number.isFinite(aFl)) ? clamp((hFl + aFl - 22) / 10, -1, 1) * 0.012 : 0;
+        offDelta = clamp((clamp(diff / 1.8, -1, 1) * 0.026 + flSig) * dirO, -0.036, 0.036);
+        reasons.push(`🟨 Cartões U3: Casa ${hCd} + Fora ${aCd} (est. ${est.toFixed(1)} vs ${candidate.line})`);
+      }
+    } else if (candidate.market === 'sot' && candidate.line != null) {
+      const dirO = side === 'under' ? -1 : 1;
+      if (Number.isFinite(hSot) && Number.isFinite(aSot)) {
+        const hSotA = Number(hs.sotA), aSotA = Number(as.sotA);
+        const est = (Number.isFinite(hSotA) && Number.isFinite(aSotA)) ? ((hSot + aSotA) / 2 + (aSot + hSotA) / 2) : (hSot + aSot);
+        const diff = est - Number(candidate.line);
+        offDelta = clamp(clamp(diff / 3.0, -1, 1) * 0.030 * dirO, -0.036, 0.036);
+        reasons.push(`🎯 Remates baliza U3: ${hSot} + ${aSot} (est. ${est.toFixed(1)} vs ${candidate.line})`);
+      }
+    } else if (candidate.market === 'btts') {
+      const hB = Number(hs.bttsRate), aB = Number(as.bttsRate);
+      const hCs = Number(hs.csRate), aCs = Number(as.csRate);
+      const dirY = side === 'no' ? -1 : 1;
+      let sig = 0;
+      if (Number.isFinite(hB) && Number.isFinite(aB)) sig += clamp(((hB + aB) / 2 - 52) / 38, -1, 1) * 0.022;
+      if (Number.isFinite(hCs) && Number.isFinite(aCs)) sig += clamp((32 - (hCs + aCs) / 2) / 32, -1, 1) * 0.012;
+      if (Number.isFinite(hF) && Number.isFinite(aF) && Number.isFinite(hA) && Number.isFinite(aA)) {
+        sig += clamp(((hF + hA + aF + aA) / 2 - 2.65) / 2.2, -1, 1) * 0.016;
+      }
+      offDelta = clamp(sig * dirY, -0.036, 0.036);
+      if (Number.isFinite(hB) && Number.isFinite(aB)) {
+        reasons.push(`⚽ BTTS U5: ${hB}% vs ${aB}%${Number.isFinite(hF) && Number.isFinite(aF) ? ` · ${(hF + aF).toFixed(1)} g/j` : ''}`);
+      }
+    } else if (candidate.market === 'team_totals' && candidate.line != null) {
+      const isAway = String(side || '').startsWith('away');
+      const att = isAway ? aF : hF;
+      const def = isAway ? hA : aA;
+      const sotAtt = isAway ? aSot : hSot;
+      const sotDef = isAway ? Number(hs.sotA) : Number(as.sotA);
+      const dirO = String(side || '').includes('under') ? -1 : 1;
+      let sig = 0;
+      if (Number.isFinite(att) && Number.isFinite(def)) {
+        const est = (att + def) / 2;
+        sig += clamp((est - Number(candidate.line)) / 1.4, -1, 1) * 0.026;
+        reasons.push(`🥅 Ataque ${att} g/j vs defesa ${def} g/j (est. ${est.toFixed(1)})`);
+      }
+      if (Number.isFinite(sotAtt) && Number.isFinite(sotDef)) {
+        sig += clamp(((sotAtt + sotDef) / 2 - 4.2) / 3.2, -1, 1) * 0.014;
+      }
+      offDelta = clamp(sig * dirO, -0.036, 0.036);
+    } else if (candidate.market === 'totals' && candidate.line != null) {
       let totSig = 0;
       if (Number.isFinite(hF) && Number.isFinite(hA) && Number.isFinite(aF) && Number.isFinite(aA)) {
         const est = (hF + hA + aF + aA) / 2;
@@ -359,7 +438,70 @@ export function computeContextAdjustment(candidate, ctx, agent = null) {
     const h3p = Number(hs.fg3Pct), a3p = Number(as.fg3Pct);
     const hPpg = Number(hs.ppg ?? h.avgF), aPpg = Number(as.ppg ?? a.avgF);
     const hOpp = Number(hs.oppg ?? h.avgA), aOpp = Number(as.oppg ?? a.avgA);
-    if (candidate.market === 'totals' && candidate.line != null) {
+    if (candidate.market === 'corners' && candidate.line != null) {
+      const hC = Number(hs.corners), aC = Number(as.corners);
+      const hCA = Number(hs.cornersA), aCA = Number(as.cornersA);
+      const dirO = side === 'under' ? -1 : 1;
+      if (Number.isFinite(hC) && Number.isFinite(aC)) {
+        const est = (Number.isFinite(hCA) && Number.isFinite(aCA)) ? ((hC + aCA) / 2 + (aC + hCA) / 2) : (hC + aC);
+        const diff = est - Number(candidate.line);
+        const shF = Number.isFinite(hSh) && Number.isFinite(aSh) ? clamp((hSh + aSh - 25) / 14, -1, 1) * 0.010 : 0;
+        offDelta = clamp((clamp(diff / 3.2, -1, 1) * 0.028 + shF) * dirO, -0.036, 0.036);
+        reasons.push(`🚩 Cantos U3: Casa ${hC} + Fora ${aC} (est. ${est.toFixed(1)} vs ${candidate.line})`);
+      }
+    } else if (candidate.market === 'cards' && candidate.line != null) {
+      const hCd = Number(hs.cardsF), aCd = Number(as.cardsF);
+      const hCdA = Number(hs.cardsA), aCdA = Number(as.cardsA);
+      const hFl = Number(hs.foulsF), aFl = Number(as.foulsF);
+      const dirO = side === 'under' ? -1 : 1;
+      if (Number.isFinite(hCd) && Number.isFinite(aCd)) {
+        const est = (Number.isFinite(hCdA) && Number.isFinite(aCdA)) ? ((hCd + aCdA) / 2 + (aCd + hCdA) / 2) : (hCd + aCd);
+        const diff = est - Number(candidate.line);
+        const flSig = (Number.isFinite(hFl) && Number.isFinite(aFl)) ? clamp((hFl + aFl - 22) / 10, -1, 1) * 0.012 : 0;
+        offDelta = clamp((clamp(diff / 1.8, -1, 1) * 0.026 + flSig) * dirO, -0.036, 0.036);
+        reasons.push(`🟨 Cartões U3: Casa ${hCd} + Fora ${aCd} (est. ${est.toFixed(1)} vs ${candidate.line})`);
+      }
+    } else if (candidate.market === 'sot' && candidate.line != null) {
+      const dirO = side === 'under' ? -1 : 1;
+      if (Number.isFinite(hSot) && Number.isFinite(aSot)) {
+        const hSotA = Number(hs.sotA), aSotA = Number(as.sotA);
+        const est = (Number.isFinite(hSotA) && Number.isFinite(aSotA)) ? ((hSot + aSotA) / 2 + (aSot + hSotA) / 2) : (hSot + aSot);
+        const diff = est - Number(candidate.line);
+        offDelta = clamp(clamp(diff / 3.0, -1, 1) * 0.030 * dirO, -0.036, 0.036);
+        reasons.push(`🎯 Remates baliza U3: ${hSot} + ${aSot} (est. ${est.toFixed(1)} vs ${candidate.line})`);
+      }
+    } else if (candidate.market === 'btts') {
+      const hB = Number(hs.bttsRate), aB = Number(as.bttsRate);
+      const hCs = Number(hs.csRate), aCs = Number(as.csRate);
+      const dirY = side === 'no' ? -1 : 1;
+      let sig = 0;
+      if (Number.isFinite(hB) && Number.isFinite(aB)) sig += clamp(((hB + aB) / 2 - 52) / 38, -1, 1) * 0.022;
+      if (Number.isFinite(hCs) && Number.isFinite(aCs)) sig += clamp((32 - (hCs + aCs) / 2) / 32, -1, 1) * 0.012;
+      if (Number.isFinite(hF) && Number.isFinite(aF) && Number.isFinite(hA) && Number.isFinite(aA)) {
+        sig += clamp(((hF + hA + aF + aA) / 2 - 2.65) / 2.2, -1, 1) * 0.016;
+      }
+      offDelta = clamp(sig * dirY, -0.036, 0.036);
+      if (Number.isFinite(hB) && Number.isFinite(aB)) {
+        reasons.push(`⚽ BTTS U5: ${hB}% vs ${aB}%${Number.isFinite(hF) && Number.isFinite(aF) ? ` · ${(hF + aF).toFixed(1)} g/j` : ''}`);
+      }
+    } else if (candidate.market === 'team_totals' && candidate.line != null) {
+      const isAway = String(side || '').startsWith('away');
+      const att = isAway ? aF : hF;
+      const def = isAway ? hA : aA;
+      const sotAtt = isAway ? aSot : hSot;
+      const sotDef = isAway ? Number(hs.sotA) : Number(as.sotA);
+      const dirO = String(side || '').includes('under') ? -1 : 1;
+      let sig = 0;
+      if (Number.isFinite(att) && Number.isFinite(def)) {
+        const est = (att + def) / 2;
+        sig += clamp((est - Number(candidate.line)) / 1.4, -1, 1) * 0.026;
+        reasons.push(`🥅 Ataque ${att} g/j vs defesa ${def} g/j (est. ${est.toFixed(1)})`);
+      }
+      if (Number.isFinite(sotAtt) && Number.isFinite(sotDef)) {
+        sig += clamp(((sotAtt + sotDef) / 2 - 4.2) / 3.2, -1, 1) * 0.014;
+      }
+      offDelta = clamp(sig * dirO, -0.036, 0.036);
+    } else if (candidate.market === 'totals' && candidate.line != null) {
       let totSig = 0;
       if (Number.isFinite(hPpg) && Number.isFinite(hOpp) && Number.isFinite(aPpg) && Number.isFinite(aOpp)) {
         const est = (hPpg + hOpp + aPpg + aOpp) / 2;
@@ -596,10 +738,12 @@ export function computeAgentMerit(agent) {
  * avaliando os 7 pilares com pesos próprios aprendidos (brain.pillarWeights),
  * afinidade por liga/mercado e deteção de Steam Moves.
  */
-export function selectAgentPicks(agent, candidates, existingPendingEvents = new Set(), now = Date.now(), contextMatches = {}, shadowOpenMap = {}) {
+export function selectAgentPicks(agent, candidates, existingPendingEvents = new Set(), now = Date.now(), contextMatches = {}, shadowOpenMap = {}, options = {}) {
   const s = agent.strategy;
   const max72 = now + 72 * 36e5;
   const max96 = now + 96 * 36e5;
+  const onlySpecial = Boolean(options?.onlySpecialMarkets);
+  const maxPicksCap = Number.isFinite(Number(options?.maxPicks)) && Number(options.maxPicks) > 0 ? Number(options.maxPicks) : s.picksPerDay;
 
   const enriched = candidates.map((c) => {
     const ctx = contextMatches?.[c.eventId];
@@ -628,6 +772,7 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
     if (!Number.isFinite(startMs) || startMs > horizon || startMs < now + 20 * 60 * 1000) return false;
     if (!s.sports.includes(c.sport)) return false;
     if (!isVerifiableCandidate(c)) return false;
+    if (onlySpecial && !SPECIAL_MARKETS.has(c.market)) return false;
     // Spreads são especialidade do Basket (e Valor se tiver forte +EV)
     if (c.market === 'spreads' && agent.id !== 'basket' && !(agent.id === 'valor' && c.ev >= 0.03)) return false;
     if (c.odd < s.minOdd || c.odd > s.maxOdd) return false;
@@ -665,12 +810,13 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
       const lw = clamp(Number(lwMap[c.league] ?? 1), 0.70, 1.35);
       const mw = clamp(Number(mwMap[`${c.sport}|${c.market}`] ?? 1), 0.70, 1.35);
       const steamBonus = agent.id === 'valor' && c._steamDrop >= 0.04 ? Math.min(0.06, c._steamDrop * 0.5) : 0;
+      const specBonus = (SPECIAL_MARKETS.has(c.market) && c.fundScore >= 56 && c.ev >= 0.008 && (agent.id === 'futebol' || agent.id === 'valor' || agent.id === 'combinadas')) ? 0.016 : 0;
       const fundBonus = (c.fundScore - 50) / 500;
-      let score = (c.ev * 1.1 + fundBonus * 1.5 + c.pModel * 0.14 + steamBonus) * w * lw * mw;
+      let score = (c.ev * 1.1 + fundBonus * 1.5 + c.pModel * 0.14 + steamBonus + specBonus) * w * lw * mw;
       if (agent.id === 'conservador') score = (c.pModel * 0.65 + c.ev * 0.45 + fundBonus * 1.4 + (c.market === 'dc' || c.market === 'dnb' ? 0.02 : 0)) * w * lw * mw;
-      if (agent.id === 'valor') score = (c.ev * 1.7 + fundBonus * 1.1 + c.pModel * 0.08 + steamBonus) * w * lw * mw;
-      if (agent.id === 'futebol' || agent.id === 'basket') score = (c.ev * 1.0 + fundBonus * 1.8 + c.pModel * 0.18) * w * lw * mw;
-      if (agent.id === 'combinadas') score = (c.pModel * 0.55 + c.ev * 0.6 + fundBonus * 1.3 + (c.market === 'dc' ? 0.015 : 0)) * w * lw * mw;
+      if (agent.id === 'valor') score = (c.ev * 1.7 + fundBonus * 1.1 + c.pModel * 0.08 + steamBonus + specBonus) * w * lw * mw;
+      if (agent.id === 'futebol' || agent.id === 'basket') score = (c.ev * 1.0 + fundBonus * 1.8 + c.pModel * 0.18 + (agent.id === 'futebol' ? specBonus : 0)) * w * lw * mw;
+      if (agent.id === 'combinadas') score = (c.pModel * 0.55 + c.ev * 0.6 + fundBonus * 1.3 + (c.market === 'dc' ? 0.015 : 0) + specBonus) * w * lw * mw;
       return { ...c, _w: w, _score: score };
     })
     .filter((c) => c._w >= 0.35)
@@ -738,25 +884,33 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
 
   const picks = [];
   const usedEvents = new Set();
-  for (const c of ranked) {
-    if (picks.length >= s.picksPerDay) break;
-    if (usedEvents.has(c.eventId)) continue;
-    usedEvents.add(c.eventId);
-    const stk = computeDynamicStake(agent, c, bank, false);
-    picks.push({
-      id: `sim_${agent.id}_${now}_${Math.random().toString(36).slice(2, 6)}`,
-      agentId: agent.id,
-      ...strip(c),
-      stake: stk.stake,
-      stakeTier: stk.tier,
-      stakeReason: stk.stakeReason,
-      createdAt: now,
-      status: 'PENDING',
-      score: null,
-      settledAt: null,
-      pnl: 0,
-    });
-  }
+  const mktCounts = {};
+  const maxPerMkt = onlySpecial ? 1 : 2;
+  const pickLoop = (enforceMktCap) => {
+    for (const c of ranked) {
+      if (picks.length >= maxPicksCap) break;
+      if (usedEvents.has(c.eventId)) continue;
+      if (enforceMktCap && (mktCounts[c.market] || 0) >= maxPerMkt) continue;
+      usedEvents.add(c.eventId);
+      mktCounts[c.market] = (mktCounts[c.market] || 0) + 1;
+      const stk = computeDynamicStake(agent, c, bank, false);
+      picks.push({
+        id: `sim_${agent.id}_${now}_${Math.random().toString(36).slice(2, 6)}`,
+        agentId: agent.id,
+        ...strip(c),
+        stake: stk.stake,
+        stakeTier: stk.tier,
+        stakeReason: stk.stakeReason,
+        createdAt: now,
+        status: 'PENDING',
+        score: null,
+        settledAt: null,
+        pnl: 0,
+      });
+    }
+  };
+  pickLoop(true);
+  if (picks.length < maxPicksCap && !onlySpecial) pickLoop(false);
   return { picks, tickets: [] };
 }
 

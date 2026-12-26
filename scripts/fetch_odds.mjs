@@ -6,9 +6,11 @@ import { buildAlertMessages, sendTelegramAlert } from './notify_telegram.mjs';
 // Modos:
 //   node scripts/fetch_odds.mjs                  -> manhã: fecha resultados, recolhe odds+contexto e cria apostas dos 5 agentes
 //   node scripts/fetch_odds.mjs --settle         -> fim do dia: verifica resultados, atualiza banca e agentes aprendem
-//   node scripts/fetch_odds.mjs --refresh-context -> atualiza apenas context.json (ESPN + EuroLeague, 0 créditos API)
+//   node scripts/fetch_odds.mjs --refresh-context -> atualiza context.json (ESPN + EuroLeague, 0 créditos API)
+//   node scripts/fetch_odds.mjs --refresh-context --topup-specials -> também permite aos agentes adicionar apostas nos novos mercados (0 créditos)
 const SETTLE_ONLY = process.argv.includes('--settle');
 const REFRESH_CONTEXT_ONLY = process.argv.includes('--refresh-context');
+const TOPUP_SPECIALS = process.argv.includes('--topup-specials');
 const FORCE_ALL = process.argv.includes('--force-all') || process.env.FORCE_ALL === 'true';
 const EUROLEAGUE_GAMES_URL =
   'https://feeds.incrowdsports.com/provider/euroleague-feeds/v2/competitions/E/seasons/E2026/games?limit=400';
@@ -165,7 +167,17 @@ function bucketKeysFor(m) {
         ? `${m.sport}_dnb`
         : m.market === 'spreads'
           ? `${m.sport}_spreads`
-          : `${m.sport}_h2h`;
+          : m.market === 'btts'
+            ? `${m.sport}_btts_${m.side}`
+            : m.market === 'team_totals'
+              ? `${m.sport}_team_totals`
+              : m.market === 'corners'
+                ? `${m.sport}_corners_${m.side}`
+                : m.market === 'cards'
+                  ? `${m.sport}_cards_${m.side}`
+                  : m.market === 'sot'
+                    ? `${m.sport}_sot_${m.side}`
+                    : `${m.sport}_h2h`;
   return [`sp:${m.sport}`, `sm:${mk}`, `od:${oddTier(m.odd)}`];
 }
 
@@ -216,9 +228,30 @@ function learnFromSettledPick(model, pick) {
 }
 
 // ---------- Verificação de resultados ----------
-export function gradeOutcome(leg, hs, as) {
+export function gradeOutcome(leg, hs, as, stats = null) {
   // ténis: só temos o vencedor, não o total de jogos
   if (leg.sport === 'T' && leg.market === 'totals') return 'VOID';
+  if (leg.market === 'corners') {
+    const val = stats && Number.isFinite(Number(stats.cornersTotal)) ? Number(stats.cornersTotal) : NaN;
+    const line = Number(leg.line);
+    if (!Number.isFinite(val) || !Number.isFinite(line)) return null;
+    if (val === line) return 'VOID';
+    return leg.side === 'under' ? (val < line ? 'GREEN' : 'RED') : (val > line ? 'GREEN' : 'RED');
+  }
+  if (leg.market === 'cards') {
+    const val = stats && Number.isFinite(Number(stats.cardsTotal)) ? Number(stats.cardsTotal) : NaN;
+    const line = Number(leg.line);
+    if (!Number.isFinite(val) || !Number.isFinite(line)) return null;
+    if (val === line) return 'VOID';
+    return leg.side === 'under' ? (val < line ? 'GREEN' : 'RED') : (val > line ? 'GREEN' : 'RED');
+  }
+  if (leg.market === 'sot') {
+    const val = stats && Number.isFinite(Number(stats.sotTotal)) ? Number(stats.sotTotal) : NaN;
+    const line = Number(leg.line);
+    if (!Number.isFinite(val) || !Number.isFinite(line)) return null;
+    if (val === line) return 'VOID';
+    return leg.side === 'under' ? (val < line ? 'GREEN' : 'RED') : (val > line ? 'GREEN' : 'RED');
+  }
   if (!Number.isFinite(hs) || !Number.isFinite(as)) return null;
   if (leg.market === 'h2h') {
     if (leg.side === 'draw') return hs === as ? 'GREEN' : 'RED';
@@ -255,6 +288,17 @@ export function gradeOutcome(leg, hs, as) {
     if (hs === as) return 'VOID';
     if (leg.side === 'home') return hs > as ? 'GREEN' : 'RED';
     if (leg.side === 'away') return as > hs ? 'GREEN' : 'RED';
+  }
+  if (leg.market === 'btts') {
+    const yes = hs > 0 && as > 0;
+    return (leg.side === 'no' ? !yes : yes) ? 'GREEN' : 'RED';
+  }
+  if (leg.market === 'team_totals') {
+    const val = String(leg.side || '').startsWith('away') ? as : hs;
+    const line = Number(leg.line);
+    if (!Number.isFinite(line)) return null;
+    if (val === line) return 'VOID';
+    return String(leg.side || '').includes('under') ? (val < line ? 'GREEN' : 'RED') : (val > line ? 'GREEN' : 'RED');
   }
   return null;
 }
@@ -303,13 +347,63 @@ async function fetchEspnScores(espnPath, yyyymmdd) {
         const hs = scoreOf(home);
         const as = scoreOf(away);
         if (hName && aName && Number.isFinite(hs) && Number.isFinite(as)) {
-          out.push({ date: Date.parse(comp.date || ev.date), home: hName, away: aName, homeScore: hs, awayScore: as, tennis: espnPath.startsWith('tennis') });
+          out.push({
+            date: Date.parse(comp.date || ev.date),
+            eventId: String(ev.id || comp.id || ''),
+            espnPath,
+            home: hName,
+            away: aName,
+            homeScore: hs,
+            awayScore: as,
+            tennis: espnPath.startsWith('tennis'),
+          });
         }
       }
     }
     return out;
   } catch {
     return [];
+  }
+}
+
+const espnBoxStatsCache = new Map();
+async function fetchEspnBoxStats(espnPath, eventId) {
+  if (!espnPath || !eventId || espnPath.startsWith('tennis')) return null;
+  const key = `${espnPath}:${eventId}`;
+  if (espnBoxStatsCache.has(key)) return espnBoxStatsCache.get(key);
+  try {
+    const res = await fetch(
+      `https://site.api.espn.com/apis/site/v2/sports/${espnPath}/summary?event=${encodeURIComponent(eventId)}`,
+      { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(7000) }
+    );
+    if (!res.ok) { espnBoxStatsCache.set(key, null); return null; }
+    const sum = await res.json();
+    const teams = sum?.boxscore?.teams || [];
+    if (teams.length < 2) { espnBoxStatsCache.set(key, null); return null; }
+    const read = (tb, nm) => {
+      const v = Number(tb?.statistics?.find((s) => s.name === nm)?.displayValue);
+      return Number.isFinite(v) ? v : null;
+    };
+    const [t0, t1] = teams;
+    const c0 = read(t0, 'wonCorners'), c1 = read(t1, 'wonCorners');
+    const y0 = read(t0, 'yellowCards'), y1 = read(t1, 'yellowCards');
+    const r0 = read(t0, 'redCards'), r1 = read(t1, 'redCards');
+    const s0 = read(t0, 'shotsOnTarget'), s1 = read(t1, 'shotsOnTarget');
+    const obj = {
+      team0: String(t0?.team?.displayName || ''),
+      corners0: c0, corners1: c1,
+      cornersTotal: c0 != null && c1 != null ? c0 + c1 : null,
+      cards0: (y0 != null || r0 != null) ? (y0 || 0) + (r0 || 0) : null,
+      cards1: (y1 != null || r1 != null) ? (y1 || 0) + (r1 || 0) : null,
+      cardsTotal: (y0 != null || y1 != null || r0 != null || r1 != null) ? (y0 || 0) + (y1 || 0) + (r0 || 0) + (r1 || 0) : null,
+      sot0: s0, sot1: s1,
+      sotTotal: s0 != null && s1 != null ? s0 + s1 : null,
+    };
+    espnBoxStatsCache.set(key, obj);
+    return obj;
+  } catch {
+    espnBoxStatsCache.set(key, null);
+    return null;
   }
 }
 
@@ -395,10 +489,15 @@ async function settlePendingSimulations(sim) {
         );
         if (hit) {
           const swapped = !(namesMatch(hit.home, it.home, it.sport === 'T') && namesMatch(hit.away, it.away, it.sport === 'T'));
+          let boxStats = null;
+          if ((it.market === 'corners' || it.market === 'cards' || it.market === 'sot') && hit.eventId) {
+            boxStats = await fetchEspnBoxStats(hit.espnPath || p, hit.eventId);
+          }
           it._res = {
             hs: swapped ? hit.awayScore : hit.homeScore,
             as: swapped ? hit.homeScore : hit.awayScore,
             tennis: hit.tennis,
+            stats: boxStats,
           };
           break outer;
         }
@@ -433,14 +532,21 @@ async function settlePendingSimulations(sim) {
   }
 
   const settled = [];
-  const label = (r) => (r.tennis ? (r.hs > r.as ? 'Vitória do 1.º jogador' : 'Vitória do 2.º jogador') : `${r.hs} - ${r.as}`);
+  const label = (r, leg) => {
+    if (r.tennis) return r.hs > r.as ? 'Vitória do 1.º jogador' : 'Vitória do 2.º jogador';
+    const base = `${r.hs} - ${r.as}`;
+    if (leg?.market === 'corners' && Number.isFinite(r.stats?.cornersTotal)) return `${r.stats.cornersTotal} cantos (${r.stats.corners0}-${r.stats.corners1}) · ${base}`;
+    if (leg?.market === 'cards' && Number.isFinite(r.stats?.cardsTotal)) return `${r.stats.cardsTotal} cartões (${r.stats.cards0}-${r.stats.cards1}) · ${base}`;
+    if (leg?.market === 'sot' && Number.isFinite(r.stats?.sotTotal)) return `${r.stats.sotTotal} rem. baliza (${r.stats.sot0}-${r.stats.sot1}) · ${base}`;
+    return base;
+  };
 
   for (const p of sim.picks) {
     if (p.status !== 'PENDING') continue;
     let res = null;
     if (p._res) {
-      res = gradeOutcome(p, p._res.hs, p._res.as);
-      if (res) p.score = label(p._res);
+      res = gradeOutcome(p, p._res.hs, p._res.as, p._res.stats || null);
+      if (res) p.score = label(p._res, p);
     } else if (Date.parse(p.commenceTime) < (p.agentId ? staleVoidCutoff : Date.now() - 48 * 3600 * 1000)) {
       res = 'VOID';
       p.score = 'Sem resultado oficial disponível (stake devolvida)';
@@ -460,10 +566,10 @@ async function settlePendingSimulations(sim) {
     for (const l of tk.legs || []) {
       if (l.status !== 'PENDING') continue;
       if (l._res) {
-        const r = gradeOutcome(l, l._res.hs, l._res.as);
+        const r = gradeOutcome(l, l._res.hs, l._res.as, l._res.stats || null);
         if (r) {
           l.status = r;
-          l.score = label(l._res);
+          l.score = label(l._res, l);
         }
       } else if (Date.parse(l.commenceTime) < staleVoidCutoff) {
         l.status = 'VOID';
@@ -503,7 +609,37 @@ function powerDevig(prices) {
   return prices.map((x) => x ** -k / tot);
 }
 
-export function extractCandidateLegs(events, model) {
+function poissonOverP(lambda, line) {
+  const maxK = Math.floor(line);
+  if (!(lambda > 0)) return 0;
+  let cdf = 0;
+  let term = Math.exp(-lambda);
+  for (let k = 0; k <= maxK; k++) {
+    cdf += term;
+    term *= lambda / (k + 1);
+  }
+  return clamp(1 - cdf, 0.02, 0.98);
+}
+
+function solveSoccerLambdas(pH, pA, pO25) {
+  let lo = 1.4, hi = 4.2;
+  for (let it = 0; it < 14; it++) {
+    const mid = (lo + hi) / 2;
+    if (poissonOverP(mid, 2.5) < pO25) lo = mid;
+    else hi = mid;
+  }
+  const totLam = (lo + hi) / 2;
+  const ratio = clamp(pH / Math.max(0.05, pH + pA), 0.18, 0.82);
+  const lh = totLam * ratio;
+  const la = totLam - lh;
+  const p00 = Math.exp(-(lh + la)) * (1 - lh * la * -0.08);
+  const pH0 = Math.exp(-la);
+  const p0A = Math.exp(-lh);
+  const pBtts = clamp(1 - pH0 - p0A + p00, 0.12, 0.88);
+  return { lh, la, pBtts, pHomeO15: poissonOverP(lh, 1.5), pAwayO15: poissonOverP(la, 1.5) };
+}
+
+export function extractCandidateLegs(events, model, contextMatches = {}) {
   const out = [];
   const now = Date.now();
   for (const g of events) {
@@ -511,6 +647,7 @@ export function extractCandidateLegs(events, model) {
     if (!Number.isFinite(startMs) || startMs < now + 30 * 60 * 1000) continue;
     const sport = g.sport_key[0] === 's' ? 'F' : g.sport_key[0] === 'b' ? 'B' : 'T';
     const h2hBySide = {};
+    let pOver25 = null;
     const marketsList = g.sport_key === 'basketball_nba' ? ['h2h', 'totals', 'spreads'] : ['h2h', 'totals'];
     for (const mk of marketsList) {
       const books = (g.bookmakers || [])
@@ -599,6 +736,7 @@ export function extractCandidateLegs(events, model) {
         };
         out.push(legObj);
         if (mk === 'h2h' && sport === 'F') h2hBySide[side] = legObj;
+        if (mk === 'totals' && sport === 'F' && side === 'over' && Math.abs((line || 0) - 2.5) < 0.2) pOver25 = pBase;
       });
     }
     if (sport === 'F') {
@@ -655,6 +793,109 @@ export function extractCandidateLegs(events, model) {
             pushSynthetic('dnb', 'away', `DNB ${g.away_team} (Empate Anula)`, pDnbA, oddDnbA, 'Mercado EU (DNB)');
           }
         }
+
+        // Novos mercados de futebol (0 créditos API — verificáveis oficialmente na ESPN)
+        const estOdd = (p) => +Math.max(1.05, 0.945 / clamp(p, 0.05, 0.94)).toFixed(2);
+        const pushProp = (mk, side, line, label, pMkt, pMod, bookmaker, refSource, confBase = 66) => {
+          const odd = estOdd(pMkt);
+          if (odd < 1.25 || odd > 3.60) return;
+          const pB = clamp(pMkt, 0.05, 0.95);
+          const pRaw = clamp(pMod, 0.05, 0.95);
+          const cal = calibrateProb(model, pRaw, { sport, market: mk, side, odd });
+          out.push({
+            key: `${g.id}:${mk}:${side}:${line ?? ''}`,
+            eventId: String(g.id),
+            sport,
+            sportKey: g.sport_key,
+            league: g.sport_title || g.sport_key,
+            home: g.home_team,
+            away: g.away_team,
+            commenceTime: g.commence_time,
+            threeWay: false,
+            market: mk,
+            side,
+            line,
+            label,
+            odd,
+            bookmaker,
+            refSource,
+            pBase: +pB.toFixed(4),
+            pModel: +cal.p.toFixed(4),
+            ev: +(cal.p * odd - 1).toFixed(4),
+            conf: clamp(confBase + cal.confAdj, 40, 90),
+          });
+        };
+
+        // 1) BTTS (Ambas Marcam) & Golos de Equipa via Dixon-Coles calibrado ao mercado real
+        const lam = solveSoccerLambdas(hLeg.pBase, aLeg.pBase, pOver25 ?? 0.52);
+        const ctx = contextMatches?.[String(g.id)];
+        const hs = ctx?.home?.stats || {};
+        const as = ctx?.away?.stats || {};
+        let pBttsMod = lam.pBtts;
+        if (hs.bttsRate != null && as.bttsRate != null) {
+          const histBtts = (Number(hs.bttsRate) + Number(as.bttsRate)) / 200;
+          pBttsMod = clamp(lam.pBtts * 0.65 + histBtts * 0.35, lam.pBtts - 0.09, lam.pBtts + 0.09);
+        }
+        pushProp('btts', 'yes', null, 'Ambas Marcam: Sim (BTTS)', lam.pBtts, pBttsMod, 'Mercado EU (BTTS)', 'Dixon-Coles EU', 68);
+        pushProp('btts', 'no', null, 'Ambas Marcam: Não (BTTS)', 1 - lam.pBtts, 1 - pBttsMod, 'Mercado EU (BTTS)', 'Dixon-Coles EU', 68);
+
+        // 2) Golos de Equipa (+1.5 golos)
+        let pH15Mod = lam.pHomeO15, pA15Mod = lam.pAwayO15;
+        if (ctx?.home?.avgF != null && ctx?.away?.avgA != null) {
+          const lhHist = clamp((Number(ctx.home.avgF) + Number(ctx.away.avgA)) / 2, 0.3, 3.6);
+          pH15Mod = clamp(lam.pHomeO15 * 0.62 + poissonOverP(lhHist, 1.5) * 0.38, lam.pHomeO15 - 0.09, lam.pHomeO15 + 0.09);
+        }
+        if (ctx?.away?.avgF != null && ctx?.home?.avgA != null) {
+          const laHist = clamp((Number(ctx.away.avgF) + Number(ctx.home.avgA)) / 2, 0.3, 3.6);
+          pA15Mod = clamp(lam.pAwayO15 * 0.62 + poissonOverP(laHist, 1.5) * 0.38, lam.pAwayO15 - 0.09, lam.pAwayO15 + 0.09);
+        }
+        pushProp('team_totals', 'home_over', 1.5, `${g.home_team} +1.5 golos`, lam.pHomeO15, pH15Mod, 'Mercado EU (Golos Equipa)', 'Dixon-Coles EU', 66);
+        pushProp('team_totals', 'away_over', 1.5, `${g.away_team} +1.5 golos`, lam.pAwayO15, pA15Mod, 'Mercado EU (Golos Equipa)', 'Dixon-Coles EU', 66);
+
+        // 3) Cantos, Cartões e Remates à Baliza (modelo Poisson sobre boxscores reais da ESPN)
+        const hasSample = (Number(hs.sample) || 0) >= 2 && (Number(as.sample) || 0) >= 2;
+        if (hasSample && hs.corners != null && as.corners != null) {
+          const hC = Number(hs.corners), aC = Number(as.corners);
+          const rawLam = (hs.cornersA != null && as.cornersA != null)
+            ? ((hC + Number(as.cornersA)) / 2 + (aC + Number(hs.cornersA)) / 2)
+            : (hC + aC);
+          const lamMkt = 9.7 + clamp(Math.abs(hLeg.pBase - aLeg.pBase) * 0.7, 0, 0.45);
+          const lamMod = clamp(rawLam * 0.62 + 9.7 * 0.38, 6.2, 13.8);
+          for (const ln of [8.5, 9.5, 10.5]) {
+            const pM = poissonOverP(lamMkt, ln);
+            const pMd = clamp(poissonOverP(lamMod, ln), pM - 0.10, pM + 0.10);
+            pushProp('corners', 'over', ln, `Mais de ${ln} cantos`, pM, pMd, 'Mercado EU (Cantos)', 'Modelo ESPN (Cantos)', 65);
+            pushProp('corners', 'under', ln, `Menos de ${ln} cantos`, 1 - pM, 1 - pMd, 'Mercado EU (Cantos)', 'Modelo ESPN (Cantos)', 65);
+          }
+        }
+        if (hasSample && hs.cardsF != null && as.cardsF != null) {
+          const hCd = Number(hs.cardsF), aCd = Number(as.cardsF);
+          const rawLam = (hs.cardsA != null && as.cardsA != null)
+            ? ((hCd + Number(as.cardsA)) / 2 + (aCd + Number(hs.cardsA)) / 2)
+            : (hCd + aCd);
+          const lamMkt = 4.1;
+          const lamMod = clamp(rawLam * 0.60 + 4.1 * 0.40, 2.2, 6.8);
+          for (const ln of [3.5, 4.5]) {
+            const pM = poissonOverP(lamMkt, ln);
+            const pMd = clamp(poissonOverP(lamMod, ln), pM - 0.10, pM + 0.10);
+            pushProp('cards', 'over', ln, `Mais de ${ln} cartões`, pM, pMd, 'Mercado EU (Cartões)', 'Modelo ESPN (Cartões)', 62);
+            pushProp('cards', 'under', ln, `Menos de ${ln} cartões`, 1 - pM, 1 - pMd, 'Mercado EU (Cartões)', 'Modelo ESPN (Cartões)', 62);
+          }
+        }
+        if (hasSample && hs.sotF != null && as.sotF != null) {
+          const hS = Number(hs.sotF), aS = Number(as.sotF);
+          const rawLam = (hs.sotA != null && as.sotA != null)
+            ? ((hS + Number(as.sotA)) / 2 + (aS + Number(hs.sotA)) / 2)
+            : (hS + aS);
+          const lamMkt = 8.2;
+          const lamMod = clamp(rawLam * 0.60 + 8.2 * 0.40, 5.0, 12.2);
+          for (const ln of [7.5, 8.5]) {
+            const pM = poissonOverP(lamMkt, ln);
+            const pMd = clamp(poissonOverP(lamMod, ln), pM - 0.10, pM + 0.10);
+            pushProp('sot', 'over', ln, `Mais de ${ln} remates à baliza`, pM, pMd, 'Mercado EU (Remates)', 'Modelo ESPN (Remates)', 64);
+            pushProp('sot', 'under', ln, `Menos de ${ln} remates à baliza`, 1 - pM, 1 - pMd, 'Mercado EU (Remates)', 'Modelo ESPN (Remates)', 64);
+          }
+        }
       }
     }
   }
@@ -666,7 +907,7 @@ const tennisVerifiable = (c) => c.sport !== 'T' || (/atp|wta|united cup|grand sl
 
 function addDailySimulations(sim, agentsState, events, contextMatches = {}, shadow = []) {
   const today = new Date().toISOString().slice(0, 10);
-  const candidates = extractCandidateLegs(events, sim.model);
+  const candidates = extractCandidateLegs(events, sim.model, contextMatches);
   const shadowOpenMap = {};
   for (const s of shadow || []) {
     if (s?.key && Number(s.odd) > 1.01 && !shadowOpenMap[s.key]) {
@@ -1995,7 +2236,7 @@ async function fetchMatchContext(events) {
   const buildSoccerDeepStats = (espnPath, sum, teamName) => {
     const l5 = (sum?.lastFiveGames || []).find((g) => sgTeamMatch(g?.team?.displayName || g?.team?.shortDisplayName || '', teamName));
     const evs = sortLastFiveNewest(l5?.events).slice(0, 3);
-    let sotF = 0, sotA = 0, shF = 0, shA = 0, poss = 0, corn = 0, pass = 0, n = 0, pN = 0;
+    let sotF = 0, sotA = 0, shF = 0, shA = 0, poss = 0, corn = 0, cornA = 0, cardsF = 0, cardsA = 0, foulsF = 0, pass = 0, n = 0, pN = 0, cN = 0, fN = 0;
     let starters = [];
     let startersMatch = null;
     for (const pe of evs) {
@@ -2011,15 +2252,25 @@ async function fetchMatchContext(events) {
       };
       const msot = stat(me, 'shotsOnTarget'), osot = op ? stat(op, 'shotsOnTarget') : null;
       const msh = stat(me, 'totalShots'), osh = op ? stat(op, 'totalShots') : null;
-      const mpo = stat(me, 'possessionPct'), mco = stat(me, 'wonCorners'), mpa = stat(me, 'passPct');
+      const mpo = stat(me, 'possessionPct'), mco = stat(me, 'wonCorners'), oco = op ? stat(op, 'wonCorners') : null, mpa = stat(me, 'passPct');
+      const myl = stat(me, 'yellowCards'), oyl = op ? stat(op, 'yellowCards') : null;
+      const mrd = stat(me, 'redCards'), ord = op ? stat(op, 'redCards') : null;
+      const mfl = stat(me, 'foulsCommitted');
       if (msot != null || msh != null) {
         sotF += msot || 0;
         sotA += osot || 0;
         shF += msh || 0;
         shA += osh || 0;
         corn += mco || 0;
+        cornA += oco || 0;
         n++;
       }
+      if (myl != null || mrd != null || oyl != null || ord != null) {
+        cardsF += (myl || 0) + (mrd || 0);
+        cardsA += (oyl || 0) + (ord || 0);
+        cN++;
+      }
+      if (mfl != null) { foulsF += mfl; fN++; }
       if (mpo != null) { poss += mpo; pN++; }
       if (mpa != null) pass += mpa <= 1 ? mpa * 100 : mpa;
       if (!starters.length && Array.isArray(psum?.rosters)) {
@@ -2043,6 +2294,10 @@ async function fetchMatchContext(events) {
         shotsA: +(shA / n).toFixed(1),
         poss: pN ? +(poss / pN).toFixed(1) : null,
         corners: +(corn / n).toFixed(1),
+        cornersA: +(cornA / n).toFixed(1),
+        cardsF: cN ? +(cardsF / cN).toFixed(1) : null,
+        cardsA: cN ? +(cardsA / cN).toFixed(1) : null,
+        foulsF: fN ? +(foulsF / fN).toFixed(1) : null,
         passPct: pass ? +(pass / n).toFixed(1) : null,
         sample: n,
       } : {},
@@ -2274,6 +2529,61 @@ async function main() {
     const context = await fetchMatchContext(events);
     writeJsonAtomic(root('context.json'), context, 0);
     console.log(`Contexto atualizado (0 créditos API): ${Object.keys(context.matches).length}/${events.length} jogos (ESPN + EuroLeague).`);
+    if (TOPUP_SPECIALS) {
+      const sim = loadSim(root('sim.json'));
+      const agentsState = loadAgents(root('agents.json'));
+      const shadow = existsSync(root('shadow.json')) ? JSON.parse(readFileSync(root('shadow.json'), 'utf8')) : [];
+      const shadowOpenMap = {};
+      for (const s of shadow || []) {
+        if (s?.key && Number(s.odd) > 1.01 && !shadowOpenMap[s.key]) shadowOpenMap[s.key] = Number(s.odd);
+      }
+      const candidates = extractCandidateLegs(events, sim.model, context.matches);
+      const specialSet = new Set(['corners', 'cards', 'sot', 'btts', 'team_totals']);
+      const specialCount = candidates.filter((c) => specialSet.has(c.market)).length;
+      const now = Date.now();
+      const today = new Date(now).toISOString().slice(0, 10);
+      let added = 0;
+      for (const agent of agentsState.agents) {
+        if (agent.strategy?.mode === 'combos' || !agent.strategy?.sports?.includes('F')) continue;
+        const alreadySpecialToday = sim.picks.some(
+          (p) => p.agentId === agent.id && specialSet.has(p.market) && new Date(p.createdAt || 0).toISOString().slice(0, 10) === today
+        );
+        if (alreadySpecialToday) {
+          console.log(`  ${agent.icon} ${agent.name}: já tem picks especiais hoje`);
+          continue;
+        }
+        const pendingEvs = new Set([
+          ...sim.picks.filter((p) => p.status === 'PENDING' && p.agentId === agent.id).map((p) => p.eventId),
+          ...sim.tickets.filter((t) => t.status === 'PENDING' && t.agentId === agent.id).flatMap((t) => (t.legs || []).map((l) => l.eventId)),
+        ]);
+        const { picks } = selectAgentPicks(agent, candidates, pendingEvs, now, context.matches, shadowOpenMap, {
+          onlySpecialMarkets: true,
+          maxPicks: agent.id === 'conservador' ? 1 : 2,
+        });
+        if (picks.length) {
+          sim.picks.unshift(...picks);
+          added += picks.length;
+          console.log(`  ${agent.icon} ${agent.name}: +${picks.length} picks especiais (${picks.map((p) => `${p.market}: ${p.label} @${p.odd}`).join(' | ')})`);
+        } else {
+          console.log(`  ${agent.icon} ${agent.name}: sem picks especiais qualificados hoje`);
+        }
+      }
+      if (added > 0) {
+        sim.picks = sim.picks.slice(0, 500);
+        sim.updatedAt = now;
+        for (const ag of agentsState.agents) {
+          ag.stats.pending =
+            sim.picks.filter((p) => p.status === 'PENDING' && p.agentId === ag.id).length +
+            sim.tickets.filter((t) => t.status === 'PENDING' && t.agentId === ag.id).length;
+        }
+        reviewAllAgents(agentsState, sim, [], now, { shadow, contextMatches: context.matches });
+        writeJsonAtomic(root('sim.json'), sim);
+        writeJsonAtomic(root('agents.json'), agentsState);
+        const valorAgent = agentsState.agents.find((a) => a.id === 'valor') || agentsState.agents[0];
+        writeJsonAtomic(root('agent.json'), valorAgent);
+      }
+      console.log(`Top-up mercados especiais concluído (0 créditos API): ${specialCount} candidatos especiais, +${added} novas apostas.`);
+    }
     return;
   }
 

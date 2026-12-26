@@ -94,8 +94,29 @@ try {
 } catch (e) {}
 
 let _liveSettledCache = { key: '', data: null };
-function gradeOutcomeClient(leg, hs, as) {
+function gradeOutcomeClient(leg, hs, as, stats = null) {
   if (leg.sport === 'T' && leg.market === 'totals') return 'VOID';
+  if (leg.market === 'corners') {
+    const val = stats && Number.isFinite(Number(stats.cornersTotal)) ? Number(stats.cornersTotal) : NaN;
+    const line = Number(leg.line);
+    if (!Number.isFinite(val) || !Number.isFinite(line)) return null;
+    if (val === line) return 'VOID';
+    return leg.side === 'under' ? (val < line ? 'GREEN' : 'RED') : (val > line ? 'GREEN' : 'RED');
+  }
+  if (leg.market === 'cards') {
+    const val = stats && Number.isFinite(Number(stats.cardsTotal)) ? Number(stats.cardsTotal) : NaN;
+    const line = Number(leg.line);
+    if (!Number.isFinite(val) || !Number.isFinite(line)) return null;
+    if (val === line) return 'VOID';
+    return leg.side === 'under' ? (val < line ? 'GREEN' : 'RED') : (val > line ? 'GREEN' : 'RED');
+  }
+  if (leg.market === 'sot') {
+    const val = stats && Number.isFinite(Number(stats.sotTotal)) ? Number(stats.sotTotal) : NaN;
+    const line = Number(leg.line);
+    if (!Number.isFinite(val) || !Number.isFinite(line)) return null;
+    if (val === line) return 'VOID';
+    return leg.side === 'under' ? (val < line ? 'GREEN' : 'RED') : (val > line ? 'GREEN' : 'RED');
+  }
   if (!Number.isFinite(hs) || !Number.isFinite(as)) return null;
   if (leg.market === 'h2h') {
     if (leg.side === 'draw') return hs === as ? 'GREEN' : 'RED';
@@ -137,7 +158,35 @@ function gradeOutcomeClient(leg, hs, as) {
     const yes = hs > 0 && as > 0;
     return (leg.side === 'no' ? !yes : yes) ? 'GREEN' : 'RED';
   }
+  if (leg.market === 'team_totals') {
+    const val = String(leg.side || '').startsWith('away') ? as : hs;
+    const line = Number(leg.line);
+    if (!Number.isFinite(line)) return null;
+    if (val === line) return 'VOID';
+    return String(leg.side || '').includes('under') ? (val < line ? 'GREEN' : 'RED') : (val > line ? 'GREEN' : 'RED');
+  }
   return null;
+}
+function extractBoxStatsFromCache(matchId) {
+  const arr = liveDetailCache[matchId]?.parsed?.stats;
+  if (!Array.isArray(arr) || !arr.length) return null;
+  const numPair = (labelRe) => {
+    const row = arr.find(s => labelRe.test(String(s?.label || '')));
+    if (!row) return null;
+    const a = parseFloat(String(row.home ?? '').replace(/[^\d.]/g, ''));
+    const b = parseFloat(String(row.away ?? '').replace(/[^\d.]/g, ''));
+    return (Number.isFinite(a) && Number.isFinite(b)) ? [a, b] : null;
+  };
+  const cor = numPair(/^cantos$/i);
+  const yc = numPair(/amarelos/i);
+  const rc = numPair(/vermelhos/i);
+  const sot = numPair(/remates .*baliza/i);
+  const cardsTotal = (yc || rc) ? ((yc ? yc[0] + yc[1] : 0) + (rc ? rc[0] + rc[1] : 0)) : null;
+  return {
+    cornersTotal: cor ? cor[0] + cor[1] : null,
+    cardsTotal,
+    sotTotal: sot ? sot[0] + sot[1] : null,
+  };
 }
 function findFinishedResultForPick(item) {
   if (!item || !item.home || !item.away || !liveScores.length) return null;
@@ -166,8 +215,21 @@ function findFinishedResultForPick(item) {
     if (!Number.isFinite(rawHs) || !Number.isFinite(rawAs)) continue;
     const hs = swapped ? rawAs : rawHs;
     const as = swapped ? rawHs : rawAs;
-    const label = isT ? (hs > as ? `Vitória ${item.home}` : `Vitória ${item.away}`) : `${hs} - ${as}`;
-    return { hs, as, tennis: isT, label };
+    const needBox = item.market === 'corners' || item.market === 'cards' || item.market === 'sot';
+    const boxStats = needBox ? extractBoxStatsFromCache(m.id) : null;
+    if (needBox) {
+      const ok = (item.market === 'corners' && Number.isFinite(boxStats?.cornersTotal))
+        || (item.market === 'cards' && Number.isFinite(boxStats?.cardsTotal))
+        || (item.market === 'sot' && Number.isFinite(boxStats?.sotTotal));
+      if (!ok) return null;
+    }
+    const label = isT
+      ? (hs > as ? `Vitória ${item.home}` : `Vitória ${item.away}`)
+      : (item.market === 'corners' && boxStats ? `${boxStats.cornersTotal} cantos · ${hs} - ${as}`
+        : item.market === 'cards' && boxStats ? `${boxStats.cardsTotal} cartões · ${hs} - ${as}`
+          : item.market === 'sot' && boxStats ? `${boxStats.sotTotal} rem. baliza · ${hs} - ${as}`
+            : `${hs} - ${as}`);
+    return { hs, as, tennis: isT, label, stats: boxStats };
   }
   return null;
 }
@@ -206,7 +268,7 @@ function getLiveSettledOfficial() {
     if (p.status !== 'PENDING') continue;
     const hit = findFinishedResultForPick(p);
     if (!hit) continue;
-    const st = gradeOutcomeClient(p, hit.hs, hit.as);
+    const st = gradeOutcomeClient(p, hit.hs, hit.as, hit.stats || null);
     if (!st) continue;
     p.status = st;
     p.score = hit.label;
@@ -221,7 +283,7 @@ function getLiveSettledOfficial() {
       if (l.status !== 'PENDING') continue;
       const hit = findFinishedResultForPick(l);
       if (!hit) continue;
-      const st = gradeOutcomeClient(l, hit.hs, hit.as);
+      const st = gradeOutcomeClient(l, hit.hs, hit.as, hit.stats || null);
       if (!st) continue;
       l.status = st;
       l.score = hit.label;
@@ -292,11 +354,14 @@ function resetLocalAgentSim() {
   saveLocalAgentSim();
   render();
 }
-const agSegKey = p => `${p.sport}|${p.market === 'totals' ? 'totals' : p.market === 'dc' ? 'dc' : p.market === 'dnb' ? 'dnb' : p.market === 'spreads' ? 'spreads' : 'h2h'}|${oddTier(p.odd || 1.8)}`;
+const agSegKey = p => {
+  const m = ['totals','dc','dnb','spreads','btts','team_totals','corners','cards','sot'].includes(p.market) ? p.market : 'h2h';
+  return `${p.sport}|${m}|${oddTier(p.odd || 1.8)}`;
+};
 const agSegLabel = k => {
   const [s, m, t] = String(k || '').split('|');
   const T = { fav: 'favoritos <1.50', mid: 'odds 1.50–2.15', dog: 'underdogs >2.15' };
-  const M = { totals: 'Totais', dc: 'Dupla Hipótese', dnb: 'Empate Anula', spreads: 'Handicap/Spread', h2h: 'Vencedor' };
+  const M = { totals: 'Totais', dc: 'Dupla Hipótese', dnb: 'Empate Anula', spreads: 'Handicap/Spread', btts: 'Ambas Marcam', team_totals: 'Golos Equipa', corners: 'Cantos', cards: 'Cartões', sot: 'Remates Baliza', h2h: 'Vencedor' };
   return `${SP[s] || s} · ${M[m] || 'Vencedor'} · ${T[t] || t}`;
 };
 const PILLAR_META = [['form','Forma U5'],['off','Ataque / xG'],['def','Defesa'],['home','Fator Casa'],['inj','Boletim Médico'],['h2hRest','H2H / Fadiga']];
@@ -3271,7 +3336,7 @@ function getLiveSettledCombosDays() {
         if (l.status !== 'PENDING') continue;
         const hit = findFinishedResultForPick(l);
         if (!hit) continue;
-        const st = gradeOutcomeClient(l, hit.hs, hit.as);
+        const st = gradeOutcomeClient(l, hit.hs, hit.as, hit.stats || null);
         if (!st) continue;
         l.status = st;
         l.score = hit.label;
@@ -3915,9 +3980,15 @@ function inferBankLegMeta(l) {
       side = (l.away && teamTokensMatch(target, l.away, isT) && !teamTokensMatch(target, l.home, isT)) ? 'away' : 'home';
     } else if (/^(mais|menos|over|under)\s+(?:de\s+)?([\d.,]+)/.test(nm)) {
       const m = nm.match(/^(mais|menos|over|under)\s+(?:de\s+)?([\d.,]+)/);
-      market = 'totals';
+      market = /canto/.test(nm) ? 'corners' : /carto/.test(nm) ? 'cards' : /remate/.test(nm) ? 'sot' : 'totals';
       side = (m[1] === 'mais' || m[1] === 'over') ? 'over' : 'under';
       line = +String(m[2]).replace(',', '.');
+    } else if (/^(.+?)\s*\+\s*([\d.,]+)\s*golos?$/.test(nm)) {
+      const m = nm.match(/^(.+?)\s*\+\s*([\d.,]+)\s*golos?$/);
+      const target = m[1].trim();
+      market = 'team_totals';
+      line = +String(m[2]).replace(',', '.');
+      side = (l.away && teamTokensMatch(target, l.away, isT) && !teamTokensMatch(target, l.home, isT)) ? 'away_over' : 'home_over';
     } else if (/^(?:handicap|spread)\s+(.+?)\s*([+-][\d.,]+)/.test(nm)) {
       const m = nm.match(/^(?:handicap|spread)\s+(.+?)\s*([+-][\d.,]+)/);
       market = 'spreads';
@@ -4498,6 +4569,66 @@ function buildDerivedMarkets(e, sp, g, h2hMain, totMain){
     for(const[suf,sh,mkt,p] of glMkts){
       const id=`${e}_${suf}`,o=manual[id]||estOdd(p);
       addExtraLeg(e,{id,e,g:'goals_m',side:suf,cat:'⚽ Golos & Ambas Marcam',short:sh,mkt,pBase:p,p,aiDelta:0,o,conf:66,derived:true,refSource:'Dixon-Coles',why:`${whenShort(g.commence_time)} · xG implícito ${lh.toFixed(2)}-${la.toFixed(2)}`});
+    }
+
+    // Golos de Equipa (+1.5) via Dixon-Coles
+    const pHO15 = overP(lh, 1.5), pAO15 = overP(la, 1.5);
+    const ttMkts = [
+      ['tt_h15', `${g.home_team.split(' ')[0]} +1.5`, `${g.home_team} +1.5 golos`, pHO15, 'home_over'],
+      ['tt_a15', `${g.away_team.split(' ')[0]} +1.5`, `${g.away_team} +1.5 golos`, pAO15, 'away_over'],
+    ];
+    for(const [suf, sh, mkt, p, sd] of ttMkts){
+      const id=`${e}_${suf}`, o=manual[id]||estOdd(p);
+      if(o>=1.20 && o<=4.0){
+        addExtraLeg(e,{id,e,g:'team_totals',side:sd,line:1.5,cat:'🥅 Golos de Equipa',short:sh,mkt,pBase:p,p,aiDelta:0,o,conf:65,derived:true,refSource:'Dixon-Coles',why:`${whenShort(g.commence_time)} · xG equipa ${(sd==='home_over'?lh:la).toFixed(2)}`});
+      }
+    }
+
+    // Cantos, Cartões e Remates à Baliza (Modelo Poisson sobre boxscores reais ESPN)
+    const ctx = matchContext[e];
+    const hs = ctx?.home?.stats || {}, as = ctx?.away?.stats || {};
+    const hasSp = (Number(hs.sample)||0)>=2 && (Number(as.sample)||0)>=2;
+    const pOver = (lam, ln) => {
+      let cdf=0, term=Math.exp(-lam);
+      for(let k=0;k<=Math.floor(ln);k++){cdf+=term;term*=lam/(k+1)}
+      return clamp(1-cdf, 0.03, 0.97);
+    };
+    if(hasSp && hs.corners!=null && as.corners!=null){
+      const rawLam = (hs.cornersA!=null && as.cornersA!=null)
+        ? ((Number(hs.corners)+Number(as.cornersA))/2 + (Number(as.corners)+Number(hs.cornersA))/2)
+        : (Number(hs.corners)+Number(as.corners));
+      const lamMkt = 9.7 + clamp(Math.abs(pH-pA)*0.7, 0, 0.45);
+      const lamMod = clamp(rawLam*0.62 + 9.7*0.38, 6.2, 13.8);
+      for(const ln of [8.5, 9.5, 10.5]){
+        const pM = pOver(lamMkt, ln), pMd = clamp(pOver(lamMod, ln), pM-0.10, pM+0.10);
+        const oO = manual[`${e}_co_o${ln}`]||estOdd(pM), oU = manual[`${e}_co_u${ln}`]||estOdd(1-pM);
+        if(oO>=1.25 && oO<=3.6) addExtraLeg(e,{id:`${e}_co_o${ln}`,e,g:'corners',side:'over',line:ln,cat:'🚩 Cantos (Modelo ESPN)',short:`+${ln} cantos`,mkt:`Mais de ${ln} cantos`,pBase:pM,p:pMd,aiDelta:pMd-pM,o:oO,conf:65,derived:true,refSource:'ESPN Cantos',why:`Méd. U3: ${hs.corners} + ${as.corners} (est. ${lamMod.toFixed(1)})`});
+        if(oU>=1.25 && oU<=3.6) addExtraLeg(e,{id:`${e}_co_u${ln}`,e,g:'corners',side:'under',line:ln,cat:'🚩 Cantos (Modelo ESPN)',short:`-${ln} cantos`,mkt:`Menos de ${ln} cantos`,pBase:1-pM,p:1-pMd,aiDelta:pM-pMd,o:oU,conf:65,derived:true,refSource:'ESPN Cantos',why:`Méd. U3: ${hs.corners} + ${as.corners} (est. ${lamMod.toFixed(1)})`});
+      }
+    }
+    if(hasSp && hs.cardsF!=null && as.cardsF!=null){
+      const rawLam = (hs.cardsA!=null && as.cardsA!=null)
+        ? ((Number(hs.cardsF)+Number(as.cardsA))/2 + (Number(as.cardsF)+Number(hs.cardsA))/2)
+        : (Number(hs.cardsF)+Number(as.cardsF));
+      const lamMod = clamp(rawLam*0.60 + 4.1*0.40, 2.2, 6.8);
+      for(const ln of [3.5, 4.5]){
+        const pM = pOver(4.1, ln), pMd = clamp(pOver(lamMod, ln), pM-0.10, pM+0.10);
+        const oO = manual[`${e}_cd_o${ln}`]||estOdd(pM), oU = manual[`${e}_cd_u${ln}`]||estOdd(1-pM);
+        if(oO>=1.28 && oO<=3.6) addExtraLeg(e,{id:`${e}_cd_o${ln}`,e,g:'cards',side:'over',line:ln,cat:'🟨 Cartões & 🎯 Remates (ESPN)',short:`+${ln} cartões`,mkt:`Mais de ${ln} cartões`,pBase:pM,p:pMd,aiDelta:pMd-pM,o:oO,conf:62,derived:true,refSource:'ESPN Cartões',why:`Méd. U3: ${hs.cardsF} + ${as.cardsF} (est. ${lamMod.toFixed(1)})`});
+        if(oU>=1.28 && oU<=3.6) addExtraLeg(e,{id:`${e}_cd_u${ln}`,e,g:'cards',side:'under',line:ln,cat:'🟨 Cartões & 🎯 Remates (ESPN)',short:`-${ln} cartões`,mkt:`Menos de ${ln} cartões`,pBase:1-pM,p:1-pMd,aiDelta:pM-pMd,o:oU,conf:62,derived:true,refSource:'ESPN Cartões',why:`Méd. U3: ${hs.cardsF} + ${as.cardsF} (est. ${lamMod.toFixed(1)})`});
+      }
+    }
+    if(hasSp && hs.sotF!=null && as.sotF!=null){
+      const rawLam = (hs.sotA!=null && as.sotA!=null)
+        ? ((Number(hs.sotF)+Number(as.sotA))/2 + (Number(as.sotF)+Number(hs.sotA))/2)
+        : (Number(hs.sotF)+Number(as.sotF));
+      const lamMod = clamp(rawLam*0.60 + 8.2*0.40, 5.0, 12.2);
+      for(const ln of [7.5, 8.5]){
+        const pM = pOver(8.2, ln), pMd = clamp(pOver(lamMod, ln), pM-0.10, pM+0.10);
+        const oO = manual[`${e}_sot_o${ln}`]||estOdd(pM), oU = manual[`${e}_sot_u${ln}`]||estOdd(1-pM);
+        if(oO>=1.28 && oO<=3.6) addExtraLeg(e,{id:`${e}_sot_o${ln}`,e,g:'sot',side:'over',line:ln,cat:'🟨 Cartões & 🎯 Remates (ESPN)',short:`+${ln} rem. bal.`,mkt:`Mais de ${ln} remates à baliza`,pBase:pM,p:pMd,aiDelta:pMd-pM,o:oO,conf:64,derived:true,refSource:'ESPN Remates',why:`Méd. U3: ${hs.sotF} + ${as.sotF} (est. ${lamMod.toFixed(1)})`});
+        if(oU>=1.28 && oU<=3.6) addExtraLeg(e,{id:`${e}_sot_u${ln}`,e,g:'sot',side:'under',line:ln,cat:'🟨 Cartões & 🎯 Remates (ESPN)',short:`-${ln} rem. bal.`,mkt:`Menos de ${ln} remates à baliza`,pBase:1-pM,p:1-pMd,aiDelta:pM-pMd,o:oU,conf:64,derived:true,refSource:'ESPN Remates',why:`Méd. U3: ${hs.sotF} + ${as.sotF} (est. ${lamMod.toFixed(1)})`});
+      }
     }
   }else if(sp==='T'){
     // Aproximação de sets 2-0 / 2-1 calibrada à probabilidade do vencedor

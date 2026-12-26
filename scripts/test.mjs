@@ -436,3 +436,75 @@ test('ESPN_MAP cobre Champions League e Europa League', () => {
   assert.deepEqual(ESPN_MAP.soccer_uefa_champs_league, ['soccer/uefa.champions']);
   assert.deepEqual(ESPN_MAP.soccer_uefa_europa_league, ['soccer/uefa.europa']);
 });
+
+test('novos mercados: liquidação de BTTS, Golos de Equipa, Cantos, Cartões e Remates', () => {
+  assert.equal(g({ market: 'btts', side: 'yes' }, 2, 1), 'GREEN');
+  assert.equal(g({ market: 'btts', side: 'yes' }, 2, 0), 'RED');
+  assert.equal(g({ market: 'btts', side: 'no' }, 1, 0), 'GREEN');
+  assert.equal(g({ market: 'btts', side: 'no' }, 1, 1), 'RED');
+  assert.equal(g({ market: 'team_totals', side: 'home_over', line: 1.5 }, 2, 0), 'GREEN');
+  assert.equal(g({ market: 'team_totals', side: 'home_over', line: 1.5 }, 1, 3), 'RED');
+  assert.equal(g({ market: 'team_totals', side: 'away_over', line: 1.5 }, 0, 2), 'GREEN');
+  assert.equal(g({ market: 'team_totals', side: 'away_over', line: 2 }, 0, 2), 'VOID');
+
+  // Sem boxscore stats -> null (nunca inventa)
+  assert.equal(g({ market: 'corners', side: 'over', line: 9.5 }, 2, 1, null), null);
+  assert.equal(g({ market: 'cards', side: 'over', line: 3.5 }, 2, 1, null), null);
+  assert.equal(g({ market: 'sot', side: 'over', line: 7.5 }, 2, 1, null), null);
+
+  // Com boxscore stats oficiais ESPN
+  const stats = { cornersTotal: 11, cardsTotal: 4, sotTotal: 8 };
+  assert.equal(g({ market: 'corners', side: 'over', line: 9.5 }, 2, 1, stats), 'GREEN');
+  assert.equal(g({ market: 'corners', side: 'under', line: 9.5 }, 2, 1, stats), 'RED');
+  assert.equal(g({ market: 'corners', side: 'over', line: 11 }, 2, 1, stats), 'VOID');
+  assert.equal(g({ market: 'cards', side: 'over', line: 3.5 }, 2, 1, stats), 'GREEN');
+  assert.equal(g({ market: 'cards', side: 'over', line: 4.5 }, 2, 1, stats), 'RED');
+  assert.equal(g({ market: 'sot', side: 'over', line: 7.5 }, 2, 1, stats), 'GREEN');
+  assert.equal(g({ market: 'sot', side: 'under', line: 8.5 }, 2, 1, stats), 'GREEN');
+});
+
+test('extractCandidateLegs e agentes exploram Cantos, Cartões, Remates, BTTS e Golos de Equipa', () => {
+  const future = new Date(Date.now() + 6 * 3600 * 1000).toISOString();
+  const events = [
+    {
+      id: 'f1', sport_key: 'soccer_epl', sport_title: 'EPL', home_team: 'Arsenal', away_team: 'Brighton', commence_time: future,
+      bookmakers: [{
+        key: 'pinnacle', title: 'Pinnacle', markets: [
+          { key: 'h2h', outcomes: [{ name: 'Arsenal', price: 1.55 }, { name: 'Draw', price: 4.20 }, { name: 'Brighton', price: 5.80 }] },
+          { key: 'totals', outcomes: [{ name: 'Over', price: 1.72, point: 2.5 }, { name: 'Under', price: 2.18, point: 2.5 }] },
+        ],
+      }],
+    },
+    {
+      id: 'f2', sport_key: 'soccer_spain_la_liga', sport_title: 'La Liga', home_team: 'Sevilla', away_team: 'Getafe', commence_time: future,
+      bookmakers: [{
+        key: 'pinnacle', title: 'Pinnacle', markets: [
+          { key: 'h2h', outcomes: [{ name: 'Sevilla', price: 2.05 }, { name: 'Draw', price: 3.25 }, { name: 'Getafe', price: 3.85 }] },
+          { key: 'totals', outcomes: [{ name: 'Over', price: 2.15, point: 2.5 }, { name: 'Under', price: 1.74, point: 2.5 }] },
+        ],
+      }],
+    },
+  ];
+  const ctx = {
+    f1: {
+      home: { avgF: 2.4, avgA: 0.9, form: 'WWWWW', stats: { sample: 3, corners: 7.5, cornersA: 4.5, cardsF: 1.5, cardsA: 2.0, sotF: 6.8, sotA: 3.5, bttsRate: 60, csRate: 40, shotsF: 16.5, foulsF: 9.0 } },
+      away: { avgF: 1.5, avgA: 1.6, form: 'WDLWW', stats: { sample: 3, corners: 6.2, cornersA: 5.8, cardsF: 2.0, cardsA: 2.0, sotF: 5.2, sotA: 4.5, bttsRate: 80, csRate: 20, shotsF: 13.0, foulsF: 10.0 } },
+    },
+    f2: {
+      home: { avgF: 1.2, avgA: 1.1, form: 'DWLDW', stats: { sample: 3, corners: 4.5, cornersA: 4.0, cardsF: 3.2, cardsA: 2.8, sotF: 3.8, sotA: 3.2, bttsRate: 40, csRate: 40, shotsF: 10.0, foulsF: 14.5 } },
+      away: { avgF: 0.9, avgA: 1.2, form: 'LLDWL', stats: { sample: 3, corners: 3.8, cornersA: 4.2, cardsF: 3.5, cardsA: 3.0, sotF: 2.9, sotA: 3.6, bttsRate: 20, csRate: 20, shotsF: 9.0, foulsF: 15.0 } },
+    },
+  };
+
+  const cands = extractCandidateLegs(events, { buckets: {} }, ctx);
+  for (const mk of ['btts', 'team_totals', 'corners', 'cards', 'sot']) {
+    assert.ok(cands.some((c) => c.market === mk), `deve gerar mercado ${mk}`);
+  }
+
+  const st = createEmptyAgentsState();
+  const fut = st.agents.find((a) => a.id === 'futebol');
+  const { picks } = selectAgentPicks(fut, cands, new Set(), Date.now(), ctx, {}, { onlySpecialMarkets: true, maxPicks: 2 });
+  assert.ok(picks.length >= 1, 'Especialista Futebol deve selecionar pelo menos 1 pick em mercados especiais');
+  assert.ok(picks.every((p) => ['corners', 'cards', 'sot', 'btts', 'team_totals'].includes(p.market)));
+  assert.equal(new Set(picks.map((p) => p.market)).size, picks.length, 'deve diversificar entre mercados diferentes');
+});
