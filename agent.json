@@ -49,17 +49,17 @@
       "w": 2,
       "pnl": 0.77
     },
-    "totalUpdates": 6,
-    "lastLearnedAt": 1798264472420
+    "totalUpdates": 7,
+    "lastLearnedAt": 1798290300752
   },
   "brain": {
     "pillarWeights": {
-      "form": 0.857,
-      "off": 1.057,
-      "def": 0.999,
-      "home": 0.922,
-      "inj": 1.289,
-      "h2hRest": 1.177
+      "form": 0.87,
+      "off": 1.063,
+      "def": 1.005,
+      "home": 0.928,
+      "inj": 1.309,
+      "h2hRest": 1.165
     },
     "leagueWeights": {
       "Basketball Euroleague": 0.976,
@@ -69,13 +69,13 @@
       "B|h2h": 1.02,
       "B|totals": 0.96
     },
-    "brierModel": 11.159773,
-    "brierMarket": 11.214919,
-    "logLossModel": 31.195073,
-    "logLossMarket": 31.312875,
-    "evalCount": 47,
+    "brierModel": 11.504624,
+    "brierMarket": 11.541189,
+    "logLossModel": 32.268146,
+    "logLossMarket": 32.347569,
+    "evalCount": 49,
     "ownEvalCount": 3,
-    "shadowEvalCount": 44,
+    "shadowEvalCount": 46,
     "episodicMemory": [
       {
         "date": "2026-12-24",
@@ -134,7 +134,9 @@
       "sh:dfd908bad3a3bfcae9e08bf128273b18:h2h:away:",
       "sh:dfd908bad3a3bfcae9e08bf128273b18:h2h:home:",
       "sh:2b7218aa25cf98318a40e6f2469a5c5d:h2h:away:",
-      "sh:2b7218aa25cf98318a40e6f2469a5c5d:h2h:home:"
+      "sh:2b7218aa25cf98318a40e6f2469a5c5d:h2h:home:",
+      "sh:85a2379bc49135f2759709e55af0c4c6:h2h:home:",
+      "sh:85a2379bc49135f2759709e55af0c4c6:h2h:away:"
     ]
   },
   "bankHistory": [
@@ -166,7 +168,7 @@
   "journal": [
     {
       "date": "2026-12-26",
-      "at": 1798264472445,
+      "at": 1798290300772,
       "settled": 0,
       "greens": 0,
       "reds": 0,
@@ -175,7 +177,7 @@
       "bank": 100.77,
       "lessons": [
         "3/4 apostas resolvidas nos últimos 30 dias para recalibração global.",
-        "Brier IA 0.237 vs Mercado 0.239 (3 próprias + 44 observadas).",
+        "Brier IA 0.235 vs Mercado 0.236 (3 próprias + 46 observadas).",
         "CLV médio: -0.5% em 11 apostas (0% acima do fecho)."
       ],
       "changes": [

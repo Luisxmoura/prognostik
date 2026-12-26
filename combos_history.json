@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798264472900,
+  "updatedAt": 1798290301236,
   "days": [
     {
       "date": "2026-12-26",
@@ -254,9 +254,9 @@
           "pModel": 0.0483,
           "ev": 0.1853,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -10,
+          "status": "RED",
+          "settledAt": 1798290300748,
           "legs": [
             {
               "key": "19cd4e77eb4b0ccc0a46af26273d2cc6:h2h:away:",
@@ -331,8 +331,8 @@
               "label": "Vencedor Golden State Warriors",
               "odd": 2.83,
               "pModel": 0.3709,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "108 - 116"
             }
           ]
         }
@@ -502,9 +502,9 @@
           "pModel": 0.1813,
           "ev": 0.1476,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -10,
+          "status": "RED",
+          "settledAt": 1798290300748,
           "legs": [
             {
               "key": "85a2379bc49135f2759709e55af0c4c6:h2h:home:",
@@ -522,8 +522,8 @@
               "label": "Vencedor Golden State Warriors",
               "odd": 2.56,
               "pModel": 0.4211,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "108 - 116"
             },
             {
               "key": "19cd4e77eb4b0ccc0a46af26273d2cc6:h2h:away:",

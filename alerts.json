@@ -1,6 +1,14 @@
 {
-  "updatedAt": 1798264472446,
+  "updatedAt": 1798290300774,
   "alerts": [
+    {
+      "id": "set_sim_basket_1798215113032_b1g8_GREEN",
+      "type": "settled",
+      "at": 1798290300774,
+      "title": "🟢 GREEN (+5.80€) — 🏀 Especialista Basket",
+      "body": "Vencedor Denver Nuggets (Golden State Warriors - Denver Nuggets) · 🏁 108 - 116 · Banca 88.88€",
+      "badge": "🟢 GREEN"
+    },
     {
       "id": "set_sim_basket_1798128222555_zsgx_RED",
       "type": "settled",
@@ -191,14 +199,6 @@
       "at": 1798128222665,
       "title": "🚑 Baixa crítica: Oklahoma City Thunder",
       "body": "Ajay Mitchell (17.2 pts · 29 min) — Out para Minnesota Timberwolves - Oklahoma City Thunder",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_27f9cdb61e3a6efa81053e42f017fbf4_home_jalen_johnson",
-      "type": "injury",
-      "at": 1798118039378,
-      "title": "🚑 Baixa crítica: Atlanta Hawks",
-      "body": "Jalen Johnson (19.7 pts · 33 min) — Out para Atlanta Hawks - Detroit Pistons",
       "badge": "🚑 Baixa crítica"
     }
   ]
