@@ -4878,10 +4878,25 @@ function formatAiMarkdown(rawText){
     .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g,'$1<i>$2</i>');
   const out=[];
   let inList=false;
+  let tblRows=[];
   const closeList=()=>{if(inList){out.push('</ul>');inList=false}};
+  const flushTable=()=>{
+    if(!tblRows.length)return;
+    const isSep=r=>/^[\s|:\-]+$/.test(r);
+    const parseRow=r=>r.replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>inline(c.trim()));
+    const cleanRows=tblRows.filter(r=>!isSep(r));
+    if(cleanRows.length){
+      const hd=parseRow(cleanRows[0]);
+      const body=cleanRows.slice(1).map(parseRow);
+      out.push(`<div class="ai-tbl-wrap"><table class="ai-tbl"><thead><tr>${hd.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${body.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+    }
+    tblRows=[];
+  };
   for(const rawLine of lines){
     const t=rawLine.trim();
-    if(!t){closeList();if(out.length&&out[out.length-1]!=='<br>')out.push('<br>');continue}
+    if(!t){closeList();flushTable();if(out.length&&out[out.length-1]!=='<br>')out.push('<br>');continue}
+    if(t.startsWith('|')&&t.includes('|',1)){closeList();tblRows.push(t);continue}
+    flushTable();
     const h=t.match(/^#{1,4}\s+(.+)$/);
     if(h){closeList();out.push(`<div class="ai-h">${inline(h[1])}</div>`);continue}
     const li=t.match(/^(?:[-*•])\s+(.+)$/);
@@ -4891,12 +4906,13 @@ function formatAiMarkdown(rawText){
       continue;
     }
     closeList();
-    if(out.length&&out[out.length-1]!=='<br>'&&!out[out.length-1].startsWith('<div class="ai-h"')&&out[out.length-1]!=='</ul>'){
+    if(out.length&&out[out.length-1]!=='<br>'&&!out[out.length-1].startsWith('<div class="ai-h"')&&out[out.length-1]!=='</ul>'&&!out[out.length-1].endsWith('</div>')){
       out.push('<br>');
     }
     out.push(inline(t));
   }
   closeList();
+  flushTable();
   return out.join('').replace(/(<br>)+$/,'').replace(/(<br>){2,}/g,'<br>');
 }
 
@@ -5496,9 +5512,14 @@ DADOS ATUAIS: ${JSON.stringify(dataPack)}`;
     if(goldDouble)actionBtns.push(`<button type="button" class="btn-pri" data-addcombo="${goldDouble.ids}">+ Dobradinha @${goldDouble.odd.toFixed(2)}</button>`);
     if(goldCombo)actionBtns.push(`<button type="button" data-addcombo="${goldCombo.ids}">+ Combinada @${goldCombo.odd.toFixed(2)}</button>`);
   }else if(hits.length){
-    for(const h of hits.slice(0,2)){
-      const best=allLegsForEvent(h.e).filter(l=>l.p>=.28&&l.o<=4.2).sort((a,b)=>(ev(b.p,b.o)+b.p*.10)-(ev(a.p,a.o)+a.p*.10))[0];
-      if(best){
+    const mainHits=hits[0].score>=3.5?[hits[0]]:hits.slice(0,2);
+    const seenLeg=new Set();
+    for(const h of mainHits){
+      const mainLegs=LEGS.filter(l=>l.e===h.e&&l.p>=.35&&l.o<=3.5);
+      const pool=mainLegs.length?mainLegs:allLegsForEvent(h.e).filter(l=>l.p>=.28&&l.o<=4.2);
+      const best=[...pool].sort((a,b)=>(ev(b.p,b.o)+b.p*.22)-(ev(a.p,a.o)+a.p*.22))[0];
+      if(best&&!seenLeg.has(best.id)){
+        seenLeg.add(best.id);
         actionBtns.push(`<button type="button" data-o="${best.id}">+ ${clean(best.short||best.mkt)} @${best.o.toFixed(2)}</button>`);
         actionBtns.push(`<button type="button" data-x="${best.id}">🔍 Raio-X</button>`);
       }

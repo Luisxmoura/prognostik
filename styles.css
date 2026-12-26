@@ -353,6 +353,11 @@ html[data-theme="light"] .slip-fab{background:#0f172a;color:#fff}
 .msg.bot .ai-ul li{line-height:1.42}
 .msg.bot code{background:rgba(148,163,184,.18);padding:1px 5px;border-radius:5px;font-size:11.5px}
 .msg.bot .ai-prov{display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:600;color:var(--mut);background:var(--card);border:1px solid var(--line)}
+.msg.bot .ai-tbl-wrap{overflow-x:auto;margin:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.msg.bot .ai-tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.msg.bot .ai-tbl th,.msg.bot .ai-tbl td{padding:4px 7px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.msg.bot .ai-tbl th{font-weight:700;color:var(--ink2);background:var(--bg2)}
+.msg.bot .ai-tbl tr:last-child td{border-bottom:0}
 .msg.bot .ai-cloud-hint{margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);font-size:11px;color:var(--mut);line-height:1.35}
 .ai-quick{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 4px;border-top:1px solid var(--line);scrollbar-width:none}
 .ai-quick::-webkit-scrollbar{display:none}
