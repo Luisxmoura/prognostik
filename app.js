@@ -150,8 +150,8 @@ function findFinishedResultForPick(item) {
       const mt = Date.parse(m.date);
       if (Number.isFinite(mt) && Math.abs(mt - itTime) > 36 * 36e5) continue;
     }
-    const direct = teamTokensMatch(m.home, item.home, isT) && teamTokensMatch(m.away, item.away, isT);
-    const swapped = !direct && teamTokensMatch(m.home, item.away, isT) && teamTokensMatch(m.away, item.home, isT);
+    const direct = teamMatchesAny(m.home, m.homeFull, item.home, isT) && teamMatchesAny(m.away, m.awayFull, item.away, isT);
+    const swapped = !direct && teamMatchesAny(m.home, m.homeFull, item.away, isT) && teamMatchesAny(m.away, m.awayFull, item.home, isT);
     if (!direct && !swapped) continue;
     let rawHs = m.homeScore !== '' && m.homeScore != null ? Number(m.homeScore) : NaN;
     let rawAs = m.awayScore !== '' && m.awayScore != null ? Number(m.awayScore) : NaN;
@@ -1388,6 +1388,8 @@ function parseEspnEvent(ev, meta) {
       league: meta.league,
       home: hName,
       away: aName,
+      homeFull: home?.team?.displayName || hName,
+      awayFull: away?.team?.displayName || aName,
       homeTeamId: hTeamId,
       awayTeamId: aTeamId,
       homeLogo: home?.team?.logo || home?.team?.logos?.[0]?.href || '',
@@ -1686,11 +1688,19 @@ async function fetchLiveScores(manualRefresh = false) {
       if (!(ageMin >= 0 && ageMin <= 150)) continue;
       const sp = g.sport_key[0] === 's' ? 'F' : (g.sport_key[0] === 'b' ? 'B' : 'T');
       const isT = sp === 'T';
-      const exists = merged.some(m =>
-        m.sport === sp &&
-        ((teamTokensMatch(m.home, g.home_team, isT) && teamTokensMatch(m.away, g.away_team, isT)) ||
-         (teamTokensMatch(m.home, g.away_team, isT) && teamTokensMatch(m.away, g.home_team, isT)))
-      );
+      const exists = merged.some(m => {
+        if (m.sport !== sp) return false;
+        if (matchHasTeams(m, g.home_team, g.away_team, isT)) return true;
+        // Mesmo kickoff (±35 min) e pelo menos 1 equipa igual -> evita duplicado quando ESPN usa sigla/alcunha
+        const mt = Date.parse(m.date || 0) || 0;
+        if (mt && Math.abs(mt - t) <= 35 * 60000) {
+          if (teamMatchesAny(m.home, m.homeFull, g.home_team, isT) || teamMatchesAny(m.away, m.awayFull, g.away_team, isT) ||
+              teamMatchesAny(m.home, m.homeFull, g.away_team, isT) || teamMatchesAny(m.away, m.awayFull, g.home_team, isT)) {
+            return true;
+          }
+        }
+        return false;
+      });
       if (!exists) {
         merged.push({
           id: `odds_live:${g.id}`,
@@ -1744,9 +1754,29 @@ function normMatchName(s) {
   return norm(s)
     .replace(/milano/g, 'milan')
     .replace(/munich/g, 'munchen')
+    .replace(/\bspurs\b/g, 'tottenham')
+    .replace(/\bqpr\b/g, 'queens park rangers')
+    .replace(/\bwolves\b/g, 'wolverhampton')
+    .replace(/\bwest brom\b/g, 'west bromwich')
+    .replace(/\bman utd\b|\bman united\b/g, 'manchester united')
+    .replace(/\bman city\b/g, 'manchester city')
+    .replace(/\bnottm\b|\bnotts forest\b/g, 'nottingham')
+    .replace(/\bsheff\b/g, 'sheffield')
+    .replace(/\bpsg\b/g, 'paris saint germain')
+    .replace(/\bgladbach\b/g, 'monchengladbach')
+    .replace(/\bst pauli\b/g, 'sankt pauli')
     .replace(/\b(kk|bc|fc|cb|as|sk|bk|saski|pallacanestro|basketball|basket|club|de|the|meridianbet|mozzart|bet|fuzul|aktor|playtika|rapyd|kosner|ea7|emporio|armani|vitoria|gasteiz|belgrade|istanbul|athens|piraeus|kaunas|tel|aviv)\b/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function teamMatchesAny(name, full, target, isTennis) {
+  return teamTokensMatch(name, target, isTennis) || (full && full !== name && teamTokensMatch(full, target, isTennis));
+}
+
+function matchHasTeams(m, home, away, isTennis) {
+  return (teamMatchesAny(m.home, m.homeFull, home, isTennis) && teamMatchesAny(m.away, m.awayFull, away, isTennis)) ||
+    (teamMatchesAny(m.home, m.homeFull, away, isTennis) && teamMatchesAny(m.away, m.awayFull, home, isTennis));
 }
 
 function teamTokensMatch(a, b, isTennis) {
@@ -1769,9 +1799,7 @@ function findLiveScoreForMatch(home, away, sport, refTime = '') {
   const cands = liveScores.filter(m => {
     if (m.state !== 'in' && m.state !== 'post') return false;
     if (sport && m.sport && m.sport !== sport) return false;
-    const matchTeams = (teamTokensMatch(m.home, home, isT) && teamTokensMatch(m.away, away, isT)) ||
-      (teamTokensMatch(m.home, away, isT) && teamTokensMatch(m.away, home, isT));
-    if (!matchTeams) return false;
+    if (!matchHasTeams(m, home, away, isT)) return false;
     if (hasRef && m.date) {
       const mt = Date.parse(m.date);
       if (Number.isFinite(mt) && Math.abs(mt - refMs) > 48 * 36e5) return false;
