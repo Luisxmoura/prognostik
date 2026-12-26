@@ -1,6 +1,30 @@
 {
-  "updatedAt": 1798311172496,
+  "updatedAt": 1798328441548,
   "alerts": [
+    {
+      "id": "set_sim_futebol_1798298943915_e9ag_GREEN",
+      "type": "settled",
+      "at": 1798328441548,
+      "title": "🟢 GREEN (+12.29€) — ⚽ Especialista Futebol",
+      "body": "Vencedor Manchester City (Newcastle United - Manchester City) · 🏁 1 - 2 · Banca 133.31€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_valor_1798298943915_ui1d_GREEN",
+      "type": "settled",
+      "at": 1798328441548,
+      "title": "🟢 GREEN (+12.38€) — 💎 Caçador de Valor",
+      "body": "Vencedor Manchester City (Newcastle United - Manchester City) · 🏁 1 - 2 · Banca 128.45€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_conservador_1798298943915_w2cf_GREEN",
+      "type": "settled",
+      "at": 1798328441548,
+      "title": "🟢 GREEN (+3.52€) — 🛡️ O Conservador",
+      "body": "Dupla Hipótese Empate ou Manchester City (X2) (Newcastle United - Manchester City) · 🏁 1 - 2 · Banca 92.21€",
+      "badge": "🟢 GREEN"
+    },
     {
       "id": "set_sim_valor_1798215113032_oynj_RED",
       "type": "settled",
@@ -176,30 +200,6 @@
       "title": "🟢 GREEN (+5.80€) — 🏀 Especialista Basket",
       "body": "Vencedor Denver Nuggets (Golden State Warriors - Denver Nuggets) · 🏁 108 - 116 · Banca 88.88€",
       "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_basket_1798128222555_zsgx_RED",
-      "type": "settled",
-      "at": 1798264472446,
-      "title": "🔴 RED (-10.00€) — 🏀 Especialista Basket",
-      "body": "Vencedor Minnesota Timberwolves (Minnesota Timberwolves - Oklahoma City Thunder) · 🏁 107 - 114 · Banca 83.08€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_basket_1798128222555_vgxe_RED",
-      "type": "settled",
-      "at": 1798256081478,
-      "title": "🔴 RED (-10.00€) — 🏀 Especialista Basket",
-      "body": "Los Angeles Lakers -3.5 (Los Angeles Lakers - Philadelphia 76ers) · 🏁 104 - 126 · Banca 93.08€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_conservador_1798128222555_06r0_RED",
-      "type": "settled",
-      "at": 1798256081478,
-      "title": "🔴 RED (-10.00€) — 🛡️ O Conservador",
-      "body": "Vencedor Los Angeles Lakers (Los Angeles Lakers - Philadelphia 76ers) · 🏁 104 - 126 · Banca 91.59€",
-      "badge": "🔴 RED"
     }
   ]
 }
