@@ -253,6 +253,10 @@ main#app{padding:18px 0 32px}
 .card.res-GREEN{border-left-color:var(--g);border-color:var(--g-bd)}
 .card.res-RED{border-left-color:var(--red);border-color:var(--red-bd)}
 .card.res-PENDING{border-left-color:var(--warn)}
+.card.bank-bet.res-GREEN{background:rgba(16,185,129,.12);border-color:var(--g-bd);border-left-color:var(--g)}
+.card.bank-bet.res-RED{background:rgba(244,63,94,.12);border-color:var(--red-bd);border-left-color:var(--red)}
+html[data-theme="light"] .card.bank-bet.res-GREEN{background:rgba(5,150,105,.09)}
+html[data-theme="light"] .card.bank-bet.res-RED{background:rgba(225,29,72,.08)}
 .combos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
 .combos-grid .card{margin-top:0;border-left:1px solid var(--line);border-top:4px solid var(--k,var(--acc))}
 .k0{--k:#06b6d4}.k1{--k:#10b981}.k2{--k:#f97316}.k3{--k:#a855f7}.k4{--k:#f43f5e}
@@ -262,6 +266,23 @@ main#app{padding:18px 0 32px}
   border-left:3px solid var(--s,var(--acc));background:rgba(148,163,184,.05);
   border-radius:0 10px 10px 0;padding:8px 11px;margin:8px 0;
 }
+.card.bank-bet .leg{
+  background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--s,var(--acc));
+}
+.leg.leg-GREEN,.card.bank-bet .leg.leg-GREEN{
+  background:rgba(16,185,129,.20);border:1px solid var(--g-bd);border-left:4px solid var(--g);
+}
+.leg.leg-RED,.card.bank-bet .leg.leg-RED{
+  background:rgba(244,63,94,.20);border:1px solid var(--red-bd);border-left:4px solid var(--red);
+}
+html[data-theme="light"] .leg.leg-GREEN,html[data-theme="light"] .card.bank-bet .leg.leg-GREEN{
+  background:#dcfce7;border-color:rgba(5,150,105,.45);border-left-color:var(--g);
+}
+html[data-theme="light"] .leg.leg-RED,html[data-theme="light"] .card.bank-bet .leg.leg-RED{
+  background:#fee2e2;border-color:rgba(225,29,72,.45);border-left-color:var(--red);
+}
+.leg.leg-GREEN .odd-chip{background:rgba(16,185,129,.22);color:var(--g);border-color:var(--g-bd)}
+.leg.leg-RED .odd-chip{background:rgba(244,63,94,.18);color:var(--red);border-color:var(--red-bd)}
 .leg a{font-weight:700;text-decoration:none;font-size:13.5px}
 .leg a:hover{color:var(--acc2);text-decoration:underline}
 .pb{height:6px;background:var(--bg2);border-radius:999px;overflow:hidden;margin:4px 0 10px;border:1px solid var(--line)}
