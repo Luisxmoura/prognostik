@@ -1031,8 +1031,8 @@ html[data-theme="light"] .leg.leg-RED,html[data-theme="light"] .card.bank-bet .l
     font-size:15px!important;line-height:1.5;
     padding-bottom:calc(118px + env(safe-area-inset-bottom));
   }
-  .wrap{padding:0 12px;width:100%;max-width:100%;min-width:0}
-  main#app{padding:14px 0 24px;min-width:0}
+  .wrap{padding:0 10px;width:100%;max-width:100%;min-width:0}
+  main#app{padding:12px 10px 24px!important;min-width:0}
 
   /* Garantir ZERO overflow horizontal em todos os cartões e grids */
   .dash-grid,.games-grid,.combos-grid,.live-grid,.bt-grid,.calc-grid,.gold-trio,.agents-grid,.ctx-grid,.kpi-grid,.bkt-grid,.mc-sum-grid,.mc-roster-grid{
@@ -1068,8 +1068,8 @@ html[data-theme="light"] .leg.leg-RED,html[data-theme="light"] .card.bank-bet .l
     display:flex;flex-wrap:wrap;overflow-x:visible;gap:5px;padding:2px 0 8px;
   }
   nav#nav button{
-    flex:1 1 auto;min-height:40px;padding:7px 9px;font-size:11.5px;
-    letter-spacing:.03em;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    flex:1 1 auto;min-height:38px;padding:6px 6px;font-size:10.5px;
+    letter-spacing:.01em;display:inline-flex;align-items:center;justify-content:center;gap:3px;
     white-space:nowrap;
   }
   nav#nav button[data-t="Ao Vivo"] .live-dot{margin-left:2px!important;margin-right:1px}
@@ -1160,23 +1160,23 @@ html[data-theme="light"] .leg.leg-RED,html[data-theme="light"] .card.bank-bet .l
 
   /* Rodapé flutuante SEM sobreposição entre Boletim e Consultor IA */
   #slip-wrap{
-    left:10px;bottom:calc(10px + env(safe-area-inset-bottom));
-    max-width:calc(100vw - 178px);z-index:38;
+    left:10px;right:162px;bottom:calc(10px + env(safe-area-inset-bottom));
+    max-width:none;z-index:38;
   }
   .slip-fab{
-    width:100%;min-height:46px;padding:10px 11px;font-size:12.5px;
+    width:100%;min-height:46px;padding:10px 10px;font-size:12px;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-    justify-content:center;letter-spacing:.02em;
+    justify-content:center;letter-spacing:.01em;
   }
   #slip-wrap:has(.slip-panel){
-    left:10px;right:10px;max-width:calc(100vw - 20px);z-index:46;
+    left:10px;right:10px;max-width:none;z-index:46;
   }
   body:has(.slip-panel) #ai-fab{display:none}
   .slip-panel{width:100%;max-height:74vh}
   #ai-fab{
     right:10px;bottom:calc(10px + env(safe-area-inset-bottom));
-    min-height:46px;padding:10px 12px;font-size:12.5px;
-    max-width:152px;white-space:nowrap;letter-spacing:.02em;
+    min-height:46px;width:144px;padding:10px 8px;font-size:11.5px;
+    justify-content:center;white-space:nowrap;letter-spacing:.01em;
   }
   #ai-chat{
     left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));
