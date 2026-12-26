@@ -143,12 +143,14 @@ function findFinishedResultForPick(item) {
   if (!item || !item.home || !item.away || !liveScores.length) return null;
   const isT = item.sport === 'T';
   const itTime = Date.parse(item.commenceTime || '');
+  // Um jogo não pode estar terminado antes de começar (margem mínima de 35 min após kickoff)
+  if (Number.isFinite(itTime) && itTime > Date.now() - 35 * 60 * 1000) return null;
   for (const m of liveScores) {
     if (m.state !== 'post') continue;
     if (item.sport && m.sport && m.sport !== item.sport) continue;
     if (Number.isFinite(itTime) && m.date) {
       const mt = Date.parse(m.date);
-      if (Number.isFinite(mt) && Math.abs(mt - itTime) > 36 * 36e5) continue;
+      if (Number.isFinite(mt) && Math.abs(mt - itTime) > 12 * 36e5) continue;
     }
     const direct = teamMatchesAny(m.home, m.homeFull, item.home, isT) && teamMatchesAny(m.away, m.awayFull, item.away, isT);
     const swapped = !direct && teamMatchesAny(m.home, m.homeFull, item.away, isT) && teamMatchesAny(m.away, m.awayFull, item.home, isT);
@@ -1765,10 +1767,21 @@ function normMatchName(s) {
     .replace(/\bpsg\b/g, 'paris saint germain')
     .replace(/\bgladbach\b/g, 'monchengladbach')
     .replace(/\bst pauli\b/g, 'sankt pauli')
+    .replace(/\binternazionale\b|\binter milan\b/g, 'inter')
+    .replace(/\bac milan\b/g, 'milan')
     .replace(/\b(kk|bc|fc|cb|as|sk|bk|saski|pallacanestro|basketball|basket|club|de|the|meridianbet|mozzart|bet|fuzul|aktor|playtika|rapyd|kosner|ea7|emporio|armani|vitoria|gasteiz|belgrade|istanbul|athens|piraeus|kaunas|tel|aviv)\b/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
+
+const CLIENT_GENERIC_WORDS = new Set([
+  'united', 'city', 'town', 'rovers', 'wanderers', 'albion', 'athletic', 'atletico',
+  'sporting', 'olympique', 'saint', 'royal', 'union', 'racing', 'manchester',
+  'milan', 'madrid', 'sheffield', 'bristol', 'stade', 'borussia', 'eintracht',
+  'county', 'forest', 'villa', 'hotspur', 'olympic', 'inter', 'real', 'red',
+  'west', 'east', 'north', 'south', 'new', 'old', 'portivo', 'deportivo', 'fc', 'sc', 'ac', 'cf',
+]);
+const CLIENT_CONFLICT_SUFFIXES = ['united', 'city', 'rovers', 'wanderers', 'county', 'town', 'albion', 'wednesday'];
 
 function teamMatchesAny(name, full, target, isTennis) {
   return teamTokensMatch(name, target, isTennis) || (full && full !== name && teamTokensMatch(full, target, isTennis));
@@ -1787,8 +1800,27 @@ function teamTokensMatch(a, b, isTennis) {
   const A = na.split(' ').filter(w => w.length >= 2);
   const B = nb.split(' ').filter(w => w.length >= 2);
   if (!A.length || !B.length) return false;
-  if (isTennis) return A.at(-1) === B.at(-1);
-  return A.some(w => w.length >= 4 && B.includes(w)) || B.some(w => w.length >= 4 && A.includes(w));
+  if (isTennis) return A.at(-1) === B.at(-1) && (!A[0] || !B[0] || A[0][0] === B[0][0]);
+  // Evitar colisões entre equipas com sufixos distintos (ex.: United vs City, United vs Wednesday)
+  for (const sfx of CLIENT_CONFLICT_SUFFIXES) {
+    const ha = A.includes(sfx);
+    const hb = B.includes(sfx);
+    if (ha && !hb && B.some(w => CLIENT_CONFLICT_SUFFIXES.includes(w))) return false;
+    if (hb && !ha && A.some(w => CLIENT_CONFLICT_SUFFIXES.includes(w))) return false;
+  }
+  const [sh, lg] = A.length <= B.length ? [A, B] : [B, A];
+  if (sh.length >= 2 && sh.every(w => lg.includes(w))) return true;
+  if (sh.length === 1) {
+    const w = sh[0];
+    return w.length >= 4 && !CLIENT_GENERIC_WORDS.has(w) && lg.includes(w);
+  }
+  const distA = A.filter(w => w.length >= 4 && !CLIENT_GENERIC_WORDS.has(w));
+  const distB = B.filter(w => w.length >= 4 && !CLIENT_GENERIC_WORDS.has(w));
+  if (distA.length && distB.length) {
+    const shared = distA.filter(w => distB.includes(w));
+    if (shared.length > 0 && shared.length === Math.min(distA.length, distB.length)) return true;
+  }
+  return false;
 }
 
 function findLiveScoreForMatch(home, away, sport, refTime = '') {
@@ -1800,9 +1832,13 @@ function findLiveScoreForMatch(home, away, sport, refTime = '') {
     if (m.state !== 'in' && m.state !== 'post') return false;
     if (sport && m.sport && m.sport !== sport) return false;
     if (!matchHasTeams(m, home, away, isT)) return false;
-    if (hasRef && m.date) {
-      const mt = Date.parse(m.date);
-      if (Number.isFinite(mt) && Math.abs(mt - refMs) > 48 * 36e5) return false;
+    if (hasRef) {
+      // Nunca associar um jogo terminado a uma aposta cujo kickoff ainda não ocorreu
+      if (m.state === 'post' && refMs > Date.now() + 10 * 60 * 1000) return false;
+      if (m.date) {
+        const mt = Date.parse(m.date);
+        if (Number.isFinite(mt) && Math.abs(mt - refMs) > 18 * 36e5) return false;
+      }
     }
     return true;
   });
