@@ -16,6 +16,20 @@ $('themeBtn').onclick = () => {
   try { localStorage.setItem('on_theme', next); } catch (e) {}
   render();
 };
+try {
+  const savedCrt = localStorage.getItem('prog_crt') || 'on';
+  document.documentElement.dataset.scanlines = savedCrt;
+  const cb = $('crtBtn');
+  if (cb) {
+    cb.classList.toggle('on', savedCrt !== 'off');
+    cb.onclick = () => {
+      const next = document.documentElement.dataset.scanlines === 'off' ? 'on' : 'off';
+      document.documentElement.dataset.scanlines = next;
+      cb.classList.toggle('on', next !== 'off');
+      try { localStorage.setItem('prog_crt', next); } catch (e) {}
+    };
+  }
+} catch (e) {}
 $('cfgBtn').onclick = () => $('cfgDlg').showModal();
 $('cfgClose').onclick = () => $('cfgDlg').close();
 
