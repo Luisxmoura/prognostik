@@ -5,23 +5,23 @@
   "color": "#10b981",
   "role": "Especialista em +EV, CLV, Steam Moves e ineficiências de mercado.",
   "bankStart": 100,
-  "bankCurrent": 100.77,
+  "bankCurrent": 114.57,
   "stats": {
-    "greens": 2,
+    "greens": 3,
     "reds": 1,
     "voids": 0,
-    "pending": 8,
-    "staked": 3,
-    "pnl": 0.77,
-    "roi": 0.2567,
-    "winRate": 0.6667,
-    "clvAvg": -0.0048,
-    "clvCount": 11,
-    "clvBeatRate": 0
+    "pending": 11,
+    "staked": 13,
+    "pnl": 14.57,
+    "roi": 1.1208,
+    "winRate": 0.75,
+    "clvAvg": 0.0002,
+    "clvCount": 15,
+    "clvBeatRate": 0.2
   },
   "strategy": {
     "minProb": 0.34,
-    "minEdge": 0.012,
+    "minEdge": 0.006,
     "minOdd": 1.45,
     "maxOdd": 3.6,
     "stakePct": 0.1,
@@ -35,48 +35,65 @@
     "weights": {
       "B|h2h|fav": 1.04,
       "B|h2h|dog": 1.04,
-      "B|h2h|mid": 0.95
+      "B|h2h|mid": 0.95,
+      "F|h2h|dog": 1.04
     }
   },
   "learning": {
     "highFund": {
-      "n": 0,
-      "w": 0,
-      "pnl": 0
+      "n": 1,
+      "w": 1,
+      "pnl": 13.8
     },
     "lowFund": {
       "n": 3,
       "w": 2,
       "pnl": 0.77
     },
-    "totalUpdates": 7,
-    "lastLearnedAt": 1798290300752
+    "totalUpdates": 8,
+    "lastLearnedAt": 1798298895895
   },
   "brain": {
     "pillarWeights": {
-      "form": 0.87,
-      "off": 1.063,
-      "def": 1.005,
-      "home": 0.928,
-      "inj": 1.309,
-      "h2hRest": 1.165
+      "form": 0.893,
+      "off": 1.064,
+      "def": 1.003,
+      "home": 0.927,
+      "inj": 1.601,
+      "h2hRest": 1.114
     },
     "leagueWeights": {
       "Basketball Euroleague": 0.976,
-      "NBA": 1.006
+      "NBA": 1.006,
+      "Championship": 1.032,
+      "Belgium First Div": 0.983,
+      "EPL": 0.995
     },
     "marketWeights": {
       "B|h2h": 1.02,
-      "B|totals": 0.96
+      "B|totals": 0.96,
+      "F|h2h": 1.017,
+      "F|dnb": 1.003,
+      "F|dc": 1.001,
+      "F|totals": 0.99
     },
-    "brierModel": 11.504624,
-    "brierMarket": 11.541189,
-    "logLossModel": 32.268146,
-    "logLossMarket": 32.347569,
-    "evalCount": 49,
-    "ownEvalCount": 3,
-    "shadowEvalCount": 46,
+    "brierModel": 15.89629,
+    "brierMarket": 16.027482,
+    "logLossModel": 44.817477,
+    "logLossMarket": 45.067526,
+    "evalCount": 69,
+    "ownEvalCount": 4,
+    "shadowEvalCount": 65,
     "episodicMemory": [
+      {
+        "date": "2026-12-26",
+        "status": "GREEN",
+        "league": "Championship",
+        "market": "Vencedor",
+        "match": "Bolton Wanderers - Burnley",
+        "odd": 2.38,
+        "lesson": "Padrão validado em Championship (Vencedor): acerto com Fund. 90 (Forma U5: DVVVV vs EDEEV · Remates à baliza: 6.7 vs 6/j)."
+      },
       {
         "date": "2026-12-24",
         "status": "RED",
@@ -136,7 +153,27 @@
       "sh:2b7218aa25cf98318a40e6f2469a5c5d:h2h:away:",
       "sh:2b7218aa25cf98318a40e6f2469a5c5d:h2h:home:",
       "sh:85a2379bc49135f2759709e55af0c4c6:h2h:home:",
-      "sh:85a2379bc49135f2759709e55af0c4c6:h2h:away:"
+      "sh:85a2379bc49135f2759709e55af0c4c6:h2h:away:",
+      "own:sim_valor_1798128222555_qop6",
+      "sh:e5f81612089ea2b792405e98633bc293:h2h:home:",
+      "sh:e5f81612089ea2b792405e98633bc293:h2h:away:",
+      "sh:4ef09d78018f0bcc1c0d7365760e00a8:dnb:home:",
+      "sh:4ef09d78018f0bcc1c0d7365760e00a8:dc:dcx2:",
+      "sh:4ef09d78018f0bcc1c0d7365760e00a8:dc:dc1x:",
+      "sh:4ef09d78018f0bcc1c0d7365760e00a8:h2h:draw:",
+      "sh:4ef09d78018f0bcc1c0d7365760e00a8:h2h:home:",
+      "sh:4ef09d78018f0bcc1c0d7365760e00a8:h2h:away:",
+      "sh:a85c893b7b5227423127b9fdfaa08c8c:dnb:away:",
+      "sh:a85c893b7b5227423127b9fdfaa08c8c:h2h:draw:",
+      "sh:a85c893b7b5227423127b9fdfaa08c8c:h2h:away:",
+      "sh:a85c893b7b5227423127b9fdfaa08c8c:h2h:home:",
+      "sh:9b2b8f1670af8c1e03edf1e9f5e2e2f7:dnb:away:",
+      "sh:9b2b8f1670af8c1e03edf1e9f5e2e2f7:dnb:home:",
+      "sh:9b2b8f1670af8c1e03edf1e9f5e2e2f7:dc:dc1x:",
+      "sh:9b2b8f1670af8c1e03edf1e9f5e2e2f7:totals:over:2.5",
+      "sh:9b2b8f1670af8c1e03edf1e9f5e2e2f7:h2h:draw:",
+      "sh:9b2b8f1670af8c1e03edf1e9f5e2e2f7:h2h:away:",
+      "sh:9b2b8f1670af8c1e03edf1e9f5e2e2f7:h2h:home:"
     ]
   },
   "bankHistory": [
@@ -160,27 +197,32 @@
     },
     {
       "date": "2026-12-26",
-      "bank": 100.77,
-      "greens": 2,
+      "bank": 114.57,
+      "greens": 3,
       "reds": 1
     }
   ],
   "journal": [
     {
       "date": "2026-12-26",
-      "at": 1798290300772,
-      "settled": 0,
-      "greens": 0,
+      "at": 1798298944052,
+      "settled": 1,
+      "greens": 1,
       "reds": 0,
       "voids": 0,
-      "pnl": 0,
-      "bank": 100.77,
+      "pnl": 13.8,
+      "bank": 114.57,
       "lessons": [
-        "3/4 apostas resolvidas nos últimos 30 dias para recalibração global.",
-        "Brier IA 0.235 vs Mercado 0.236 (3 próprias + 46 observadas).",
-        "CLV médio: -0.5% em 11 apostas (0% acima do fecho)."
+        "Calibração: 3G vs 2.3 esperados em 4 apostas — desempenho acima do modelo.",
+        "Brier IA 0.230 vs Mercado 0.232 (4 próprias + 65 observadas).",
+        "CLV médio: +0.0% em 15 apostas (20% acima do fecho).",
+        "1 resolvidas agora: 1G / 0R (+13.80€)."
       ],
       "changes": [
+        "EV mín. +0.9% → +0.6%",
+        "Futebol · Vencedor · underdogs >2.15: peso 1.00 → 1.04 ↑ (GREEN)",
+        "🧠 Gradiente IA: +1 aposta(s) própria(s) e +19 observada(s) (shadow)",
+        "EV mín. +1.2% → +0.9%",
         "🧠 Gradiente IA: +0 aposta(s) própria(s) e +2 observada(s) (shadow)"
       ]
     },

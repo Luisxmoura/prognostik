@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798290301236,
+  "updatedAt": 1798298944607,
   "days": [
     {
       "date": "2026-12-26",
@@ -611,8 +611,8 @@
               "label": "Vencedor Aston Villa",
               "odd": 2.31,
               "pModel": 0.4596,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "2 - 0"
             },
             {
               "key": "328eadc860cab9e8fb910ea92bc52281:h2h:away:",

@@ -1,6 +1,102 @@
 {
-  "updatedAt": 1798290300774,
+  "updatedAt": 1798298944055,
   "alerts": [
+    {
+      "id": "conv_sim_conservador_1798298943915_9jdl",
+      "type": "conviction",
+      "at": 1798298944054,
+      "title": "🛡️ O Conservador: Vencedor Memphis Grizzlies",
+      "body": "Los Angeles Clippers - Memphis Grizzlies @1.31 · Stake 9.50€ · Fund. 92/100 · Forma U5: VDDDD vs VVDDV",
+      "badge": "🔥 Alta convicção"
+    },
+    {
+      "id": "conv_sim_conservador_1798298943915_w2cf",
+      "type": "conviction",
+      "at": 1798298944054,
+      "title": "🛡️ O Conservador: Dupla Hipótese Empate ou Manchester City (X2)",
+      "body": "Newcastle United - Manchester City @1.37 · Stake 9.50€ · Fund. 90/100 · Forma U5: VVDVV vs VVEDE",
+      "badge": "🔥 Alta convicção"
+    },
+    {
+      "id": "conv_sim_conservador_1798298943915_o94q",
+      "type": "conviction",
+      "at": 1798298944054,
+      "title": "🛡️ O Conservador: Dupla Hipótese Empate ou SV Zulte-Waregem (X2)",
+      "body": "KV Mechelen - SV Zulte-Waregem @1.44 · Stake 9.50€ · Fund. 92/100 · Forma U5: EDDDD vs EVVED",
+      "badge": "🔥 Alta convicção"
+    },
+    {
+      "id": "conv_sim_valor_1798298943915_ui1d",
+      "type": "conviction",
+      "at": 1798298944054,
+      "title": "💎 Caçador de Valor: Vencedor Manchester City",
+      "body": "Newcastle United - Manchester City @2.08 · Stake 11.46€ · Fund. 92/100 · Forma U5: VVDVV vs VVEDE",
+      "badge": "🔥 Alta convicção"
+    },
+    {
+      "id": "conv_sim_valor_1798298943915_dhcu",
+      "type": "conviction",
+      "at": 1798298944054,
+      "title": "💎 Caçador de Valor: Memphis Grizzlies -8.5",
+      "body": "Los Angeles Clippers - Memphis Grizzlies @1.93 · Stake 11.46€ · Fund. 92/100 · Forma U5: VDDDD vs VVDDV",
+      "badge": "🔥 Alta convicção"
+    },
+    {
+      "id": "conv_sim_valor_1798298943915_x313",
+      "type": "conviction",
+      "at": 1798298944054,
+      "title": "💎 Caçador de Valor: Indiana Pacers -2.5",
+      "body": "Utah Jazz - Indiana Pacers @1.94 · Stake 11.46€ · Fund. 92/100 · Forma U5: VDDDD vs VDVDV",
+      "badge": "🔥 Alta convicção"
+    },
+    {
+      "id": "set_sim_futebol_1798128222555_1yrr_GREEN",
+      "type": "settled",
+      "at": 1798298944054,
+      "title": "🟢 GREEN (+13.80€) — ⚽ Especialista Futebol",
+      "body": "Vencedor Bolton Wanderers (Bolton Wanderers - Burnley) · 🏁 2 - 1 · Banca 113.80€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_valor_1798128222555_qop6_GREEN",
+      "type": "settled",
+      "at": 1798298944054,
+      "title": "🟢 GREEN (+13.80€) — 💎 Caçador de Valor",
+      "body": "Vencedor Bolton Wanderers (Bolton Wanderers - Burnley) · 🏁 2 - 1 · Banca 114.57€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_conservador_1798128222555_9hct_GREEN",
+      "type": "settled",
+      "at": 1798298944054,
+      "title": "🟢 GREEN (+4.60€) — 🛡️ O Conservador",
+      "body": "Dupla Hipótese Bolton Wanderers ou Empate (1X) (Bolton Wanderers - Burnley) · 🏁 2 - 1 · Banca 96.19€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "inj_de67d90d643a0a3e7b6c41da95a1a0a5_away_damian_lillard",
+      "type": "injury",
+      "at": 1798298944054,
+      "title": "🚑 Baixa crítica: Portland Trail Blazers",
+      "body": "Damian Lillard (20.9 pts · 30 min) — Out para Washington Wizards - Portland Trail Blazers",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_9309de3312832381732f0c61d63dbf50_home_jalen_johnson",
+      "type": "injury",
+      "at": 1798298944054,
+      "title": "🚑 Baixa crítica: Atlanta Hawks",
+      "body": "Jalen Johnson (19.7 pts · 33 min) — Out para Atlanta Hawks - Charlotte Hornets",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_9309de3312832381732f0c61d63dbf50_away_coby_white",
+      "type": "injury",
+      "at": 1798298944054,
+      "title": "🚑 Baixa crítica: Charlotte Hornets",
+      "body": "Coby White (18.1 pts · 26 min) — Out para Atlanta Hawks - Charlotte Hornets",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "set_sim_basket_1798215113032_b1g8_GREEN",
       "type": "settled",
@@ -103,102 +199,6 @@
       "at": 1798207774368,
       "title": "🚑 Baixa crítica: Los Angeles Lakers",
       "body": "Luka Doncic (36.0 pts · 36 min) — Out para Los Angeles Lakers - Philadelphia 76ers",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_dfd908bad3a3bfcae9e08bf128273b18_away_joel_embiid",
-      "type": "injury",
-      "at": 1798207774368,
-      "title": "🚑 Baixa crítica: Philadelphia 76ers",
-      "body": "Joel Embiid (20.1 pts · 32 min) — Out para Los Angeles Lakers - Philadelphia 76ers",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "conv_sim_conservador_1798128222555_9l4j",
-      "type": "conviction",
-      "at": 1798128222665,
-      "title": "🛡️ O Conservador: Dupla Hipótese Everton ou Empate (1X)",
-      "body": "Everton - Sunderland @1.26 · Stake 10.00€ · Fund. 92/100 · Remates à baliza: 4 vs 3.3/j",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_conservador_1798128222555_06r0",
-      "type": "conviction",
-      "at": 1798128222665,
-      "title": "🛡️ O Conservador: Vencedor Los Angeles Lakers",
-      "body": "Los Angeles Lakers - Philadelphia 76ers @1.67 · Stake 10.00€ · Fund. 92/100 · Forma U5: VVVVD vs DDVDD",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_conservador_1798128222555_9hct",
-      "type": "conviction",
-      "at": 1798128222665,
-      "title": "🛡️ O Conservador: Dupla Hipótese Bolton Wanderers ou Empate (1X)",
-      "body": "Bolton Wanderers - Burnley @1.46 · Stake 10.00€ · Fund. 92/100 · Forma U5: DVVVV vs EDEEV",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_valor_1798128222555_qop6",
-      "type": "conviction",
-      "at": 1798128222665,
-      "title": "💎 Caçador de Valor: Vencedor Bolton Wanderers",
-      "body": "Bolton Wanderers - Burnley @2.38 · Stake 10.00€ · Fund. 90/100 · Forma U5: DVVVV vs EDEEV",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_valor_1798128222555_6lak",
-      "type": "conviction",
-      "at": 1798128222665,
-      "title": "💎 Caçador de Valor: Vencedor Derby County",
-      "body": "Preston North End - Derby County @3.05 · Stake 10.00€ · Fund. 82/100 · Forma U5: EDDEE vs EVVEE",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_valor_1798128222555_4k92",
-      "type": "conviction",
-      "at": 1798128222665,
-      "title": "💎 Caçador de Valor: Vencedor Birmingham City",
-      "body": "Blackburn Rovers - Birmingham City @2.18 · Stake 10.00€ · Fund. 83/100 · Remates à baliza: 4 vs 4.3/j",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "set_sim_1798032803479_1ox7y_RED",
-      "type": "settled",
-      "at": 1798128222665,
-      "title": "🔴 RED (-1.00€) — 💎 Caçador de Valor",
-      "body": "Vencedor Golden State Warriors (Los Angeles Clippers - Golden State Warriors) · 🏁 114 - 109 · Banca 100.77€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_tk_1798032803479_RED",
-      "type": "settled",
-      "at": 1798128222665,
-      "title": "🔴 RED (-1.00€) — 🎯 Estrategista Combinadas",
-      "body": "Dupla do Agente · Banca 99.00€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "inj_a6555e8b7252dfb32f1817fc8c59ad83_away_de'aaron_fox",
-      "type": "injury",
-      "at": 1798128222665,
-      "title": "🚑 Baixa crítica: San Antonio Spurs",
-      "body": "De'Aaron Fox (12.7 pts · 30 min) — Out para New York Knicks - San Antonio Spurs",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_dfd908bad3a3bfcae9e08bf128273b18_away_lebron_james",
-      "type": "injury",
-      "at": 1798128222665,
-      "title": "🚑 Baixa crítica: Philadelphia 76ers",
-      "body": "LeBron James (17.8 pts · 33 min) — Out para Los Angeles Lakers - Philadelphia 76ers",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_2b7218aa25cf98318a40e6f2469a5c5d_away_ajay_mitchell",
-      "type": "injury",
-      "at": 1798128222665,
-      "title": "🚑 Baixa crítica: Oklahoma City Thunder",
-      "body": "Ajay Mitchell (17.2 pts · 29 min) — Out para Minnesota Timberwolves - Oklahoma City Thunder",
       "badge": "🚑 Baixa crítica"
     }
   ]
