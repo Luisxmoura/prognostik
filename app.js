@@ -3388,12 +3388,12 @@ function renderCombinadas(){
       const cards = cs.map((c, ci) => {
         const stB = c.status==='GREEN'?`<span class="badge b-ok">🟢 GREEN</span>`:c.status==='RED'?`<span class="badge b-bad">🔴 RED</span>`:c.status==='VOID'?`<span class="badge b-pend">⚪ Anulada</span>`:`<span class="badge b-pend">⏳ Em jogo</span>`;
         const rtPill = c.liveSettled ? `<span class="badge b-ok" style="padding:1px 6px;font-size:10px">⚡ Tempo real</span>` : '';
-        return `<div class="card k${(c.idx||ci+1)-1} res-${c.status}">
+        return `<div class="card bank-bet k${(c.idx||ci+1)-1} res-${c.status}">
           <div class="row" style="margin-top:0"><b>#${c.idx||ci+1} ${clean(c.name)} ${rtPill}</b><span style="display:flex;gap:6px;align-items:center">${stB}<span class="odd-chip">@${(+c.odd).toFixed(2)}</span></span></div>
           <div class="m" style="margin-bottom:6px">Prob. conjunta <b>${pc(c.pModel||0)}</b> · EV ${sgn(c.ev||0)}</div>
           ${(c.legs||[]).map(l => {
             const ic = l.status==='GREEN'?'🟢':l.status==='RED'?'🔴':l.status==='VOID'?'⚪':'⏳';
-            return `<div class="leg ${l.sport}"><div><b>${ic} ${clean(l.label)}</b><div class="m" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">${teamLogoHtml(l.home,l.sport,'',18)}${clean(l.home)} - ${teamLogoHtml(l.away,l.sport,'',18)}${clean(l.away)} · ${whenShort(l.commenceTime)}${l.score?` · 🏁 <b>${clean(l.score)}</b>`:''}</div></div><span class="odd-chip">@${(+l.odd).toFixed(2)}</span></div>`;
+            return `<div class="leg ${l.sport}${l.status?` leg-${l.status}`:''}"><div><b>${ic} ${clean(l.label)}</b><div class="m" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">${teamLogoHtml(l.home,l.sport,'',18)}${clean(l.home)} - ${teamLogoHtml(l.away,l.sport,'',18)}${clean(l.away)} · ${whenShort(l.commenceTime)}${l.score?` · 🏁 <b>${clean(l.score)}</b>`:''}</div></div><span class="odd-chip">@${(+l.odd).toFixed(2)}</span></div>`;
           }).join('')}
         </div>`;
       }).join('');
@@ -3793,7 +3793,10 @@ function renderAgentes(){
     const agPill = ag?`<span class="lg-tag" style="border:1px solid ${ag.color}44">${ag.icon} ${clean(ag.name)}</span>`:`<span class="lg-tag">Histórico</span>`;
     const simBannerPill = x.simulated?`<span class="ai-chip">Sim.</span>`:(x.liveSettled?`<span class="badge b-ok" style="padding:1px 7px;font-size:10.5px">⚡ Tempo real</span>`:'');
     if(x.legs){
-      return`<div class="card res-${x.status}"><div class="row" style="margin-top:0"><b>🎟️ ${clean(x.title)} ${simBannerPill}</b>${badge(x)}</div><div class="m">${agPill} Odd <b>@${(+x.odd).toFixed(2)}</b> · Stake <b>${(+x.stake).toFixed(2)}€</b> · Prob. ${pc(x.pModel||0)}</div>${x.legs.map(l=>`<div class="leg ${l.sport}"><div><b>${clean(l.label)}</b><div class="m">${ICO[l.sport]||''} ${clean(l.home)} - ${clean(l.away)} · ${whenShort(l.commenceTime)}${l.score?` · 🏁 ${clean(l.score)}`:''}${l.liveSettled?` <span class="badge b-ok" style="padding:0 5px;font-size:9.5px">⚡</span>`:''}</div></div><span class="odd-chip">@${(+l.odd).toFixed(2)}</span></div>`).join('')}</div>`;
+      return`<div class="card bank-bet res-${x.status}"><div class="row" style="margin-top:0"><b>🎟️ ${clean(x.title)} ${simBannerPill}</b>${badge(x)}</div><div class="m">${agPill} Odd <b>@${(+x.odd).toFixed(2)}</b> · Stake <b>${(+x.stake).toFixed(2)}€</b> · Prob. ${pc(x.pModel||0)}</div>${x.legs.map(l=>{
+        const ic = l.status==='GREEN'?'🟢 ':l.status==='RED'?'🔴 ':l.status==='VOID'?'⚪ ':'⏳ ';
+        return`<div class="leg ${l.sport}${l.status?` leg-${l.status}`:''}"><div><b>${ic}${clean(l.label)}</b><div class="m">${ICO[l.sport]||''} ${clean(l.home)} - ${clean(l.away)} · ${whenShort(l.commenceTime)}${l.score?` · 🏁 ${clean(l.score)}`:''}${l.liveSettled?` <span class="badge b-ok" style="padding:0 5px;font-size:9.5px">⚡</span>`:''}</div></div><span class="odd-chip">@${(+l.odd).toFixed(2)}</span></div>`;
+      }).join('')}</div>`;
     }
     const lsPick = x.status==='PENDING' ? findLiveScoreForMatch(x.home, x.away, x.sport) : null;
     const lsPickHtml = lsPick ? `<span class="live-pill ${lsPick.state==='in'?'in':'post'}">${lsPick.state==='in'?'Ao vivo: ':'Final: '}${clean(lsPick.homeScore)}-${clean(lsPick.awayScore)} (${clean(lsPick.statusText)})</span>` : '';
@@ -3812,7 +3815,7 @@ function renderAgentes(){
     const clvPill = clvVal != null && Math.abs(clvVal) >= 0.001
       ? `<span class="clv-pill ${clvVal>=0?'pos':'neg'}" title="Closing Line Value vs odd de fecho">CLV ${sgn(clvVal)}${clvClose?` (@${(+clvClose).toFixed(2)})`:''}</span>`
       : '';
-    return`<div class="card ${x.sport} res-${x.status}"><div class="row" style="margin-top:0"><b>${clean(x.label)} ${simBannerPill}</b>${badge(x)}</div><div class="m" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">${agPill} <span class="tag ${x.sport}">${ICO[x.sport]} ${SP[x.sport]}</span> ${teamLogoHtml(x.home,x.sport,'',18)}<b>${clean(x.home)}</b> - ${teamLogoHtml(x.away,x.sport,'',18)}<b>${clean(x.away)}</b> · ${whenShort(x.commenceTime)} ${lsPickHtml} ${fundPillHtml} ${formPillHtml} ${clvPill}</div>${scoutLine?`<div class="m" style="font-size:11.5px">🎯 ${clean(scoutLine)}</div>`:''}<div class="row"><span class="m">Odd <b>@${(+x.odd).toFixed(2)}</b>${x.bookmaker?` (${clean(x.bookmaker)})`:''} · Stake <b>${(+x.stake).toFixed(2)}€</b> · Prob. <b>${pc(x.pModel||0)}</b>${stkPill}</span>${x.score?`<span class="lg-tag">🏁 ${clean(x.score)}</span>`:''}</div></div>`;
+    return`<div class="card bank-bet ${x.sport} res-${x.status}"><div class="row" style="margin-top:0"><b>${clean(x.label)} ${simBannerPill}</b>${badge(x)}</div><div class="m" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">${agPill} <span class="tag ${x.sport}">${ICO[x.sport]} ${SP[x.sport]}</span> ${teamLogoHtml(x.home,x.sport,'',18)}<b>${clean(x.home)}</b> - ${teamLogoHtml(x.away,x.sport,'',18)}<b>${clean(x.away)}</b> · ${whenShort(x.commenceTime)} ${lsPickHtml} ${fundPillHtml} ${formPillHtml} ${clvPill}</div>${scoutLine?`<div class="m" style="font-size:11.5px">🎯 ${clean(scoutLine)}</div>`:''}<div class="row"><span class="m">Odd <b>@${(+x.odd).toFixed(2)}</b>${x.bookmaker?` (${clean(x.bookmaker)})`:''} · Stake <b>${(+x.stake).toFixed(2)}€</b> · Prob. <b>${pc(x.pModel||0)}</b>${stkPill}</span>${x.score?`<span class="lg-tag">🏁 ${clean(x.score)}</span>`:''}</div></div>`;
   }).join('');
 
   return`<div class="row" style="margin:0 0 12px">
