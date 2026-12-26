@@ -1873,9 +1873,11 @@ function renderScoreCard(m, includeWinningOdds = false) {
   const footLbl = m.sport === 'F'
     ? '📊 Ver estatísticas, marcadores, cartões & onzes →'
     : (m.sport === 'B' ? '📊 Ver estatísticas & boxscore de jogadores →' : '📊 Ver detalhes do jogo →');
+  const myBetCnt = findUserBetsForMatch(m).length;
+  const myBetPill = myBetCnt ? `<span class="badge b-fair" style="padding:1px 7px;font-size:10.5px">💰 ${myBetCnt} aposta${myBetCnt > 1 ? 's' : ''} tua${myBetCnt > 1 ? 's' : ''}</span>` : '';
   return `<article class="lcard ${cls} clickable" data-livematch="${clean(m.id)}" role="button" tabindex="0">
     <div class="lcard-top">
-      <div class="gcard-meta"><span class="tag ${m.sport}">${ICO[m.sport]} ${SP[m.sport]}</span><span class="lg-tag">${leagueLogoHtml(m.league,'',15)}${clean(m.league)}</span>${m.state === 'post' && m.date ? `<span class="m">${whenShort(m.date)}</span>` : ''}</div>
+      <div class="gcard-meta"><span class="tag ${m.sport}">${ICO[m.sport]} ${SP[m.sport]}</span><span class="lg-tag">${leagueLogoHtml(m.league,'',15)}${clean(m.league)}</span>${m.state === 'post' && m.date ? `<span class="m">${whenShort(m.date)}</span>` : ''}${myBetPill}</div>
       ${stBadge}
     </div>
     <div class="lcard-teams">
@@ -2354,45 +2356,109 @@ function evaluateLivePickStatus(meta, home, away, hsRaw, asRaw, isPost) {
     const ok = (meta.side === 'home' && hs > as) || (meta.side === 'away' && as > hs) || (meta.side === 'draw' && hs === as);
     return ok ? { tone: 'ok', text: `🟢 ${isPost ? 'Batido' : 'A bater'} (${hs}-${as})` } : { tone: 'bad', text: `🔴 ${isPost ? 'Falhou' : 'Atrás'} (${hs}-${as})` };
   }
+  if (meta.market === 'btts') {
+    const yes = hs > 0 && as > 0;
+    if (meta.side === 'no') {
+      return yes ? { tone: 'bad', text: `🔴 Falhou (Ambas marcaram)` } : { tone: 'ok', text: `🟢 ${isPost ? 'Batido' : 'A bater'} (${hs}-${as})` };
+    }
+    return yes ? { tone: 'ok', text: `🟢 ${isPost ? 'Batido' : 'Já batido'} (BTTS)` } : (isPost ? { tone: 'bad', text: `🔴 Falhou (BTTS)` } : { tone: 'neu', text: `⏳ Falta marcar (${hs}-${as})` });
+  }
   return { tone: 'neu', text: `${hs}-${as}` };
+}
+
+function findUserBetsForMatch(m) {
+  if (!m || !bank?.bets?.length) return [];
+  const isT = m.sport === 'T';
+  const mMs = Date.parse(m.date || '');
+  const hits = [];
+  for (let betIdx = 0; betIdx < bank.bets.length; betIdx++) {
+    const b = bank.bets[betIdx];
+    const rawLegs = Array.isArray(b.legs) && b.legs.length
+      ? b.legs
+      : (String(b.mkt || '').includes(' | ')
+        ? String(b.mkt).replace(/^[^:]+:\s*(?=.*\|)/, '').split(' | ').map(t => ({ mkt: t.trim(), home: '', away: '', sport: '', league: '', odd: 0, time: '' }))
+        : [{ mkt: b.mkt, home: '', away: '', sport: '', league: '', odd: b.o, time: '' }]);
+    const resolved = rawLegs.map(lg => inferBankLegMeta(resolveBankLeg(lg, b.createdAt)));
+    const matchIdx = resolved.findIndex(lg => {
+      if (lg.home && lg.away) {
+        if (!matchHasTeams(m, lg.home, lg.away, isT)) return false;
+        if (Number.isFinite(mMs) && lg.time) {
+          const lt = Date.parse(lg.time);
+          if (Number.isFinite(lt) && Math.abs(mMs - lt) > 48 * 36e5) return false;
+        }
+        return true;
+      }
+      if (!lg.mkt) return false;
+      const stripped = norm(lg.mkt).replace(/\b(vencedor|vitoria|win|dnb|empate anula|hipotese dupla|dupla hipotese|ou empate|empate ou|sem empate|handicap|spread|mais de|menos de|over|under)\b/g, ' ').trim();
+      return stripped.length >= 4 && (teamMatchesAny(m.home, m.homeFull, stripped, isT) || teamMatchesAny(m.away, m.awayFull, stripped, isT));
+    });
+    if (matchIdx === -1) continue;
+    const isCombo = b.type === 'Combinada' || resolved.length > 1;
+    let gradedLegs = resolved;
+    if (isCombo) {
+      gradedLegs = gradeBankBetLive(b, resolveBankLeg).legs;
+    }
+    const matchedLeg = gradedLegs[matchIdx] || resolved[matchIdx];
+    const otherLegs = isCombo ? gradedLegs.filter((_, idx) => idx !== matchIdx) : [];
+    hits.push({ betIdx, bet: b, isCombo, totalLegs: resolved.length, matchedLeg, otherLegs });
+  }
+  return hits;
 }
 
 function renderLiveMatchActiveBets(m, hs, as, isPost) {
   const isT = m.sport === 'T';
-  const rows = [];
-  const sameGame = (h, a) => h && a && (
-    (teamTokensMatch(h, m.home, isT) && teamTokensMatch(a, m.away, isT)) ||
-    (teamTokensMatch(h, m.away, isT) && teamTokensMatch(a, m.home, isT))
-  );
   const swapMeta = (meta, h) => {
-    const swapped = teamTokensMatch(h, m.away, isT) && !teamTokensMatch(h, m.home, isT);
+    const swapped = h && teamMatchesAny(m.away, m.awayFull, h, isT) && !teamMatchesAny(m.home, m.homeFull, h, isT);
     if (!swapped) return meta;
     const s = meta.side === 'home' ? 'away' : meta.side === 'away' ? 'home' : meta.side === 'dc1x' ? 'dcx2' : meta.side === 'dcx2' ? 'dc1x' : meta.side;
     return { ...meta, side: s };
   };
-  for (const b of (bank.bets || [])) {
-    const legs = Array.isArray(b.legs) && b.legs.length ? b.legs : [{ mkt: b.mkt, odd: b.o, sport: m.sport }];
-    for (const lg of legs) {
-      if (lg.home && lg.away && !sameGame(lg.home, lg.away)) continue;
-      if (!lg.home && !teamTokensMatch(lg.mkt, m.home, isT) && !teamTokensMatch(lg.mkt, m.away, isT)) continue;
-      const meta = inferBankLegMeta({ mkt: lg.mkt, home: lg.home || m.home, away: lg.away || m.away, sport: lg.sport || m.sport, market: lg.market, side: lg.side, line: lg.line });
-      if (!meta) continue;
-      const st = evaluateLivePickStatus(swapMeta(meta, lg.home || m.home), m.home, m.away, hs, as, isPost);
-      rows.push({ who: '👤 Tua Banca', label: lg.mkt, odd: +(lg.odd || b.o || 0), st });
-    }
+
+  const userHits = findUserBetsForMatch(m);
+  let userHtml = '';
+  if (userHits.length) {
+    userHtml = `<div class="mc-bets-box mine">
+      <div class="mc-sum-hd" style="text-align:left">💰 As Tuas Apostas Neste Jogo (${userHits.length})</div>
+      ${userHits.map(hit => {
+        const b = hit.bet;
+        const lg = hit.matchedLeg;
+        const st = evaluateLivePickStatus(swapMeta(lg, lg.home || ''), m.home, m.away, hs, as, isPost);
+        const overallBadge = b.r === 1
+          ? '<span class="badge b-ok" style="padding:1px 7px;font-size:10.5px">🟢 Ganha</span>'
+          : (b.r === 0 ? '<span class="badge b-bad" style="padding:1px 7px;font-size:10.5px">🔴 Perdida</span>' : '<span class="badge b-pend" style="padding:1px 7px;font-size:10.5px">⏳ Pendente</span>');
+        const otherHtml = hit.otherLegs.length
+          ? `<div class="mc-my-bet-other">Resto da combinada: ${hit.otherLegs.map(ol => {
+              const ic = ol.liveStatus === 'GREEN' ? '🟢' : ol.liveStatus === 'RED' ? '🔴' : ol.liveStatus === 'VOID' ? '⚪' : ol.liveStatus === 'IN' ? '📡' : '⏳';
+              return `<span>${ic} ${clean(ol.mkt)}${ol.odd > 1 ? ` <b>@${(+ol.odd).toFixed(2)}</b>` : ''}</span>`;
+            }).join(' · ')}</div>`
+          : '';
+        return `<div class="mc-my-bet">
+          <div class="mc-my-bet-top">
+            <span><b>Aposta #${hit.betIdx + 1}</b> · ${hit.isCombo ? `🎟️ Combinada (${hit.totalLegs} jogos)` : '🎯 Simples'} · <b>${(+b.s).toFixed(2)}€</b> @<b>${(+b.o).toFixed(2)}</b> <span class="m">(ret. ${((+b.s) * (+b.o)).toFixed(2)}€)</span></span>
+            <div style="display:flex;align-items:center;gap:5px">${overallBadge}<button type="button" class="icon-btn" style="padding:2px 7px;font-size:11px" data-jumpbankbet="${hit.betIdx}">💰 Ver na Banca</button></div>
+          </div>
+          <div class="mc-bet-row"><span><b>${clean(lg.mkt)}</b>${lg.odd > 1 ? ` @${(+lg.odd).toFixed(2)}` : ''}</span><span class="mc-bet-st ${st.tone}">${clean(st.text)}</span></div>
+          ${otherHtml}
+        </div>`;
+      }).join('')}
+    </div>`;
   }
+
+  const agRows = [];
   const agMap = Object.fromEntries(getActiveAgents().map(a => [a.id, a]));
   for (const p of (getActiveSim().picks || [])) {
-    if (p.legacy || !sameGame(p.home, p.away)) continue;
+    if (p.legacy || !matchHasTeams(m, p.home, p.away, isT)) continue;
     const ag = agMap[p.agentId] || { icon: '🤖', name: 'Agente' };
     const st = evaluateLivePickStatus(swapMeta({ market: p.market, side: p.side, line: p.line }, p.home), m.home, m.away, hs, as, isPost);
-    rows.push({ who: `${ag.icon} ${ag.name}`, label: p.label || `${p.market} ${p.side}`, odd: +p.odd || 0, st });
+    agRows.push({ who: `${ag.icon} ${ag.name}`, label: p.label || `${p.market} ${p.side}`, odd: +p.odd || 0, st });
   }
-  if (!rows.length) return '';
-  return `<div class="mc-bets-box">
-    <div class="mc-sum-hd" style="text-align:left">🎟️ Apostas Neste Jogo (${rows.length})</div>
-    ${rows.slice(0, 6).map(r => `<div class="mc-bet-row"><span><b>${clean(r.who)}</b> · ${clean(r.label)}${r.odd > 1 ? ` @${r.odd.toFixed(2)}` : ''}</span><span class="mc-bet-st ${r.st.tone}">${clean(r.st.text)}</span></div>`).join('')}
-  </div>`;
+  const agHtml = agRows.length
+    ? `<div class="mc-bets-box">
+        <div class="mc-sum-hd" style="text-align:left">🤖 Apostas dos Agentes Neste Jogo (${agRows.length})</div>
+        ${agRows.slice(0, 6).map(r => `<div class="mc-bet-row"><span><b>${clean(r.who)}</b> · ${clean(r.label)}${r.odd > 1 ? ` @${r.odd.toFixed(2)}` : ''}</span><span class="mc-bet-st ${r.st.tone}">${clean(r.st.text)}</span></div>`).join('')}
+      </div>`
+    : '';
+  return userHtml + agHtml;
 }
 
 async function openLiveMatchModal(matchId, forceRefresh = false, silent = false) {
@@ -4196,10 +4262,11 @@ function xray(id){
 
 // ---------- Eventos Globais ----------
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-t],[data-a],[data-x],[data-r],[data-f],[data-w],[data-s],[data-resetodd],[data-clrsearch],[data-expbet],[data-gs],[data-ag],[data-sf],[data-o],[data-slip],[data-addcombo],[data-ask],[data-expand],[data-remleg],[data-swap],[data-simask],[data-simag],[data-genag],[data-followag],[data-delbet],[data-jumpag],[data-simleg],[data-lvsp],[data-ressp],[data-loadodd],[data-livematch],[data-livetab],[data-refreshdetail],[data-favteam],[data-goldn],[data-jumpres],[data-cview]');
+  const el = e.target.closest('[data-t],[data-a],[data-x],[data-r],[data-f],[data-w],[data-s],[data-resetodd],[data-clrsearch],[data-expbet],[data-gs],[data-ag],[data-sf],[data-o],[data-slip],[data-addcombo],[data-ask],[data-expand],[data-remleg],[data-swap],[data-simask],[data-simag],[data-genag],[data-followag],[data-delbet],[data-jumpag],[data-jumpbankbet],[data-simleg],[data-lvsp],[data-ressp],[data-loadodd],[data-livematch],[data-livetab],[data-refreshdetail],[data-favteam],[data-goldn],[data-jumpres],[data-cview]');
   if(!el)return;
   if(el.tagName==='A')e.preventDefault();
   const d=el.dataset,a=d.a;
+  if(d.jumpbankbet!=null){const idx=+d.jumpbankbet;if($('dlg')?.open)$('dlg').close();expandedBankBets.add(idx);tab='Banca';runBankAutoSettle(false);render();return}
   if(d.goldn){goldComboN=clamp(+d.goldn||3,2,4);render();return}
   if(d.favteam){e.stopPropagation();toggleFavTeam(d.favteam);render();return}
   if(d.livetab){activeMatchTab=d.livetab;renderLiveMatchModal();return}
