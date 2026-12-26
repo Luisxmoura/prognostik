@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798298944607,
+  "updatedAt": 1798311172823,
   "days": [
     {
       "date": "2026-12-26",
@@ -572,9 +572,9 @@
           "pModel": 0.0509,
           "ev": 0.2684,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -10,
+          "status": "RED",
+          "settledAt": 1798311172433,
           "legs": [
             {
               "key": "19cd4e77eb4b0ccc0a46af26273d2cc6:h2h:away:",
@@ -630,8 +630,8 @@
               "label": "Vencedor Birmingham City",
               "odd": 2.18,
               "pModel": 0.4848,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "0 - 2"
             },
             {
               "key": "b5e0cc7b85ce8076bc34ed6def01a063:totals:over:2.5",
@@ -649,8 +649,8 @@
               "label": "Mais de 2.5 golos",
               "odd": 2.28,
               "pModel": 0.4584,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "0 - 0"
             }
           ]
         }

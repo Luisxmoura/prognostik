@@ -1,6 +1,78 @@
 {
-  "updatedAt": 1798298944055,
+  "updatedAt": 1798311172496,
   "alerts": [
+    {
+      "id": "set_sim_valor_1798215113032_oynj_RED",
+      "type": "settled",
+      "at": 1798311172495,
+      "title": "🔴 RED (-10.00€) — 💎 Caçador de Valor",
+      "body": "Vencedor Everton (Everton - Sunderland) · 🏁 0 - 2 · Banca 116.07€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_conservador_1798215113032_d94h_GREEN",
+      "type": "settled",
+      "at": 1798311172495,
+      "title": "🟢 GREEN (+2.50€) — 🛡️ O Conservador",
+      "body": "Dupla Hipótese West Ham United ou Empate (1X) (West Ham United - Norwich City) · 🏁 1 - 1 · Banca 88.69€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_conservador_1798215113032_355n_VOID",
+      "type": "settled",
+      "at": 1798311172495,
+      "title": "⚪ VOID (+0.00€) — 🛡️ O Conservador",
+      "body": "DNB Wolverhampton Wanderers (Empate Anula) (Wolverhampton Wanderers - Swansea City) · 🏁 2 - 2 · Banca 88.69€",
+      "badge": "⚪ VOID"
+    },
+    {
+      "id": "set_sim_futebol_1798128222555_m113_RED",
+      "type": "settled",
+      "at": 1798311172495,
+      "title": "🔴 RED (-10.00€) — ⚽ Especialista Futebol",
+      "body": "Vencedor Derby County (Preston North End - Derby County) · 🏁 1 - 1 · Banca 121.02€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_futebol_1798128222555_o8s5_GREEN",
+      "type": "settled",
+      "at": 1798311172495,
+      "title": "🟢 GREEN (+18.00€) — ⚽ Especialista Futebol",
+      "body": "Vencedor Cercle Brugge KSV (KV Kortrijk - Cercle Brugge KSV) · 🏁 0 - 1 · Banca 121.02€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_valor_1798128222555_6lak_RED",
+      "type": "settled",
+      "at": 1798311172495,
+      "title": "🔴 RED (-10.00€) — 💎 Caçador de Valor",
+      "body": "Vencedor Derby County (Preston North End - Derby County) · 🏁 1 - 1 · Banca 116.07€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_valor_1798128222555_4k92_GREEN",
+      "type": "settled",
+      "at": 1798311172495,
+      "title": "🟢 GREEN (+11.80€) — 💎 Caçador de Valor",
+      "body": "Vencedor Birmingham City (Blackburn Rovers - Birmingham City) · 🏁 0 - 2 · Banca 116.07€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_valor_1798128222555_ta5r_GREEN",
+      "type": "settled",
+      "at": 1798311172495,
+      "title": "🟢 GREEN (+9.70€) — 💎 Caçador de Valor",
+      "body": "Vencedor Brighton and Hove Albion (Fulham - Brighton and Hove Albion) · 🏁 0 - 4 · Banca 116.07€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "inj_de67d90d643a0a3e7b6c41da95a1a0a5_home_kyshawn_george",
+      "type": "injury",
+      "at": 1798311172495,
+      "title": "🚑 Baixa crítica: Washington Wizards",
+      "body": "Kyshawn George (17.6 pts · 34 min) — Out para Washington Wizards - Portland Trail Blazers",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "conv_sim_conservador_1798298943915_9jdl",
       "type": "conviction",
@@ -128,78 +200,6 @@
       "title": "🔴 RED (-10.00€) — 🛡️ O Conservador",
       "body": "Vencedor Los Angeles Lakers (Los Angeles Lakers - Philadelphia 76ers) · 🏁 104 - 126 · Banca 91.59€",
       "badge": "🔴 RED"
-    },
-    {
-      "id": "set_tk_combinadas_1798128222555_2_RED",
-      "type": "settled",
-      "at": 1798256081478,
-      "title": "🔴 RED (-5.50€) — 🎯 Estrategista Combinadas",
-      "body": "Tripla Estrategista Combinadas · Banca 93.50€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_basket_1798128222555_tlmi_GREEN",
-      "type": "settled",
-      "at": 1798243204435,
-      "title": "🟢 GREEN (+4.08€) — 🏀 Especialista Basket",
-      "body": "Vencedor Boston Celtics (Boston Celtics - Miami Heat) · 🏁 131 - 85 · Banca 103.08€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "conv_sim_conservador_1798215113032_d94h",
-      "type": "conviction",
-      "at": 1798215113153,
-      "title": "🛡️ O Conservador: Dupla Hipótese West Ham United ou Empate (1X)",
-      "body": "West Ham United - Norwich City @1.25 · Stake 10.00€ · Fund. 92/100 · Remates à baliza: 4.7 vs 4/j",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_conservador_1798215113032_355n",
-      "type": "conviction",
-      "at": 1798215113153,
-      "title": "🛡️ O Conservador: DNB Wolverhampton Wanderers (Empate Anula)",
-      "body": "Wolverhampton Wanderers - Swansea City @1.24 · Stake 10.00€ · Fund. 87/100 · Remates à baliza: 4.7 vs 4.7/j",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_conservador_1798215113032_m6h7",
-      "type": "conviction",
-      "at": 1798215113153,
-      "title": "🛡️ O Conservador: Vencedor Arsenal",
-      "body": "Crystal Palace - Arsenal @1.48 · Stake 10.00€ · Fund. 92/100 · Remates à baliza: 4.3 vs 5.7/j",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_valor_1798215113032_2q10",
-      "type": "conviction",
-      "at": 1798215113153,
-      "title": "💎 Caçador de Valor: Vencedor SV Zulte-Waregem",
-      "body": "KV Mechelen - SV Zulte-Waregem @2.41 · Stake 10.00€ · Fund. 92/100 · Forma U5: EDDDD vs EVVED",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_valor_1798215113032_etn1",
-      "type": "conviction",
-      "at": 1798215113153,
-      "title": "💎 Caçador de Valor: DNB Nottingham Forest (Empate Anula)",
-      "body": "Manchester United - Nottingham Forest @2.75 · Stake 10.00€ · Fund. 88/100 · Forma U5: DDEVD vs VEEEV",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_valor_1798215113032_n3wk",
-      "type": "conviction",
-      "at": 1798215113153,
-      "title": "💎 Caçador de Valor: Vencedor Arsenal",
-      "body": "Crystal Palace - Arsenal @1.48 · Stake 10.00€ · Fund. 92/100 · Remates à baliza: 4.3 vs 5.7/j",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "inj_dfd908bad3a3bfcae9e08bf128273b18_home_luka_doncic",
-      "type": "injury",
-      "at": 1798207774368,
-      "title": "🚑 Baixa crítica: Los Angeles Lakers",
-      "body": "Luka Doncic (36.0 pts · 36 min) — Out para Los Angeles Lakers - Philadelphia 76ers",
-      "badge": "🚑 Baixa crítica"
     }
   ]
 }
