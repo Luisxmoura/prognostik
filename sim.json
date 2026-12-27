@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798377538230,
+  "updatedAt": 1798383504375,
   "bankStart": 100,
   "bankCurrent": 149.31,
   "model": {
@@ -397,7 +397,23 @@
       "status": "PENDING",
       "score": null,
       "settledAt": null,
-      "pnl": 0
+      "pnl": 0,
+      "startersSnap": [
+        "Davy Roef",
+        "Maksim Paskotši",
+        "Mamadou Diallo",
+        "Matties Volckaert",
+        "Mathias Delorge-Knieper",
+        "Leo Da Silva Lopes",
+        "Tiago Araújo",
+        "Matisse Samoise",
+        "Ibrahima Cisse",
+        "Momodou Sonko",
+        "Aime Omgba"
+      ],
+      "recheckAt": 1798383501564,
+      "recheckStatus": "CONFIRMED",
+      "recheckNote": "Confirmada (onze, lesões e odd estáveis)"
     },
     {
       "id": "sim_valor_1798374877589_8ylb",
@@ -779,7 +795,23 @@
       "settledAt": null,
       "pnl": 0,
       "closeOdd": 1.28,
-      "clv": 0
+      "clv": 0,
+      "startersSnap": [
+        "Lucas França",
+        "Emanuel Moreira",
+        "Henrique Silva",
+        "Guilherme Romão",
+        "Tiago Duarte",
+        "João Gonçalves",
+        "Djé",
+        "Pedro Ferreira",
+        "Gonçalo Paciência",
+        "Sorriso",
+        "Brenner"
+      ],
+      "recheckAt": 1798383501564,
+      "recheckStatus": "CONFIRMED",
+      "recheckNote": "Confirmada (onze, lesões e odd estáveis)"
     },
     {
       "id": "sim_conservador_1798374877589_by1z",
@@ -1954,19 +1986,19 @@
       "bookmaker": "Mercado EU (DNB)",
       "refSource": "Pinnacle",
       "pBase": 0.3672,
-      "pModel": 0.4593,
-      "ev": 0.2631,
+      "pModel": 0.5593,
+      "ev": 0.4821,
       "conf": 81,
       "ctxDelta": 0.0753,
-      "fundScore": 86,
+      "fundScore": 92,
       "scouting": {
-        "fundScore": 86,
-        "delta": 0.0753,
+        "fundScore": 92,
+        "delta": 0.1,
         "reasons": [
           "Forma U5: DDEVD vs VEEEV",
           "Remates à baliza: 6.3 vs 4/j",
           "Defesa (golos sofr./j): 1.8 vs 1.2",
-          "Médico: casa 4.8 vs fora 1.0 imp."
+          "Médico: casa 5.0 vs fora 1.0 imp."
         ],
         "injurySummary": "1 titular(es)/rotação fora (James McAtee) — impacto baixo",
         "pillars": {
@@ -1974,21 +2006,37 @@
           "off": -0.0132,
           "def": 0.0162,
           "home": 0.0094,
-          "inj": 0.0499,
+          "inj": 0.05,
           "h2hRest": 0
         }
       },
       "formNote": "Forma U5: DDEVD vs VEEEV · Remates à baliza: 6.3 vs 4/j · Defesa (golos sofr./j): 1.8 vs 1.2 · Fund. 86/100 (+7.5%)",
-      "stake": 10,
+      "stake": 16,
       "stakeTier": "alta",
-      "stakeReason": "Convicção alta (10.0% banca · Fund. 86)",
+      "stakeReason": "Convicção alta (12.0% de 133€ · 📈 Expansão · Fund. 92)",
       "createdAt": 1798215113032,
       "status": "PENDING",
       "score": null,
       "settledAt": null,
       "pnl": 0,
       "closeOdd": 2.65,
-      "clv": 0.0377
+      "clv": 0.0377,
+      "startersSnap": [
+        "Matz Sels",
+        "Nikola Milenkovic",
+        "Ousmane Diomande",
+        "Jair Cunha",
+        "Ibrahim Sangaré",
+        "Xaver Schlager",
+        "Luca Netz",
+        "Daniel Muñoz",
+        "Liam Delap",
+        "Morgan Gibbs-White",
+        "Dan Ndoye"
+      ],
+      "recheckAt": 1798383501564,
+      "recheckStatus": "ADJUSTED",
+      "recheckNote": "Fund. 86→92 · stake 10.00€→16.00€"
     },
     {
       "id": "sim_futebol_1798215113032_zaam",
@@ -2122,19 +2170,19 @@
       "bookmaker": "Mercado EU (DNB)",
       "refSource": "Pinnacle",
       "pBase": 0.3672,
-      "pModel": 0.4626,
-      "ev": 0.2722,
+      "pModel": 0.5626,
+      "ev": 0.4909,
       "conf": 81,
       "ctxDelta": 0.0786,
-      "fundScore": 88,
+      "fundScore": 92,
       "scouting": {
-        "fundScore": 88,
-        "delta": 0.0786,
+        "fundScore": 92,
+        "delta": 0.1,
         "reasons": [
           "Forma U5: DDEVD vs VEEEV",
           "Remates à baliza: 6.3 vs 4/j",
           "Defesa (golos sofr./j): 1.8 vs 1.2",
-          "Médico: casa 4.8 vs fora 1.0 imp."
+          "Médico: casa 5.0 vs fora 1.0 imp."
         ],
         "injurySummary": "1 titular(es)/rotação fora (James McAtee) — impacto baixo",
         "pillars": {
@@ -2142,21 +2190,37 @@
           "off": -0.0132,
           "def": 0.0162,
           "home": 0.0094,
-          "inj": 0.0499,
+          "inj": 0.05,
           "h2hRest": 0
         }
       },
       "formNote": "Forma U5: DDEVD vs VEEEV · Remates à baliza: 6.3 vs 4/j · Defesa (golos sofr./j): 1.8 vs 1.2 · Fund. 88/100 (+7.9%)",
-      "stake": 10,
+      "stake": 19.5,
       "stakeTier": "alta",
-      "stakeReason": "Convicção alta (10.0% banca · Fund. 88)",
+      "stakeReason": "Convicção alta (14.0% de 139€ · 🚀 Aceleração · Fund. 92)",
       "createdAt": 1798215113032,
       "status": "PENDING",
       "score": null,
       "settledAt": null,
       "pnl": 0,
       "closeOdd": 2.65,
-      "clv": 0.0377
+      "clv": 0.0377,
+      "startersSnap": [
+        "Matz Sels",
+        "Nikola Milenkovic",
+        "Ousmane Diomande",
+        "Jair Cunha",
+        "Ibrahim Sangaré",
+        "Xaver Schlager",
+        "Luca Netz",
+        "Daniel Muñoz",
+        "Liam Delap",
+        "Morgan Gibbs-White",
+        "Dan Ndoye"
+      ],
+      "recheckAt": 1798383501564,
+      "recheckStatus": "ADJUSTED",
+      "recheckNote": "stake 10.00€→19.50€"
     },
     {
       "id": "sim_valor_1798215113032_n3wk",
@@ -4030,7 +4094,20 @@
           "status": "PENDING",
           "score": null,
           "closeOdd": 1.86,
-          "clv": 0
+          "clv": 0,
+          "startersSnap": [
+            "Matz Sels",
+            "Nikola Milenkovic",
+            "Ousmane Diomande",
+            "Jair Cunha",
+            "Ibrahim Sangaré",
+            "Xaver Schlager",
+            "Luca Netz",
+            "Daniel Muñoz",
+            "Liam Delap",
+            "Morgan Gibbs-White",
+            "Dan Ndoye"
+          ]
         },
         {
           "key": "c8d41176481689263151f32863984f04:dc:dc1x:",
@@ -4127,7 +4204,10 @@
           "closeOdd": 1.74,
           "clv": 0
         }
-      ]
+      ],
+      "recheckAt": 1798383501564,
+      "recheckStatus": "CONFIRMED",
+      "recheckNote": "Confirmada (onzes, lesões e odds estáveis)"
     },
     {
       "id": "tk_combinadas_1798215113032_1",

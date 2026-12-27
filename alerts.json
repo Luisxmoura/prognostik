@@ -1,6 +1,22 @@
 {
-  "updatedAt": 1798377538230,
+  "updatedAt": 1798383502345,
   "alerts": [
+    {
+      "id": "recheck_1798383502336",
+      "type": "recheck",
+      "at": 1798383502336,
+      "title": "🩺 Revisão pré-jogo: 2 ajustada(s) · 0 anulada(s)",
+      "body": "🔧 DNB Nottingham Forest (Empate Anula) (Fund. 86→92 · stake 10.00€→16.00€) | 🔧 DNB Nottingham Forest (Empate Anula) (stake 10.00€→19.50€)",
+      "badge": "🩺 Revisão"
+    },
+    {
+      "id": "gold_new_gold_euro_2026-12-27",
+      "type": "gold",
+      "at": 1798383502336,
+      "title": "🎰 Euromilhões Prognostik @87.06 (2026-12-27)",
+      "body": "• Vencedor Nottingham Forest (Manchester United - Nottingham Forest) @3.56 | • Vencedor SV Zulte-Waregem (KV Mechelen - SV Zulte-Waregem) @2.40 | • Mais de 4.5 cartões (FC Porto - Nacional) @2.42 | • Mais de 4.5 cartões (Gent - Royal Antwerp) @2.42 | • Menos de 2.5 golos (Gil Vicente - Arouca) @1.74 · 2€ → 174.12€ · Prob. 4.49% · Fund. 72/100",
+      "badge": "🎰 Euromilhões"
+    },
     {
       "id": "batch_conservador_2026-12-27_sim_conservador_1798374877589_yxb5",
       "type": "conviction",
@@ -184,22 +200,6 @@
       "title": "🚑 Baixa crítica: Washington Wizards",
       "body": "Kyshawn George (17.6 pts · 34 min) — Out para Washington Wizards - Portland Trail Blazers",
       "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "conv_sim_conservador_1798298943915_9jdl",
-      "type": "conviction",
-      "at": 1798298944054,
-      "title": "🛡️ O Conservador: Vencedor Memphis Grizzlies",
-      "body": "Los Angeles Clippers - Memphis Grizzlies @1.31 · Stake 9.50€ · Fund. 92/100 · Forma U5: VDDDD vs VVDDV",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_conservador_1798298943915_w2cf",
-      "type": "conviction",
-      "at": 1798298944054,
-      "title": "🛡️ O Conservador: Dupla Hipótese Empate ou Manchester City (X2)",
-      "body": "Newcastle United - Manchester City @1.37 · Stake 9.50€ · Fund. 90/100 · Forma U5: VVDVV vs VVEDE",
-      "badge": "🔥 Alta convicção"
     }
   ]
 }

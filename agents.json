@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798377538176,
+  "updatedAt": 1798383501559,
   "agents": [
     {
       "id": "conservador",
@@ -274,7 +274,7 @@
       "journal": [
         {
           "date": "2026-12-27",
-          "at": 1798377538176,
+          "at": 1798383501559,
           "settled": 0,
           "greens": 0,
           "reds": 0,
@@ -766,7 +766,7 @@
       "journal": [
         {
           "date": "2026-12-27",
-          "at": 1798377538176,
+          "at": 1798383501559,
           "settled": 1,
           "greens": 1,
           "reds": 0,
@@ -1232,7 +1232,7 @@
       "journal": [
         {
           "date": "2026-12-27",
-          "at": 1798377538176,
+          "at": 1798383501559,
           "settled": 0,
           "greens": 0,
           "reds": 0,
@@ -1705,7 +1705,7 @@
       "journal": [
         {
           "date": "2026-12-27",
-          "at": 1798377538176,
+          "at": 1798383501559,
           "settled": 2,
           "greens": 2,
           "reds": 0,
@@ -1842,7 +1842,7 @@
         "minEdge": -0.005,
         "minOdd": 1.22,
         "maxOdd": 2.15,
-        "stakePct": 0.0337,
+        "stakePct": 0.0467,
         "picksPerDay": 2,
         "sports": [
           "B",
@@ -2317,7 +2317,7 @@
       "journal": [
         {
           "date": "2026-12-27",
-          "at": 1798377538176,
+          "at": 1798383501559,
           "settled": 0,
           "greens": 0,
           "reds": 0,
@@ -2332,9 +2332,9 @@
             "Gestão de banca 🛡️ Defensivo (85.50€): stakes 2.00€–4.50€ · até 1 apostas/dia."
           ],
           "changes": [
+            "Stake base 5.5% → 4.7% (🛡️ Defensivo)",
             "Stake base 4.0% → 3.4% (🛡️ Defensivo)",
             "Stake base 4.7% → 4.0% (🛡️ Defensivo)",
-            "Stake base 5.5% → 4.7% (🛡️ Defensivo)",
             "🧠 Gradiente IA: +0 aposta(s) própria(s) e +12 observada(s) (shadow)",
             "Stake base 3.0% → 2.5% (🛡️ Defensivo)",
             "🧠 Gradiente IA: +0 aposta(s) própria(s) e +18 observada(s) (shadow)",
