@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798397603584,
+  "updatedAt": 1798415740863,
   "days": [
     {
       "date": "2026-12-27",
@@ -83,8 +83,8 @@
               "label": "Dupla Hipótese Crystal Palace ou Empate (1X)",
               "odd": 3.34,
               "pModel": 0.4041,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "1 - 1"
             },
             {
               "key": "99af2e7079e930122d2be1d425da4bb7:h2h:away:",
@@ -335,10 +335,10 @@
             "Defesa (golos sofr./j): 3 vs 2.2"
           ],
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "score": null,
-          "settledAt": null
+          "pnl": -10,
+          "status": "RED",
+          "score": "2 - 1",
+          "settledAt": 1798415733216
         },
         "dobradinha": {
           "id": "gold_dob_2026-12-27",
@@ -350,9 +350,9 @@
           "ev": 0.2262,
           "avgFund": 76,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -10,
+          "status": "RED",
+          "settledAt": 1798415733216,
           "legs": [
             {
               "key": "66cb0f1b125af7ca4659af3183762b24:h2h:away:",
@@ -370,8 +370,8 @@
               "label": "Vencedor Arsenal",
               "odd": 1.46,
               "pModel": 0.7521,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "1 - 1"
             },
             {
               "key": "fdb2a62776da25e9c6cfea171b08cec0:cards:over:3.5",

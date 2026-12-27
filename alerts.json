@@ -1,6 +1,86 @@
 {
-  "updatedAt": 1798397603597,
+  "updatedAt": 1798415740878,
   "alerts": [
+    {
+      "id": "gold_set_gold_ouro_2026-12-27_RED",
+      "type": "gold_settled",
+      "at": 1798415740876,
+      "title": "🔴 Aposta de Ouro: RED (2026-12-27)",
+      "body": "DNB SV Zulte-Waregem (Empate Anula) (KV Mechelen - SV Zulte-Waregem) @1.73 · 🏁 2 - 1",
+      "badge": "🔴 Ouro RED"
+    },
+    {
+      "id": "gold_set_gold_dob_2026-12-27_RED",
+      "type": "gold_settled",
+      "at": 1798415740876,
+      "title": "🔴 Dobradinha de Ouro: RED (2026-12-27)",
+      "body": "@2.35 · 🔴 Vencedor Arsenal (Crystal Palace - Arsenal · 🏁 1 - 1) | ⏳ Mais de 3.5 cartões (FC Porto - Nacional)",
+      "badge": "🔴 Dobradinha RED"
+    },
+    {
+      "id": "set_sim_futebol_1798374877589_2vty_RED",
+      "type": "settled",
+      "at": 1798415740876,
+      "title": "🔴 RED (-16.00€) — ⚽ Especialista Futebol",
+      "body": "Mais de 4.5 cartões (Gent - Royal Antwerp) · 🏁 2 cartões (1-1) · 3 - 0 · Banca 88.18€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_conservador_1798298943915_o94q_RED",
+      "type": "settled",
+      "at": 1798415740876,
+      "title": "🔴 RED (-9.50€) — 🛡️ O Conservador",
+      "body": "Dupla Hipótese Empate ou SV Zulte-Waregem (X2) (KV Mechelen - SV Zulte-Waregem) · 🏁 2 - 1 · Banca 68.68€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_futebol_1798215113032_gkcf_RED",
+      "type": "settled",
+      "at": 1798415740876,
+      "title": "🔴 RED (-10.00€) — ⚽ Especialista Futebol",
+      "body": "Vencedor SV Zulte-Waregem (KV Mechelen - SV Zulte-Waregem) · 🏁 2 - 1 · Banca 88.18€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_futebol_1798215113032_zaam_RED",
+      "type": "settled",
+      "at": 1798415740876,
+      "title": "🔴 RED (-10.00€) — ⚽ Especialista Futebol",
+      "body": "Vencedor Arsenal (Crystal Palace - Arsenal) · 🏁 1 - 1 · Banca 88.18€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_valor_1798215113032_2q10_RED",
+      "type": "settled",
+      "at": 1798415740876,
+      "title": "🔴 RED (-10.00€) — 💎 Caçador de Valor",
+      "body": "Vencedor SV Zulte-Waregem (KV Mechelen - SV Zulte-Waregem) · 🏁 2 - 1 · Banca 96.72€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_valor_1798215113032_n3wk_RED",
+      "type": "settled",
+      "at": 1798415740876,
+      "title": "🔴 RED (-10.00€) — 💎 Caçador de Valor",
+      "body": "Vencedor Arsenal (Crystal Palace - Arsenal) · 🏁 1 - 1 · Banca 96.72€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_conservador_1798215113032_m6h7_RED",
+      "type": "settled",
+      "at": 1798415740876,
+      "title": "🔴 RED (-10.00€) — 🛡️ O Conservador",
+      "body": "Vencedor Arsenal (Crystal Palace - Arsenal) · 🏁 1 - 1 · Banca 68.68€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_tk_combinadas_1798215113032_1_RED",
+      "type": "settled",
+      "at": 1798415740876,
+      "title": "🔴 RED (-8.00€) — 🎯 Estrategista Combinadas",
+      "body": "Dupla Estrategista Combinadas · Banca 73.96€",
+      "badge": "🔴 RED"
+    },
     {
       "id": "gold_set_gold_euro_2026-12-27_RED",
       "type": "gold_settled",
@@ -120,86 +200,6 @@
       "title": "🟢 GREEN (+10.66€) — 💎 Caçador de Valor",
       "body": "Memphis Grizzlies -8.5 (Los Angeles Clippers - Memphis Grizzlies) · 🏁 100 - 122 · Banca 155.72€",
       "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_valor_1798298943915_9ald_GREEN",
-      "type": "settled",
-      "at": 1798386624327,
-      "title": "🟢 GREEN (+5.84€) — 💎 Caçador de Valor",
-      "body": "Vencedor Union Saint-Gilloise (Standard Liege - Union Saint-Gilloise) · 🏁 0 - 3 · Banca 155.72€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_conservador_1798298943915_9jdl_GREEN",
-      "type": "settled",
-      "at": 1798386624327,
-      "title": "🟢 GREEN (+2.95€) — 🛡️ O Conservador",
-      "body": "Vencedor Memphis Grizzlies (Los Angeles Clippers - Memphis Grizzlies) · 🏁 100 - 122 · Banca 95.16€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_tk_combinadas_1798298943915_1_GREEN",
-      "type": "settled",
-      "at": 1798386624327,
-      "title": "🟢 GREEN (+5.96€) — 🎯 Estrategista Combinadas",
-      "body": "Dupla Estrategista Combinadas · Banca 91.46€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "inj_1d08c42d1c7e9e05aa7999caa59e843d_away_isaiah_hartenstein",
-      "type": "injury",
-      "at": 1798386624327,
-      "title": "🚑 Baixa crítica: Oklahoma City Thunder",
-      "body": "Isaiah Hartenstein (8.6 pts · 27 min) — Out para Houston Rockets - Oklahoma City Thunder",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_6096ed1bf26268622d4bc6f3da0f0c7d_away_coby_white",
-      "type": "injury",
-      "at": 1798386624327,
-      "title": "🚑 Baixa crítica: Charlotte Hornets",
-      "body": "Coby White (18.1 pts · 26 min) — Out para Miami Heat - Charlotte Hornets",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_5629844b64f516e3ac845e724ab277ff_home_franz_wagner",
-      "type": "injury",
-      "at": 1798386624327,
-      "title": "🚑 Baixa crítica: Orlando Magic",
-      "body": "Franz Wagner (24.7 pts · 36 min) — Out para Orlando Magic - Milwaukee Bucks",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "recheck_1798383502336",
-      "type": "recheck",
-      "at": 1798383502336,
-      "title": "🩺 Revisão pré-jogo: 2 ajustada(s) · 0 anulada(s)",
-      "body": "🔧 DNB Nottingham Forest (Empate Anula) (Fund. 86→92 · stake 10.00€→16.00€) | 🔧 DNB Nottingham Forest (Empate Anula) (stake 10.00€→19.50€)",
-      "badge": "🩺 Revisão"
-    },
-    {
-      "id": "gold_new_gold_euro_2026-12-27",
-      "type": "gold",
-      "at": 1798383502336,
-      "title": "🎰 Euromilhões Prognostik @87.06 (2026-12-27)",
-      "body": "• Vencedor Nottingham Forest (Manchester United - Nottingham Forest) @3.56 | • Vencedor SV Zulte-Waregem (KV Mechelen - SV Zulte-Waregem) @2.40 | • Mais de 4.5 cartões (FC Porto - Nacional) @2.42 | • Mais de 4.5 cartões (Gent - Royal Antwerp) @2.42 | • Menos de 2.5 golos (Gil Vicente - Arouca) @1.74 · 2€ → 174.12€ · Prob. 4.49% · Fund. 72/100",
-      "badge": "🎰 Euromilhões"
-    },
-    {
-      "id": "batch_conservador_2026-12-27_sim_conservador_1798374877589_yxb5",
-      "type": "conviction",
-      "at": 1798374885458,
-      "title": "🛡️ O Conservador — Previsões Pré-Jogo (3 · boletim médico verificado)",
-      "body": "• Dupla Hipótese Wrexham AFC ou Empate (1X) (Wrexham AFC - Blackburn Rovers · 🕒 terça, 29/12, 18:00) @1.26 · Stake 9.00€ · Fund. 92/100 · Forma U5: VDVEV vs DDEDV\n• Dupla Hipótese Santa Clara ou Empate (1X) (Santa Clara - CF Estrela · 🕒 domingo, 27/12, 15:30) @1.28 · Stake 9.00€ · Fund. 77/100 · Remates à baliza: 4.3 vs 3.3/j\n• Vencedor Hapoel Tel Aviv (Hapoel Tel Aviv - Maccabi Tel Aviv · 🕒 terça, 29/12, 19:00) @1.42 · Stake 8.50€ · Fund. 72/100 · Forma U5: DVDDV vs DDDDV",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "batch_valor_2026-12-27_sim_valor_1798374877589_8ylb",
-      "type": "conviction",
-      "at": 1798374885458,
-      "title": "💎 Caçador de Valor — Previsões Pré-Jogo (5 · boletim médico verificado)",
-      "body": "• DNB Lincoln City (Empate Anula) (Burnley - Lincoln City · 🕒 terça, 29/12, 19:45) @2.67 · Stake 19.50€ · Fund. 92/100 · Remates à baliza: 3.7 vs 4.7/j\n• Vencedor West Ham United (Southampton - West Ham United · 🕒 terça, 29/12, 20:15) @2.60 · Stake 19.50€ · Fund. 91/100 · Forma U5: VDEDV vs VVDEV\n• Dupla Hipótese Empate ou Bolton Wanderers (X2) (Middlesbrough - Bolton Wanderers · 🕒 terça, 29/12, 19:45) @3.60 · Stake 19.50€ · Fund. 53/100 · Remates à baliza: 5.7 vs 4.3/j\n• Ambas Marcam: Sim (BTTS) (Genk - Lommel SK · 🕒 domingo, 27/12, 15:00) @2.65 · Stake 19.50€ · Fund. 60/100 · ⚽ BTTS U5: 60% vs 80% · 3.4 g/j\n• Menos de 8.5 cantos (Wrexham AFC - Blackburn Rovers · 🕒 terça, 29/12, 18:00) @2.77 · Stake 19.50€ · Fund. 50/100 · 🚩 Cantos U3: Casa 5 + Fora 5 (est. 8.7 vs 8.5)",
-      "badge": "🔥 Alta convicção"
     }
   ]
 }
