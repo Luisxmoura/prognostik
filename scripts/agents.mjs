@@ -846,6 +846,21 @@ export function isMatchForTodaySlate(iso, now = Date.now()) {
   }
 }
 
+export function collectClaimedEventIds(sim) {
+  const claimed = new Set();
+  for (const p of sim?.picks || []) {
+    if (!p || p.legacy || !p.eventId) continue;
+    claimed.add(String(p.eventId));
+  }
+  for (const tk of sim?.tickets || []) {
+    if (!tk || tk.legacy) continue;
+    for (const l of tk.legs || []) {
+      if (l?.eventId) claimed.add(String(l.eventId));
+    }
+  }
+  return claimed;
+}
+
 export function selectAgentPicks(agent, candidates, existingPendingEvents = new Set(), now = Date.now(), contextMatches = {}, shadowOpenMap = {}, options = {}) {
   const s = agent.strategy;
   const max72 = now + 72 * 36e5;
@@ -855,6 +870,10 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
   const onlySpecial = Boolean(options?.onlySpecialMarkets);
   const todayOnly = Boolean(options?.todayOnly);
   const maxPicksCap = Number.isFinite(Number(options?.maxPicks)) && Number(options.maxPicks) > 0 ? Number(options.maxPicks) : bankScale.picksTarget;
+  const priorCount = Math.max(0, Number(options?.priorCount) || 0);
+  const priorStake = Math.max(0, Number(options?.priorStake) || 0);
+  const priorMktCounts = options?.priorMktCounts && typeof options.priorMktCounts === 'object' ? options.priorMktCounts : {};
+  const maxNew = Number.isFinite(Number(options?.maxNew)) && Number(options.maxNew) > 0 ? Number(options.maxNew) : Infinity;
 
   const enriched = candidates.map((c) => {
     const ctx = contextMatches?.[c.eventId];
@@ -889,7 +908,7 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
     if (c.odd < s.minOdd || c.odd > s.maxOdd) return false;
     if (c.pModel < s.minProb) return false;
     if (c.ev < s.minEdge) return false;
-    if (existingPendingEvents.has(c.eventId)) return false;
+    if (existingPendingEvents.has(String(c.eventId)) || existingPendingEvents.has(c.eventId)) return false;
     if (c._hasCtx) {
       if (agent.id === 'conservador') {
         if (c.fundScore < 52) return false;
@@ -940,24 +959,24 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
     const uniqueLegs = [];
     const seenEv = new Set();
     for (const c of ranked) {
-      if (seenEv.has(c.eventId)) continue;
-      seenEv.add(c.eventId);
+      if (seenEv.has(String(c.eventId))) continue;
+      seenEv.add(String(c.eventId));
       uniqueLegs.push(c);
       if (uniqueLegs.length >= 9) break;
     }
     const tickets = [];
-    let usedExposure = 0;
+    let usedExposure = priorStake;
     const pushCombo = (idx, title, legs, bankFactor, minEv = -Infinity, minFund = 0) => {
-      if (tickets.length >= maxPicksCap) return;
+      if (tickets.length >= maxNew || priorCount + tickets.length >= maxPicksCap) return;
       const comboEv = legs.reduce((a, l) => a * l.pModel, 1) * legs.reduce((a, l) => a * l.odd, 1) - 1;
       const comboFund = Math.round(legs.reduce((a, l) => a + (l.fundScore ?? 55), 0) / legs.length);
       if (comboEv < minEv || comboFund < minFund) return;
       const stk = computeDynamicStake(agent, { ev: comboEv, fundScore: comboFund, _w: legs.reduce((a, l) => a + l._w, 0) / legs.length }, bank * bankFactor, true);
       const remaining = bankScale.maxDailyExposure - usedExposure;
       let finalStake = stk.stake;
-      if (tickets.length >= 1 && remaining < bankScale.minEur) return;
+      if (priorCount + tickets.length >= 1 && remaining < bankScale.minEur) return;
       if (finalStake > remaining) {
-        finalStake = +Math.max(tickets.length === 0 ? bankScale.minEur : bankScale.minEur, Math.floor(remaining * 2) / 2).toFixed(2);
+        finalStake = +Math.max(bankScale.minEur, Math.floor(remaining * 2) / 2).toFixed(2);
       }
       usedExposure = +(usedExposure + finalStake).toFixed(2);
       tickets.push({
@@ -977,43 +996,46 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
         legs: legs.map((l) => ({ ...strip(l), status: 'PENDING', score: null })),
       });
     };
-    if (uniqueLegs.length >= 2 && maxPicksCap >= 1) {
-      pushCombo(1, `Dupla ${agent.name}`, uniqueLegs.slice(0, 2), 1.0);
-    }
-    if (uniqueLegs.length >= 5 && maxPicksCap >= 2) {
-      pushCombo(2, `Tripla ${agent.name}`, [uniqueLegs[2], uniqueLegs[3], uniqueLegs[4]], 0.88);
-    }
-    if (uniqueLegs.length >= 7 && maxPicksCap >= 3) {
-      pushCombo(3, `Dupla Expansão ${agent.name}`, [uniqueLegs[5], uniqueLegs[6]], 0.90, 0, 54);
-    }
-    if (uniqueLegs.length >= 9 && maxPicksCap >= 4) {
-      pushCombo(4, `Dupla Alta Banca ${agent.name}`, [uniqueLegs[7], uniqueLegs[8]], 0.92, 0.01, 56);
+    const slots = [
+      { idx: 1, title: `Dupla ${agent.name}`, need: 2, bankFactor: 1.0, minEv: -Infinity, minFund: 0 },
+      { idx: 2, title: `Tripla ${agent.name}`, need: 3, bankFactor: 0.88, minEv: -Infinity, minFund: 0 },
+      { idx: 3, title: `Dupla Expansão ${agent.name}`, need: 2, bankFactor: 0.90, minEv: 0, minFund: 54 },
+      { idx: 4, title: `Dupla Alta Banca ${agent.name}`, need: 2, bankFactor: 0.92, minEv: 0.01, minFund: 56 },
+    ];
+    let offset = 0;
+    for (const sl of slots) {
+      if (sl.idx <= priorCount) continue;
+      if (tickets.length >= maxNew || priorCount + tickets.length >= maxPicksCap) break;
+      if (uniqueLegs.length - offset < sl.need) break;
+      const before = tickets.length;
+      pushCombo(sl.idx, sl.title, uniqueLegs.slice(offset, offset + sl.need), sl.bankFactor, sl.minEv, sl.minFund);
+      if (tickets.length > before) offset += sl.need;
     }
     return { picks: [], tickets };
   }
 
   const picks = [];
   const usedEvents = new Set();
-  const mktCounts = {};
+  const mktCounts = { ...priorMktCounts };
   const maxPerMkt = onlySpecial ? 1 : 2;
-  let usedStake = 0;
+  let usedStake = priorStake;
   const pickLoop = (enforceMktCap) => {
     for (const c of ranked) {
-      if (picks.length >= maxPicksCap) break;
-      if (usedEvents.has(c.eventId)) continue;
+      if (picks.length >= maxNew || priorCount + picks.length >= maxPicksCap) break;
+      if (usedEvents.has(String(c.eventId))) continue;
       if (enforceMktCap && (mktCounts[c.market] || 0) >= maxPerMkt) continue;
       // Slots extra desbloqueados pela banca exigem valor + fundamento sólidos
-      if (!onlySpecial && picks.length >= bankScale.basePicks) {
+      if (!onlySpecial && priorCount + picks.length >= bankScale.basePicks) {
         if (c.ev < Math.max(0.005, s.minEdge) || c.fundScore < 52) continue;
       }
       const stk = computeDynamicStake(agent, c, bank, false);
       let finalStake = stk.stake;
       if (usedStake + finalStake > bankScale.maxDailyExposure) {
         const rem = bankScale.maxDailyExposure - usedStake;
-        if (picks.length >= 1 && rem < bankScale.minEur) break;
+        if (priorCount + picks.length >= 1 && rem < bankScale.minEur) break;
         finalStake = +Math.max(bankScale.minEur, Math.floor(rem * 2) / 2).toFixed(2);
       }
-      usedEvents.add(c.eventId);
+      usedEvents.add(String(c.eventId));
       mktCounts[c.market] = (mktCounts[c.market] || 0) + 1;
       usedStake = +(usedStake + finalStake).toFixed(2);
       picks.push({
@@ -1032,7 +1054,7 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
     }
   };
   pickLoop(true);
-  if (picks.length < maxPicksCap && !onlySpecial) pickLoop(false);
+  if (picks.length < maxNew && priorCount + picks.length < maxPicksCap && !onlySpecial) pickLoop(false);
   return { picks, tickets: [] };
 }
 

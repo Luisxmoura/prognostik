@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798397603582,
+  "updatedAt": 1798401510024,
   "agents": [
     {
       "id": "conservador",
@@ -27,7 +27,7 @@
         "minEdge": -0.01,
         "minOdd": 1.22,
         "maxOdd": 1.75,
-        "stakePct": 0.0523,
+        "stakePct": 0.0445,
         "picksPerDay": 3,
         "sports": [
           "B",
@@ -36,7 +36,7 @@
         ],
         "mode": "singles",
         "weights": {
-          "B|h2h|fav": 1.465,
+          "B|h2h|fav": 1.55,
           "B|h2h|mid": 0.95,
           "F|dc|fav": 1.11,
           "F|corners|fav": 0.95
@@ -332,7 +332,7 @@
       "journal": [
         {
           "date": "2026-12-27",
-          "at": 1798397603582,
+          "at": 1798401510024,
           "settled": 3,
           "greens": 2,
           "reds": 1,
@@ -349,14 +349,14 @@
             "1 resolvidas agora: 1G / 0R (+2.95€)."
           ],
           "changes": [
+            "Basquetebol · Vencedor · favoritos <1.50: ajuste ROI (+32.4% em 4j) → peso 1.55",
+            "Stake base 5.2% → 4.5% (🛡️ Defensivo)",
             "Basquetebol · Vencedor · favoritos <1.50: ajuste ROI (+32.4% em 4j) → peso 1.46",
             "Stake base 6.2% → 5.2% (🛡️ Defensivo)",
             "Futebol · Dupla Hipótese · favoritos <1.50: peso 1.07 → 1.11 ↑ (GREEN)",
             "Futebol · Cantos · favoritos <1.50: peso 1.00 → 0.95 ↓ (RED)",
             "🧠 Gradiente IA: +2 aposta(s) própria(s) e +13 observada(s) (shadow)",
-            "Basquetebol · Vencedor · favoritos <1.50: ajuste ROI (+32.4% em 4j) → peso 1.38",
-            "Stake base 7.2% → 6.2% (🛡️ Defensivo)",
-            "Basquetebol · Vencedor · favoritos <1.50: ajuste ROI (+32.4% em 4j) → peso 1.30"
+            "Basquetebol · Vencedor · favoritos <1.50: ajuste ROI (+32.4% em 4j) → peso 1.38"
           ]
         },
         {
@@ -468,14 +468,14 @@
         "greens": 9,
         "reds": 5,
         "voids": 0,
-        "pending": 8,
+        "pending": 3,
         "staked": 137.84,
         "pnl": 16.72,
         "roi": 0.1213,
         "winRate": 0.6429,
         "clvAvg": 0.0002,
-        "clvCount": 20,
-        "clvBeatRate": 0.15
+        "clvCount": 17,
+        "clvBeatRate": 0.1765
       },
       "strategy": {
         "minProb": 0.34,
@@ -495,7 +495,7 @@
           "B|h2h|dog": 1.04,
           "B|h2h|mid": 0.95,
           "F|h2h|dog": 1.03,
-          "F|h2h|mid": 1.35,
+          "F|h2h|mid": 1.431,
           "B|spreads|mid": 1.08,
           "F|btts|dog": 0.95,
           "F|dnb|dog": 0.95
@@ -898,7 +898,7 @@
       "journal": [
         {
           "date": "2026-12-27",
-          "at": 1798397603582,
+          "at": 1798401510024,
           "settled": 5,
           "greens": 3,
           "reds": 2,
@@ -908,7 +908,7 @@
           "lessons": [
             "Calibração: 9G vs 8.1 esperados em 14 apostas (equilibrado).",
             "Brier IA 0.234 vs Mercado 0.236 (14 próprias + 204 observadas).",
-            "CLV médio: +0.0% em 20 apostas (15% acima do fecho).",
+            "CLV médio: +0.0% em 17 apostas (18% acima do fecho).",
             "Gestão de banca 📈 Expansão (116.72€): stakes 6.50€–14.00€ · até 6 apostas/dia.",
             "2 resolvidas agora: 0G / 2R (-39.00€).",
             "Drawdown de 25.0%: stake reduzida para proteger banca.",
@@ -916,14 +916,14 @@
             "Banca em lucro (+51.7% ROI): stake aumentada para maximizar retorno."
           ],
           "changes": [
+            "Futebol · Vencedor · odds 1.50–2.15: ajuste ROI (+41.8% em 4j) → peso 1.43",
             "Futebol · Vencedor · odds 1.50–2.15: ajuste ROI (+41.8% em 4j) → peso 1.35",
             "Futebol · Ambas Marcam · underdogs >2.15: peso 1.00 → 0.95 ↓ (RED)",
             "Futebol · Empate Anula · underdogs >2.15: peso 1.00 → 0.95 ↓ (RED)",
             "🧠 Gradiente IA: +2 aposta(s) própria(s) e +19 observada(s) (shadow)",
             "Futebol · Vencedor · odds 1.50–2.15: ajuste ROI (+41.8% em 4j) → peso 1.27",
             "Stake base 14.0% → 11.9% (📈 Expansão)",
-            "Futebol · Vencedor · odds 1.50–2.15: ajuste ROI (+41.8% em 4j) → peso 1.20",
-            "EV mín. -2.0% → -2.0%"
+            "Futebol · Vencedor · odds 1.50–2.15: ajuste ROI (+41.8% em 4j) → peso 1.20"
           ]
         },
         {
@@ -1058,7 +1058,7 @@
         ],
         "mode": "singles",
         "weights": {
-          "F|h2h|dog": 1.35,
+          "F|h2h|dog": 1.431,
           "F|totals|dog": 0.99,
           "F|h2h|mid": 1.03,
           "F|btts|dog": 0.95,
@@ -1462,7 +1462,7 @@
       "journal": [
         {
           "date": "2026-12-27",
-          "at": 1798397603582,
+          "at": 1798401510024,
           "settled": 4,
           "greens": 2,
           "reds": 2,
@@ -1480,14 +1480,14 @@
             "2 resolvidas agora: 2G / 0R (+22.87€)."
           ],
           "changes": [
+            "Futebol · Vencedor · underdogs >2.15: ajuste ROI (+93.9% em 4j) → peso 1.43",
             "Futebol · Vencedor · underdogs >2.15: ajuste ROI (+93.9% em 4j) → peso 1.35",
             "Futebol · Ambas Marcam · underdogs >2.15: peso 1.00 → 0.95 ↓ (RED)",
             "Futebol · Empate Anula · underdogs >2.15: peso 1.00 → 0.95 ↓ (RED)",
             "🧠 Gradiente IA: +2 aposta(s) própria(s) e +37 observada(s) (shadow)",
             "Futebol · Vencedor · underdogs >2.15: ajuste ROI (+93.9% em 4j) → peso 1.27",
             "Stake base 13.5% → 11.5% (📈 Expansão)",
-            "Futebol · Vencedor · underdogs >2.15: ajuste ROI (+93.9% em 4j) → peso 1.20",
-            "EV mín. -2.0% → -2.0%"
+            "Futebol · Vencedor · underdogs >2.15: ajuste ROI (+93.9% em 4j) → peso 1.20"
           ]
         },
         {
@@ -1601,7 +1601,7 @@
         "minEdge": 0.042,
         "minOdd": 1.35,
         "maxOdd": 2.85,
-        "stakePct": 0.0638,
+        "stakePct": 0.0676,
         "picksPerDay": 3,
         "sports": [
           "B"
@@ -1954,7 +1954,7 @@
       "journal": [
         {
           "date": "2026-12-27",
-          "at": 1798397603582,
+          "at": 1798401510024,
           "settled": 3,
           "greens": 3,
           "reds": 0,
@@ -1971,14 +1971,14 @@
             "1 resolvidas agora: 1G / 0R (+6.11€)."
           ],
           "changes": [
+            "Stake base 6.4% → 6.8% (⚖️ Base)",
             "Stake base 6.0% → 6.4% (⚖️ Base)",
             "Stake base 5.7% → 6.0% (⚖️ Base)",
             "Stake base 5.4% → 5.7% (⚖️ Base)",
             "Basquetebol · Handicap/Spread · odds 1.50–2.15: peso 0.99 → 1.03 ↑ (GREEN)",
             "🧠 Gradiente IA: +1 aposta(s) própria(s) e +6 observada(s) (shadow)",
             "Stake base 5.1% → 5.4% (⚖️ Base)",
-            "Basquetebol · Vencedor · odds 1.50–2.15: peso 0.94 → 0.98 ↑ (GREEN)",
-            "🧠 Gradiente IA: +1 aposta(s) própria(s) e +12 observada(s) (shadow)"
+            "Basquetebol · Vencedor · odds 1.50–2.15: peso 0.94 → 0.98 ↑ (GREEN)"
           ]
         },
         {
@@ -2081,21 +2081,21 @@
         "greens": 1,
         "reds": 4,
         "voids": 0,
-        "pending": 3,
+        "pending": 2,
         "staked": 26,
         "pnl": -12.54,
         "roi": -0.4823,
         "winRate": 0.2,
-        "clvAvg": -0.0102,
-        "clvCount": 19,
-        "clvBeatRate": 0.1053
+        "clvAvg": -0.0114,
+        "clvCount": 17,
+        "clvBeatRate": 0.1176
       },
       "strategy": {
-        "minProb": 0.56,
-        "minEdge": 0.007,
+        "minProb": 0.57,
+        "minEdge": 0.01,
         "minOdd": 1.22,
         "maxOdd": 2.15,
-        "stakePct": 0.0337,
+        "stakePct": 0.0286,
         "picksPerDay": 2,
         "sports": [
           "B",
@@ -2642,7 +2642,7 @@
       "journal": [
         {
           "date": "2026-12-27",
-          "at": 1798397603582,
+          "at": 1798401510024,
           "settled": 2,
           "greens": 1,
           "reds": 1,
@@ -2652,7 +2652,7 @@
           "lessons": [
             "Calibração: 1G vs 2.6 esperados em 5 apostas — filtro reforçado.",
             "Brier IA 0.242 vs Mercado 0.242 (5 próprias + 439 observadas).",
-            "CLV médio: -1.0% em 19 apostas (11% acima do fecho).",
+            "CLV médio: -1.1% em 17 apostas (12% acima do fecho).",
             "Drawdown de 12.5%: stake reduzida para proteger banca.",
             "Gestão de banca 🛡️ Defensivo (87.46€): stakes 2.00€–5.00€ · até 1 apostas/dia.",
             "1 resolvidas agora: 0G / 1R (-4.00€).",
@@ -2660,14 +2660,14 @@
             "Drawdown de 14.5%: stake reduzida para proteger banca."
           ],
           "changes": [
+            "EV mín. +0.7% → +1.0% · Prob. mín. +56.0% → +57.0%",
+            "Stake base 3.4% → 2.9% (🛡️ Defensivo)",
             "EV mín. +0.4% → +0.7% · Prob. mín. +55.0% → +56.0%",
             "Stake base 4.0% → 3.4% (🛡️ Defensivo)",
             "🧠 Gradiente IA: +1 aposta(s) própria(s) e +37 observada(s) (shadow)",
             "EV mín. +0.1% → +0.4% · Prob. mín. +54.0% → +55.0%",
             "Stake base 4.7% → 4.0% (🛡️ Defensivo)",
-            "EV mín. -0.2% → +0.1% · Prob. mín. +53.0% → +54.0%",
-            "🧠 Gradiente IA: +1 aposta(s) própria(s) e +29 observada(s) (shadow)",
-            "EV mín. -0.5% → -0.2% · Prob. mín. +52.0% → +53.0%"
+            "EV mín. -0.2% → +0.1% · Prob. mín. +53.0% → +54.0%"
           ]
         },
         {

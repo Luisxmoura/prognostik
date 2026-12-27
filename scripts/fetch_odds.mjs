@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { loadAgents, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeAgentMerit, recheckUpcomingAgentBets, buildDailyRetrospective } from './agents.mjs';
+import { loadAgents, collectClaimedEventIds, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeAgentMerit, recheckUpcomingAgentBets, buildDailyRetrospective } from './agents.mjs';
 import { buildAlertMessages, buildTelegramMessages, sendTelegramAlert } from './notify_telegram.mjs';
 
 // Modos:
@@ -977,6 +977,12 @@ export function addDailySimulations(sim, agentsState, events, contextMatches = {
   const newTickets = [];
   const perAgentLog = [];
 
+  // Regra global: 1 jogo = máx. 1 aposta no total (entre TODOS os agentes e combinadas)
+  const claimedEvents = collectClaimedEventIds(sim);
+  const RR_ORDER = ['futebol', 'basket', 'conservador', 'valor', 'combinadas'];
+  const dueAgents = [];
+  const session = new Map();
+
   for (const agent of agentsState.agents) {
     if (onlyAgentIds && !onlyAgentIds.has(agent.id)) continue;
     const st = getAgentLaunchStatus(agent, sim, events, now);
@@ -992,29 +998,66 @@ export function addDailySimulations(sim, agentsState, events, contextMatches = {
       }
       continue;
     }
+    dueAgents.push(agent);
+    session.set(agent.id, { picks: [], tickets: [], count: 0, stake: 0, mktCounts: {}, st });
+  }
 
-    const pendingForAgent = new Set([
-      ...sim.picks.filter((p) => p.status === 'PENDING' && p.agentId === agent.id).map((p) => p.eventId),
-      ...sim.tickets
-        .filter((t) => t.status === 'PENDING' && t.agentId === agent.id)
-        .flatMap((t) => (t.legs || []).map((l) => l.eventId)),
-    ]);
+  dueAgents.sort((a, b) => {
+    const ia = RR_ORDER.indexOf(a.id);
+    const ib = RR_ORDER.indexOf(b.id);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
 
-    const { picks, tickets } = selectAgentPicks(
-      agent,
-      candidates,
-      pendingForAgent,
-      now,
-      contextMatches,
-      shadowOpenMap,
-      jitOnly ? { todayOnly: true } : {}
-    );
-    if (picks.length) { sim.picks.unshift(...picks); newPicks.push(...picks); }
-    if (tickets.length) { sim.tickets.unshift(...tickets); newTickets.push(...tickets); }
-    totalPicks += picks.length;
-    totalTickets += tickets.length;
-    const leadInfo = st.leadMs != null ? ` (pré-jogo · 1.º jogo em ${fmtLeadTime(st.leadMs)})` : '';
-    perAgentLog.push(`${agent.icon} ${agent.name}: +${picks.length} simples, +${tickets.length} combinadas${leadInfo}`);
+  // Alocação justa em round-robin: nenhum agente monopoliza os melhores jogos
+  for (let round = 0; round < 10; round++) {
+    let addedInRound = 0;
+    for (const agent of dueAgents) {
+      const ses = session.get(agent.id);
+      const { picks, tickets } = selectAgentPicks(
+        agent,
+        candidates,
+        claimedEvents,
+        now,
+        contextMatches,
+        shadowOpenMap,
+        {
+          ...(jitOnly ? { todayOnly: true } : {}),
+          priorCount: ses.count,
+          priorStake: ses.stake,
+          priorMktCounts: ses.mktCounts,
+          maxNew: 1,
+        }
+      );
+      if (picks.length) {
+        const p = picks[0];
+        claimedEvents.add(String(p.eventId));
+        ses.picks.push(p);
+        ses.count++;
+        ses.stake = +(ses.stake + (Number(p.stake) || 0)).toFixed(2);
+        ses.mktCounts[p.market] = (ses.mktCounts[p.market] || 0) + 1;
+        sim.picks.unshift(p);
+        newPicks.push(p);
+        totalPicks++;
+        addedInRound++;
+      } else if (tickets.length) {
+        const tk = tickets[0];
+        for (const l of tk.legs || []) if (l?.eventId) claimedEvents.add(String(l.eventId));
+        ses.tickets.push(tk);
+        ses.count++;
+        ses.stake = +(ses.stake + (Number(tk.stake) || 0)).toFixed(2);
+        sim.tickets.unshift(tk);
+        newTickets.push(tk);
+        totalTickets++;
+        addedInRound++;
+      }
+    }
+    if (!addedInRound) break;
+  }
+
+  for (const agent of dueAgents) {
+    const ses = session.get(agent.id);
+    const leadInfo = ses.st.leadMs != null ? ` (pré-jogo · 1.º jogo em ${fmtLeadTime(ses.st.leadMs)})` : '';
+    perAgentLog.push(`${agent.icon} ${agent.name}: +${ses.picks.length} simples, +${ses.tickets.length} combinadas${leadInfo}`);
   }
 
   sim.picks = sim.picks.slice(0, 500);
@@ -2937,6 +2980,7 @@ async function main() {
       const now = Date.now();
       const today = new Date(now).toISOString().slice(0, 10);
       let added = 0;
+      const claimedEvents = collectClaimedEventIds(sim);
       for (const agent of agentsState.agents) {
         if (agent.strategy?.mode === 'combos' || !agent.strategy?.sports?.includes('F')) continue;
         const alreadySpecialToday = sim.picks.some(
@@ -2946,15 +2990,12 @@ async function main() {
           console.log(`  ${agent.icon} ${agent.name}: já tem picks especiais hoje`);
           continue;
         }
-        const pendingEvs = new Set([
-          ...sim.picks.filter((p) => p.status === 'PENDING' && p.agentId === agent.id).map((p) => p.eventId),
-          ...sim.tickets.filter((t) => t.status === 'PENDING' && t.agentId === agent.id).flatMap((t) => (t.legs || []).map((l) => l.eventId)),
-        ]);
-        const { picks } = selectAgentPicks(agent, candidates, pendingEvs, now, context.matches, shadowOpenMap, {
+        const { picks } = selectAgentPicks(agent, candidates, claimedEvents, now, context.matches, shadowOpenMap, {
           onlySpecialMarkets: true,
           maxPicks: agent.id === 'conservador' ? 1 : 2,
         });
         if (picks.length) {
+          for (const p of picks) claimedEvents.add(String(p.eventId));
           sim.picks.unshift(...picks);
           added += picks.length;
           console.log(`  ${agent.icon} ${agent.name}: +${picks.length} picks especiais (${picks.map((p) => `${p.market}: ${p.label} @${p.odd}`).join(' | ')})`);

@@ -557,12 +557,12 @@ function pickDailyBetForAgent(ag, existingItems = []) {
   const s = ag.strategy || {};
   const sports = s.sports || ['B', 'F', 'T'];
   const wts = s.weights || {};
-  const pendingEvs = new Set();
+  // Regra global: 1 jogo = máx. 1 aposta no total (entre TODOS os agentes e estados)
+  const claimedEvs = new Set();
   for (const x of existingItems) {
-    if (itemAgentId(x) === ag.id && x.status === 'PENDING') {
-      if (x.eventId) pendingEvs.add(x.eventId);
-      if (Array.isArray(x.legs)) x.legs.forEach(l => l.eventId && pendingEvs.add(l.eventId));
-    }
+    if (!x || x.legacy) continue;
+    if (x.eventId) claimedEvs.add(String(x.eventId));
+    if (Array.isArray(x.legs)) x.legs.forEach(l => l?.eventId && claimedEvs.add(String(l.eventId)));
   }
   const scoreLeg = l => scorePickForAgent(ag, l);
   const meetsFund = (c) => {
@@ -578,7 +578,7 @@ function pickDailyBetForAgent(ag, existingItems = []) {
     const sp = EV[l.e][0];
     if (!sports.includes(sp)) return false;
     if (IN_PLAY_EVS.has(l.e)) return false;
-    if (pendingEvs.has(l.e)) return false;
+    if (claimedEvs.has(String(l.e))) return false;
     if (l.o < (s.minOdd ?? 1.2) || l.o > (s.maxOdd ?? 4.0)) return false;
     const c = evalLegContext(l);
     if (c.pAdj < (s.minProb ?? 0.35)) return false;
@@ -588,16 +588,15 @@ function pickDailyBetForAgent(ag, existingItems = []) {
   });
   if (!pool.length) {
     pool = allPool.filter(l => {
-      if (!sports.includes(EV[l.e][0]) || IN_PLAY_EVS.has(l.e) || pendingEvs.has(l.e)) return false;
+      if (!sports.includes(EV[l.e][0]) || IN_PLAY_EVS.has(l.e) || claimedEvs.has(String(l.e))) return false;
       const c = evalLegContext(l);
       if (!meetsFund(c)) return false;
       return c.pAdj >= Math.max(0.32, (s.minProb ?? 0.4) - 0.1) && c.evAdj >= (s.minEdge ?? 0) - 0.045;
     });
   }
   if (!pool.length) {
-    pool = allPool.filter(l => sports.includes(EV[l.e][0]) && !IN_PLAY_EVS.has(l.e) && !pendingEvs.has(l.e));
+    pool = allPool.filter(l => sports.includes(EV[l.e][0]) && !IN_PLAY_EVS.has(l.e) && !claimedEvs.has(String(l.e)));
   }
-  if (!pool.length) pool = allPool.filter(l => sports.includes(EV[l.e][0]));
   if (!pool.length) return null;
   pool.sort((a, b) => scoreLeg(b) - scoreLeg(a));
 
@@ -1000,8 +999,17 @@ function generateNewPickForAgent(agentId) {
     recalcAgentStats(ag, [...sim.tickets, ...sim.picks]);
     sim.updatedAt = Date.now();
     saveLocalAgentSim();
+    lastAgentSimReport = null;
+  } else {
+    lastAgentSimReport = {
+      agentId: ag.id,
+      headline: `${ag.icon} ${ag.name}: sem jogos novos livres (todos os jogos disponíveis já têm aposta de algum agente).`,
+      items: [],
+      lessons: [],
+      changes: [],
+      tone: 'mixed',
+    };
   }
-  lastAgentSimReport = null;
   activeAgentId = agentId;
   render();
 }

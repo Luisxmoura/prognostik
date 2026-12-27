@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gradeOutcome as g, namesMatch as n, buildDailyFiveCombos, buildDailyGoldPicks, buildDailyEuromilhoes, getAgentLaunchStatus, addDailySimulations, pruneCombosHistory, updateAgentClosingLines, extractCandidateLegs, sgTeamMatch, sortLastFiveNewest, normalizeMatchScore, classifySoccerInjury, summarizeInjuryImpact, computeSeasonSplitsFromSchedule, extractStandingsEntries, ESPN_MAP } from './fetch_odds.mjs';
-import { createEmptyAgentsState, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeBankrollScale, computeDynamicStake, computeAgentMerit, isMatchForTodaySlate, recheckUpcomingAgentBets, buildDailyRetrospective } from './agents.mjs';
+import { createEmptyAgentsState, collectClaimedEventIds, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeBankrollScale, computeDynamicStake, computeAgentMerit, isMatchForTodaySlate, recheckUpcomingAgentBets, buildDailyRetrospective } from './agents.mjs';
 import { buildAlertMessages, buildTelegramMessages, sendTelegramAlert } from './notify_telegram.mjs';
 
 test('liquidação', () => {
@@ -826,4 +826,66 @@ test('euromilhoes prognostik: sweet-spot prob/odd sem lotarias e alertas Telegra
   assert.equal(setAlerts.length, 2);
   assert.ok(setAlerts[0].tgHtml.includes('EUROMILHÕES PROGNOSTIK — GREEN'));
   assert.ok(setAlerts[1].tgHtml.includes('EUROMILHÕES PROGNOSTIK — RED'));
+});
+
+test('deduplicação global entre agentes: 1 jogo = máx. 1 aposta (simples, combinadas e ciclos seguintes)', () => {
+  const now = Date.now();
+  const future = (h) => new Date(now + h * 36e5).toISOString();
+  const mkSoccer = (id, h, a, hr, oH, oD, oA) => ({
+    id, sport_key: 'soccer_epl', sport_title: 'EPL', home_team: h, away_team: a, commence_time: future(hr),
+    bookmakers: [{ key: 'pinnacle', title: 'Pinnacle', markets: [{ key: 'h2h', outcomes: [{ name: h, price: oH }, { name: 'Draw', price: oD }, { name: a, price: oA }] }] }],
+  });
+  const mkNba = (id, h, a, hr, oH, oA) => ({
+    id, sport_key: 'basketball_nba', sport_title: 'NBA', home_team: h, away_team: a, commence_time: future(hr),
+    bookmakers: [{ key: 'pinnacle', title: 'Pinnacle', markets: [{ key: 'h2h', outcomes: [{ name: h, price: oH }, { name: a, price: oA }] }] }],
+  });
+  const events = [
+    mkSoccer('uf1', 'Arsenal', 'Brighton', 2, 1.50, 4.10, 6.20),
+    mkSoccer('uf2', 'Liverpool', 'Fulham', 2, 1.45, 4.30, 6.80),
+    mkSoccer('uf3', 'Man City', 'Wolves', 2, 1.38, 4.70, 7.60),
+    mkSoccer('uf4', 'Chelsea', 'Everton', 3, 1.62, 3.80, 5.20),
+    mkSoccer('uf5', 'Spurs', 'Brentford', 3, 1.72, 3.75, 4.50),
+    mkSoccer('uf6', 'Newcastle', 'Villa', 4, 1.85, 3.60, 4.00),
+    mkSoccer('uf7', 'West Ham', 'Leeds', 4, 1.90, 3.55, 3.85),
+    mkSoccer('uf8', 'Palace', 'Burnley', 5, 1.78, 3.65, 4.30),
+    mkNba('ub1', 'Boston Celtics', 'Miami Heat', 2, 1.48, 2.75),
+    mkNba('ub2', 'Denver Nuggets', 'Utah Jazz', 3, 1.40, 3.05),
+    mkNba('ub3', 'LA Lakers', 'Suns', 3, 1.65, 2.30),
+    mkNba('ub4', 'Bucks', 'Pistons', 4, 1.42, 2.95),
+  ];
+  const ctx = Object.fromEntries(events.map((e) => [e.id, {
+    home: { form: 'WWWWW', avgF: e.sport_key === 'basketball_nba' ? 118 : 2.2, avgA: e.sport_key === 'basketball_nba' ? 105 : 0.7, injuryImpact: { score: 0 } },
+    away: { form: 'LLDLL', avgF: e.sport_key === 'basketball_nba' ? 104 : 0.8, avgA: e.sport_key === 'basketball_nba' ? 116 : 2.0, injuryImpact: { score: 2.0 } },
+  }]));
+
+  const st = createEmptyAgentsState();
+  const sim = { model: { buckets: {} }, picks: [], tickets: [] };
+  const r = addDailySimulations(sim, st, events, ctx, [], now, { jitOnly: false });
+  assert.ok(r.addedPicks + r.addedTickets >= 5, 'vários agentes devem receber apostas');
+
+  const seen = new Map();
+  for (const p of sim.picks) {
+    assert.ok(!seen.has(p.eventId), `eventId ${p.eventId} repetido entre ${seen.get(p.eventId)} e ${p.agentId}`);
+    seen.set(p.eventId, p.agentId);
+  }
+  for (const tk of sim.tickets) {
+    for (const l of tk.legs || []) {
+      assert.ok(!seen.has(l.eventId), `eventId ${l.eventId} em combinada repetido entre ${seen.get(l.eventId)} e ${tk.agentId}`);
+      seen.set(l.eventId, `${tk.agentId}(combo)`);
+    }
+  }
+  const agentsWithBets = new Set([...sim.picks.map((p) => p.agentId), ...sim.tickets.map((t) => t.agentId)]);
+  assert.ok(agentsWithBets.size >= 3, `round-robin deve distribuir entre vários agentes, obteve ${[...agentsWithBets].join(', ')}`);
+
+  // Mesmo após uma aposta fechar a GREEN, esse jogo continua bloqueado para todos os agentes
+  const firstPick = sim.picks[0];
+  firstPick.status = 'GREEN';
+  firstPick.settledAt = now + 36e5;
+  const claimed = collectClaimedEventIds(sim);
+  assert.ok(claimed.has(String(firstPick.eventId)));
+  const r2 = addDailySimulations(sim, st, events, ctx, [], now + 20 * 36e5, { jitOnly: false });
+  const totalCountFirst = sim.picks.filter((p) => p.eventId === firstPick.eventId).length
+    + sim.tickets.flatMap((t) => t.legs || []).filter((l) => l.eventId === firstPick.eventId).length;
+  assert.equal(totalCountFirst, 1, `jogo já fechado (${firstPick.eventId}) não pode voltar a ser apostado`);
+  assert.ok(r2.addedPicks >= 0);
 });
