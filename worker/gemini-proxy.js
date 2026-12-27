@@ -355,36 +355,51 @@ async function handleTelegramUpdate(request, env) {
       const latestAgeMs = latestGoldDay ? Date.now() - (Date.parse(`${latestGoldDay.date}T00:00:00Z`) || 0) : Infinity;
       if (latestGoldDay && latestAgeMs <= 48 * 36e5) {
         const stBadge = (st) => (st === 'GREEN' ? '🟢 GREEN' : st === 'RED' ? '🔴 RED' : st === 'VOID' ? '⚪ VOID' : '⏳ Em jogo');
-        const fmtDt = (iso) => {
+        const cleanLbl = (lbl) => String(lbl ?? '').replace(/^Dupla Hipótese\s+/i, '').replace(/\s*\(Empate Anula\)\s*$/i, '').replace(/\s*\(BTTS\)\s*$/i, '').trim();
+        const fmtShortTg = (iso) => {
+          if (!iso) return '';
           try {
-            return new Date(iso).toLocaleString('pt-PT', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' });
+            const ms = Date.parse(iso);
+            const hh = new Date(ms).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' });
+            const key = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t));
+            if (key(ms) === key(Date.now())) return `Hoje ${hh}`;
+            if (key(ms) === key(Date.now() + 864e5)) return `Amanhã ${hh}`;
+            const wd = new Date(ms).toLocaleDateString('pt-PT', { weekday: 'short', timeZone: 'Europe/Lisbon' }).replace('.', '');
+            return `${wd ? wd[0].toUpperCase() + wd.slice(1) : ''} ${hh}`;
           } catch {
             return '';
           }
         };
-        const out = [];
+        const nums = ['1️⃣', '2️⃣', '3️⃣', '4️⃣'];
+        const spIco = { F: '⚽', B: '🏀', T: '🎾' };
+        const blocks = [];
         const o = latestGoldDay.gold.ouro;
         const d = latestGoldDay.gold.dobradinha;
         if (o) {
-          out.push(
-            `👑 <b>Aposta de Ouro (${escTg(latestGoldDay.date)})</b> — ${stBadge(o.status)}`,
-            `<b>${escTg(o.label)}</b> · <b>@${(+o.odd).toFixed(2)}</b>`,
-            `${escTg(o.home)} - ${escTg(o.away)} (${escTg(o.league || '')})`,
-            `🕒 ${escTg(fmtDt(o.commenceTime))}${o.consensus ? ` · Consenso: ${o.consensus} agente(s)` : ''}`,
-            `📊 Fund. ${o.fundScore ?? '—'}/100 · Prob. ${((+o.pModel || 0) * 100).toFixed(1)}% · EV ${(+o.ev || 0) >= 0 ? '+' : ''}${((+o.ev || 0) * 100).toFixed(1)}%`,
-          );
-          if (o.reasons?.length) out.push(`🎯 ${escTg(o.reasons.slice(0, 3).join(' · '))}`);
-          if (o.score) out.push(`🏁 Resultado: <b>${escTg(o.score)}</b>`);
+          const dt = fmtShortTg(o.commenceTime);
+          blocks.push([
+            `👑 <b>APOSTA DE OURO</b> — ${stBadge(o.status)}`,
+            '',
+            `${spIco[o.sport] || '🏟️'} ${escTg(o.home)} vs ${escTg(o.away)}`,
+            `👉 <b>${escTg(cleanLbl(o.label))}</b>`,
+            `💰 <b>@${(+o.odd).toFixed(2)}</b>${dt ? `  |  🕒 ${escTg(dt)}` : ''}  |  📊 ${((+o.pModel || 0) * 100).toFixed(0)}%`,
+            ...(o.score ? [`🏁 Resultado: <b>${escTg(o.score)}</b>`] : []),
+          ].join('\n'));
         }
         if (d) {
-          out.push('', `⚡ <b>Dobradinha de Ouro (~2×)</b> · <b>@${(+d.odd).toFixed(2)}</b> — ${stBadge(d.status)}`);
-          for (const l of d.legs || []) {
-            const lic = l.status === 'GREEN' ? '🟢' : l.status === 'RED' ? '🔴' : l.status === 'VOID' ? '⚪' : '⏳';
-            out.push(`${lic} ${escTg(l.label)} (${escTg(l.home)} - ${escTg(l.away)}) <b>@${(+l.odd).toFixed(2)}</b>${l.score ? ` · 🏁 ${escTg(l.score)}` : ''}`);
-          }
+          const legBlocks = (d.legs || []).map((l, i) => {
+            const lic = l.status === 'GREEN' ? '🟢' : l.status === 'RED' ? '🔴' : l.status === 'VOID' ? '⚪' : (nums[i] || `<b>${i + 1}.</b>`);
+            const dt = fmtShortTg(l.commenceTime);
+            return `${lic} ${escTg(l.home)} vs ${escTg(l.away)}\n👉 <b>${escTg(cleanLbl(l.label))}</b> (@${(+l.odd).toFixed(2)}${dt ? ` · ${escTg(dt)}` : ''})${l.score ? ` · 🏁 ${escTg(l.score)}` : ''}`;
+          });
+          blocks.push([
+            `⚡ <b>DOBRADINHA DE OURO</b> · <b>@${(+d.odd).toFixed(2)}</b> — ${stBadge(d.status)}`,
+            '',
+            legBlocks.join('\n\n'),
+          ].join('\n'));
         }
         const recent = goldDays.slice(0, 5);
-        if (recent.length) {
+        if (recent.length > 1) {
           let oG = 0, oR = 0, dG = 0, dR = 0;
           const hLines = [];
           for (const gd of recent) {
@@ -394,11 +409,11 @@ async function handleTelegramUpdate(request, env) {
             if (ds === 'GREEN') dG++; else if (ds === 'RED') dR++;
             const oIc = os === 'GREEN' ? '🟢' : os === 'RED' ? '🔴' : os === 'VOID' ? '⚪' : '⏳';
             const dIc = ds === 'GREEN' ? '🟢' : ds === 'RED' ? '🔴' : ds === 'VOID' ? '⚪' : '⏳';
-            hLines.push(`• ${escTg(gd.date.slice(5))}: Ouro ${os ? oIc : '—'} | Dobradinha ${ds ? dIc : '—'}`);
+            hLines.push(`${escTg(gd.date.slice(8, 10))}/${escTg(gd.date.slice(5, 7))} · Ouro ${os ? oIc : '—'} · Dobr. ${ds ? dIc : '—'}`);
           }
-          out.push('', `📜 <b>Histórico Recente</b> (Ouro ${oG}G/${oR}R · Dobr. ${dG}G/${dR}R)`, ...hLines);
+          blocks.push([`📜 <b>HISTÓRICO</b> (${oG}G/${oR}R · ${dG}G/${dR}R)`, '', ...hLines].join('\n'));
         }
-        await replyTg(chatId, out.join('\n'), token);
+        await replyTg(chatId, blocks.join('\n\n━━━━━━━━━━━━━━\n\n'), token);
         return json({ ok: true }, 200, '');
       }
       const now = Date.now();
@@ -523,27 +538,24 @@ async function handleTelegramUpdate(request, env) {
           return t >= now - 15 * 60 * 1000 && t <= now + 24 * 36e5;
         })
         .sort((a, b) => Date.parse(a.commence_time) - Date.parse(b.commence_time))
-        .slice(0, 8);
+        .slice(0, 6);
       const pend = (sim?.picks || []).filter((p) => !p.legacy && p.status === 'PENDING').slice(0, 5);
-      const lines = ['📅 <b>Próximas 24h &amp; Apostas dos Agentes</b>', ''];
+      const cleanLbl = (lbl) => String(lbl ?? '').replace(/^Dupla Hipótese\s+/i, '').replace(/\s*\(Empate Anula\)\s*$/i, '').replace(/\s*\(BTTS\)\s*$/i, '').trim();
+      const blocks = [];
       if (pend.length) {
-        lines.push('<b>🤖 Picks pendentes dos agentes:</b>');
-        for (const p of pend) {
-          const fTxt = p.fundScore != null ? ` · Fund. ${p.fundScore}` : '';
-          lines.push(`• ${escTg(p.label)} (${escTg(p.home)} - ${escTg(p.away)}) @${(+p.odd).toFixed(2)} · Stake ${(+p.stake).toFixed(2)}€${fTxt}`);
-        }
-        lines.push('');
+        const pLines = pend.map((p, i) => `<b>${i + 1}.</b> ${escTg(p.home)} vs ${escTg(p.away)}\n👉 <b>${escTg(cleanLbl(p.label))}</b>\n💰 <b>@${(+p.odd).toFixed(2)}</b>  |  💶 ${(+p.stake).toFixed(2)}€`);
+        blocks.push(`🤖 <b>APOSTAS ATIVAS</b>\n\n${pLines.join('\n\n')}`);
       }
       if (next24.length) {
-        lines.push('<b>🏟️ Jogos nas próximas 24h:</b>');
-        for (const e of next24) {
+        const gLines = next24.map((e) => {
           const hh = new Date(e.commence_time).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' });
-          lines.push(`• ${hh} · ${escTg(e.sport_title)}: ${escTg(e.home_team)} - ${escTg(e.away_team)}`);
-        }
+          return `🕒 <b>${hh}</b> · ${escTg(e.home_team)} vs ${escTg(e.away_team)}`;
+        });
+        blocks.push(`📅 <b>PRÓXIMAS 24H</b>\n\n${gLines.join('\n')}`);
       } else {
-        lines.push('Sem jogos agendados nas próximas 24h.');
+        blocks.push('📅 Sem jogos agendados nas próximas 24h.');
       }
-      await replyTg(chatId, lines.join('\n'), token);
+      await replyTg(chatId, blocks.join('\n\n━━━━━━━━━━━━━━\n\n'), token);
       return json({ ok: true }, 200, '');
     }
 

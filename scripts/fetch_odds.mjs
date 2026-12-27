@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { loadAgents, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeAgentMerit } from './agents.mjs';
-import { buildAlertMessages, sendTelegramAlert } from './notify_telegram.mjs';
+import { buildAlertMessages, buildTelegramMessages, sendTelegramAlert } from './notify_telegram.mjs';
 
 // Modos:
 //   node scripts/fetch_odds.mjs                  -> manhã: fecha resultados, recolhe odds+contexto e cria apostas dos 5 agentes
@@ -2992,14 +2992,15 @@ async function main() {
     goldSettled,
   });
   const trulyNew = freshAlerts.filter((a) => !prevIds.has(a.id));
-  const mergedAlerts = [...trulyNew, ...prevAlerts].slice(0, 25);
+  const stripTg = ({ tgHtml, ...rest }) => rest;
+  const mergedAlerts = [...trulyNew.map(stripTg), ...prevAlerts].slice(0, 25);
   writeJsonAtomic(root('alerts.json'), { updatedAt: Date.now(), alerts: mergedAlerts });
-  if (trulyNew.length && telegramText) {
-    const escTgOut = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const newTgText = trulyNew
-      .map((a) => `<b>${escTgOut(a.title)}</b>\n${escTgOut(a.body)}`)
-      .join('\n\n');
-    await sendTelegramAlert(`<b>📊 Prognostik — Atualização</b>\n\n${newTgText}`);
+  if (trulyNew.length) {
+    const tgMsgs = buildTelegramMessages(trulyNew);
+    for (let i = 0; i < tgMsgs.length; i++) {
+      await sendTelegramAlert(tgMsgs[i]);
+      if (i < tgMsgs.length - 1) await new Promise((r) => setTimeout(r, 250));
+    }
   }
 
   sim.updatedAt = Date.now();

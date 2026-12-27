@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gradeOutcome as g, namesMatch as n, buildDailyFiveCombos, buildDailyGoldPicks, getAgentLaunchStatus, addDailySimulations, pruneCombosHistory, updateAgentClosingLines, extractCandidateLegs, sgTeamMatch, sortLastFiveNewest, normalizeMatchScore, classifySoccerInjury, summarizeInjuryImpact, computeSeasonSplitsFromSchedule, extractStandingsEntries, ESPN_MAP } from './fetch_odds.mjs';
 import { createEmptyAgentsState, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeBankrollScale, computeDynamicStake, computeAgentMerit } from './agents.mjs';
-import { buildAlertMessages, sendTelegramAlert } from './notify_telegram.mjs';
+import { buildAlertMessages, buildTelegramMessages, sendTelegramAlert } from './notify_telegram.mjs';
 
 test('liquidação', () => {
   assert.equal(g({ market: 'h2h', side: 'home' }, 2, 1), 'GREEN');
@@ -602,7 +602,7 @@ test('ouro & dobradinha diários: seleção hoje/amanhã e alertas Telegram (nov
   assert.equal(newAlerts.length, 2);
   assert.ok(newAlerts[0].title.includes('Aposta de Ouro'));
   assert.ok(newAlerts[1].title.includes('Dobradinha de Ouro'));
-  assert.ok(newTg.includes('Aposta de Ouro') && newTg.includes('Dobradinha de Ouro'));
+  assert.ok(/aposta de ouro/i.test(newTg) && /dobradinha de ouro/i.test(newTg));
 
   const ouroWin = { ...gold.ouro, status: 'GREEN', score: '2 - 0', pnl: +(gold.ouro.stake * (gold.ouro.odd - 1)).toFixed(2) };
   const dobLoss = { ...gold.dobradinha, status: 'RED', pnl: -gold.dobradinha.stake, legs: [{ ...gold.dobradinha.legs[0], status: 'GREEN', score: '2 - 0' }, { ...gold.dobradinha.legs[1], status: 'RED', score: '98 - 104' }] };
@@ -672,4 +672,30 @@ test('lançamento JIT pré-jogo por agente: espera pela janela ≤3h, cooldown 1
   assert.equal(batchAlerts.length, 1);
   assert.ok(batchAlerts[0].title.includes('Previsões Pré-Jogo (2'));
   assert.ok(batchAlerts[0].body.includes('Vencedor Celtics') && batchAlerts[0].body.includes('Mais de 218.5 pts'));
+});
+
+test('mensagens Telegram limpas: 1 mensagem por agente, destaque 👉 e sem texto de scouting pesado', () => {
+  const now = Date.parse('2026-12-27T12:00:00Z');
+  const st = createEmptyAgentsState();
+  const { alerts } = buildAlertMessages({
+    goldNew: {
+      ouro: { id: 'o1', date: '2026-12-27', sport: 'F', home: 'KV Mechelen', away: 'Zulte-Waregem', label: 'DNB Zulte-Waregem (Empate Anula)', odd: 1.73, pModel: 0.64, fundScore: 92, commenceTime: '2026-12-27T18:15:00Z' },
+      dobradinha: { id: 'd1', date: '2026-12-27', odd: 2.35, pModel: 0.52, avgFund: 76, legs: [{ home: 'Crystal Palace', away: 'Arsenal', label: 'Vencedor Arsenal', odd: 1.46, commenceTime: '2026-12-27T19:00:00Z' }, { home: 'FC Porto', away: 'Nacional', label: 'Mais de 3.5 cartões', odd: 1.61, commenceTime: '2026-12-28T20:45:00Z' }] },
+    },
+    newPicks: [
+      { id: 'f1', agentId: 'futebol', home: 'Wrexham', away: 'Blackburn', label: 'Dupla Hipótese Wrexham ou Empate (1X)', odd: 1.26, stake: 9, fundScore: 92, commenceTime: '2026-12-29T18:00:00Z', scouting: { reasons: ['Forma U5: VDVEV vs DDEDV'] } },
+      { id: 'b1', agentId: 'basket', home: 'Celtics', away: 'Heat', label: 'Vencedor Celtics', odd: 1.50, stake: 6, fundScore: 80, commenceTime: '2026-12-27T23:00:00Z', scouting: { reasons: ['FG%/3P%: 49%'] } },
+    ],
+    settled: [
+      { id: 's1', agentId: 'futebol', label: 'Vencedor Arsenal', odd: 1.5, pnl: 5, status: 'GREEN', score: '2 - 0' },
+    ],
+    agentsState: st,
+    now,
+  });
+  const msgs = buildTelegramMessages(alerts);
+  assert.equal(msgs.length, 4, '1 ouro/dobradinha + 1 futebol + 1 basket + 1 resultados');
+  assert.ok(msgs[0].includes('APOSTA DE OURO') && msgs[0].includes('DOBRADINHA DE OURO') && msgs[0].includes('━━━━━━━━━━━━━━'));
+  assert.ok(msgs[1].includes('👉 <b>') && !msgs[1].includes('Forma U5') && !msgs[1].includes('Fund.'));
+  assert.ok(msgs[2].includes('ESPECIALISTA BASKET') && msgs[2].includes('👉 <b>Vencedor Celtics</b>'));
+  assert.ok(msgs[3].includes('RESULTADOS DOS AGENTES') && msgs[3].includes('+5.00€'));
 });

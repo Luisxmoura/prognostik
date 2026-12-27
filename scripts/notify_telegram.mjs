@@ -15,6 +15,78 @@ const AGENT_NAMES = {
   combinadas: '🎯 Estrategista Combinadas',
 };
 
+const SPORT_ICO = { F: '⚽', B: '🏀', T: '🎾' };
+const NUM_ICO = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣'];
+const TG_DIV = '\n\n━━━━━━━━━━━━━━\n\n';
+
+function cleanBetLabel(label) {
+  return String(label ?? '')
+    .replace(/^Dupla Hipótese\s+/i, '')
+    .replace(/\s*\(Empate Anula\)\s*$/i, '')
+    .replace(/\s*\(BTTS\)\s*$/i, '')
+    .trim();
+}
+
+function lisbonDateKey(ms) {
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+  } catch {
+    return new Date(ms).toISOString().slice(0, 10);
+  }
+}
+
+export function fmtShortTime(iso, now = Date.now()) {
+  if (!iso) return '';
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms)) return '';
+  try {
+    const hhmm = new Date(ms).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' });
+    const dKey = lisbonDateKey(ms);
+    if (dKey === lisbonDateKey(now)) return `Hoje ${hhmm}`;
+    if (dKey === lisbonDateKey(now + 864e5)) return `Amanhã ${hhmm}`;
+    const wd = new Date(ms).toLocaleDateString('pt-PT', { weekday: 'short', timeZone: 'Europe/Lisbon' }).replace('.', '');
+    const cap = wd ? wd[0].toUpperCase() + wd.slice(1) : '';
+    return `${cap} ${hhmm}`;
+  } catch {
+    return '';
+  }
+}
+
+export function buildTelegramMessages(alerts = []) {
+  const gold = alerts.filter((a) => a.type === 'gold' && a.tgHtml);
+  const goldSet = alerts.filter((a) => a.type === 'gold_settled' && a.tgHtml);
+  const conv = alerts.filter((a) => a.type === 'conviction' && a.tgHtml);
+  const settled = alerts.filter((a) => a.type === 'settled' && a.tgHtml);
+  const injuries = alerts.filter((a) => a.type === 'injury' && a.tgHtml);
+
+  const msgs = [];
+  const pushJoined = (header, items, sep = '\n\n') => {
+    if (!items.length) return;
+    let cur = header || '';
+    for (const part of items) {
+      const next = cur ? `${cur}${sep}${part}` : part;
+      if (next.length > 3850 && cur && cur !== header) {
+        msgs.push(cur);
+        cur = header ? `${header}${sep}${part}` : part;
+      } else {
+        cur = next;
+      }
+    }
+    if (cur && cur !== header) msgs.push(cur);
+  };
+
+  pushJoined('', gold.map((a) => a.tgHtml), TG_DIV);
+  pushJoined('', goldSet.map((a) => a.tgHtml), TG_DIV);
+  for (const a of conv) msgs.push(a.tgHtml.slice(0, 3900));
+  if (settled.length) {
+    pushJoined('📊 <b>RESULTADOS DOS AGENTES</b>', settled.map((a) => a.tgHtml), '\n\n');
+  }
+  if (injuries.length) {
+    pushJoined('🚑 <b>BAIXAS CRÍTICAS</b>', injuries.map((a) => a.tgHtml), '\n\n');
+  }
+  return msgs;
+}
+
 export function buildAlertMessages({
   settled = [],
   newPicks = [],
@@ -27,38 +99,26 @@ export function buildAlertMessages({
   now = Date.now(),
 }) {
   const alerts = [];
-  const lines = [];
   const agById = new Map((agentsState?.agents || []).map((a) => [a.id, a]));
-  const fmtDt = (iso) => {
-    try {
-      return new Date(iso).toLocaleString('pt-PT', {
-        weekday: 'short',
-        day: '2-digit',
-        month: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        timeZone: 'Europe/Lisbon',
-      });
-    } catch {
-      return '';
-    }
-  };
+  const fmtDt = (iso) => fmtShortTime(iso, now);
 
   // 0) Aposta de Ouro & Dobradinha de Ouro do dia (novas)
   if (goldNew?.ouro) {
     const o = goldNew.ouro;
     const dt = o.commenceTime ? fmtDt(o.commenceTime) : '';
+    const spIco = SPORT_ICO[o.sport] || '🏟️';
+    const dShort = o.date ? `${o.date.slice(8, 10)}/${o.date.slice(5, 7)}` : '';
+    const lbl = cleanBetLabel(o.label);
     const title = `👑 Aposta de Ouro (${o.date || ''})`;
-    const body = `${o.label} (${o.home} - ${o.away}${o.league ? ` · ${o.league}` : ''}) @${Number(o.odd).toFixed(2)}${dt ? ` · 🕒 ${dt}` : ''} · Prob. ${(Number(o.pModel || 0) * 100).toFixed(1)}% · Fund. ${o.fundScore ?? '—'}/100${o.consensus ? ` · ${o.consensus} agentes` : ''}${o.reasons?.[0] ? ` · ${o.reasons[0]}` : ''}`;
-    alerts.push({
-      id: `gold_new_${o.id}`,
-      type: 'gold',
-      at: now,
-      title,
-      body,
-      badge: '👑 Aposta Ouro',
-    });
-    lines.push(`<b>${esc(title)}</b>\n${esc(body)}`);
+    const body = `${o.label} (${o.home} - ${o.away}${o.league ? ` · ${o.league}` : ''}) @${Number(o.odd).toFixed(2)}${dt ? ` · 🕒 ${dt}` : ''} · Prob. ${(Number(o.pModel || 0) * 100).toFixed(1)}% · Fund. ${o.fundScore ?? '—'}/100${o.consensus ? ` · ${o.consensus} agentes` : ''}`;
+    const tgHtml = [
+      `👑 <b>APOSTA DE OURO</b>${dShort ? ` · ${esc(dShort)}` : ''}`,
+      '',
+      `${spIco} ${esc(o.home)} vs ${esc(o.away)}`,
+      `👉 <b>${esc(lbl)}</b>`,
+      `💰 <b>@${Number(o.odd).toFixed(2)}</b>${dt ? `  |  🕒 ${esc(dt)}` : ''}  |  📊 ${(Number(o.pModel || 0) * 100).toFixed(0)}%`,
+    ].join('\n');
+    alerts.push({ id: `gold_new_${o.id}`, type: 'gold', at: now, title, body, badge: '👑 Aposta Ouro', tgHtml });
   }
   if (goldNew?.dobradinha) {
     const d = goldNew.dobradinha;
@@ -67,15 +127,16 @@ export function buildAlertMessages({
       .join(' | ');
     const title = `⚡ Dobradinha de Ouro @${Number(d.odd).toFixed(2)} (${d.date || ''})`;
     const body = `${legsJoined} · Prob. ${(Number(d.pModel || 0) * 100).toFixed(1)}% · Fund. ${d.avgFund ?? '—'}/100`;
-    alerts.push({
-      id: `gold_new_${d.id}`,
-      type: 'gold',
-      at: now,
-      title,
-      body,
-      badge: '⚡ Dobradinha',
+    const legBlocks = (d.legs || []).map((l, i) => {
+      const dt = l.commenceTime ? fmtDt(l.commenceTime) : '';
+      return `${NUM_ICO[i] || `<b>${i + 1}.</b>`} ${esc(l.home)} vs ${esc(l.away)}\n👉 <b>${esc(cleanBetLabel(l.label))}</b> (@${Number(l.odd).toFixed(2)}${dt ? ` · ${esc(dt)}` : ''})`;
     });
-    lines.push(`<b>${esc(title)}</b>\n${esc(body)}`);
+    const tgHtml = [
+      `⚡ <b>DOBRADINHA DE OURO</b> · <b>@${Number(d.odd).toFixed(2)}</b>`,
+      '',
+      legBlocks.join('\n\n'),
+    ].join('\n');
+    alerts.push({ id: `gold_new_${d.id}`, type: 'gold', at: now, title, body, badge: '⚡ Dobradinha', tgHtml });
   }
 
   // 0b) Resultados da Aposta de Ouro & Dobradinha de Ouro (GREEN / RED / VOID)
@@ -91,31 +152,32 @@ export function buildAlertMessages({
         .join(' | ');
       const title = `${ic} Dobradinha de Ouro: ${x.status} (${x.date || ''})`;
       const body = `@${Number(x.odd).toFixed(2)} · ${legSummary}`;
-      alerts.push({
-        id: `gold_set_${x.id}_${x.status}`,
-        type: 'gold_settled',
-        at: now,
-        title,
-        body,
-        badge: `${ic} Dobradinha ${x.status}`,
+      const legLines = (x.legs || []).map((l) => {
+        const lic = l.status === 'GREEN' ? '🟢' : l.status === 'RED' ? '🔴' : l.status === 'VOID' ? '⚪' : '⏳';
+        return `${lic} <b>${esc(cleanBetLabel(l.label))}</b>\n   ${esc(l.home)} vs ${esc(l.away)}${l.score ? ` · 🏁 ${esc(l.score)}` : ''}`;
       });
-      lines.push(`<b>${esc(title)}</b>\n${esc(body)}`);
+      const tgHtml = [
+        `${ic} <b>DOBRADINHA DE OURO — ${esc(x.status)}</b> (@${Number(x.odd).toFixed(2)})`,
+        '',
+        legLines.join('\n\n'),
+      ].join('\n');
+      alerts.push({ id: `gold_set_${x.id}_${x.status}`, type: 'gold_settled', at: now, title, body, badge: `${ic} Dobradinha ${x.status}`, tgHtml });
     } else {
+      const spIco = SPORT_ICO[x.sport] || '🏟️';
       const title = `${ic} Aposta de Ouro: ${x.status} (${x.date || ''})`;
       const body = `${x.label} (${x.home} - ${x.away}) @${Number(x.odd).toFixed(2)}${x.score ? ` · 🏁 ${x.score}` : ''}`;
-      alerts.push({
-        id: `gold_set_${x.id}_${x.status}`,
-        type: 'gold_settled',
-        at: now,
-        title,
-        body,
-        badge: `${ic} Ouro ${x.status}`,
-      });
-      lines.push(`<b>${esc(title)}</b>\n${esc(body)}`);
+      const tgHtml = [
+        `${ic} <b>APOSTA DE OURO — ${esc(x.status)}</b>`,
+        '',
+        `${spIco} ${esc(x.home)} vs ${esc(x.away)}`,
+        `👉 <b>${esc(cleanBetLabel(x.label))}</b> @${Number(x.odd).toFixed(2)}`,
+        ...(x.score ? [`🏁 Resultado: <b>${esc(x.score)}</b>`] : []),
+      ].join('\n');
+      alerts.push({ id: `gold_set_${x.id}_${x.status}`, type: 'gold_settled', at: now, title, body, badge: `${ic} Ouro ${x.status}`, tgHtml });
     }
   }
 
-  // 1) Previsões pré-jogo dos agentes (agrupadas por agente — todas as picks do lançamento)
+  // 1) Previsões pré-jogo dos agentes (1 mensagem limpa por agente)
   const byAgentNew = new Map();
   for (const x of [...newPicks, ...newTickets]) {
     if (!x || x.legacy) continue;
@@ -128,6 +190,31 @@ export function buildAlertMessages({
     const agName = AGENT_NAMES[aid] || agById.get(aid)?.name || aid;
     const hasHigh = items.some((x) => Number(x.fundScore ?? 0) >= 68 || x.stakeTier === 'alta' || Number(x.ev ?? 0) >= 0.045);
     const badge = hasHigh ? '🔥 Alta convicção' : '🩺 Pré-jogo';
+
+    const formatTgPick = (x, idx) => {
+      if (Array.isArray(x.legs)) {
+        const legBlocks = (x.legs || []).map((l, li) => {
+          const dt = l.commenceTime ? fmtDt(l.commenceTime) : '';
+          return `${NUM_ICO[li] || `<b>${li + 1}.</b>`} ${esc(l.home)} vs ${esc(l.away)}\n👉 <b>${esc(cleanBetLabel(l.label))}</b> (@${Number(l.odd).toFixed(2)}${dt ? ` · ${esc(dt)}` : ''})`;
+        });
+        return `${legBlocks.join('\n\n')}\n\n💰 Odd total <b>@${Number(x.odd).toFixed(2)}</b>  |  💶 ${Number(x.stake).toFixed(2)}€`;
+      }
+      const dt = x.commenceTime ? fmtDt(x.commenceTime) : '';
+      const prefix = items.length > 1 ? `<b>${idx + 1}.</b> ` : '';
+      return `${prefix}${esc(x.home)} vs ${esc(x.away)}\n👉 <b>${esc(cleanBetLabel(x.label))}</b>\n💰 <b>@${Number(x.odd).toFixed(2)}</b>  |  💶 ${Number(x.stake).toFixed(2)}€${dt ? `  |  🕒 ${esc(dt)}` : ''}`;
+    };
+
+    const isAllCombos = items.every((x) => Array.isArray(x.legs));
+    const headCount = isAllCombos
+      ? `${items.length} ${items.length === 1 ? 'combinada' : 'combinadas'}`
+      : `${items.length} ${items.length === 1 ? 'aposta' : 'apostas'}`;
+    const tgHtml = [
+      `<b>${esc(agName.toUpperCase())}</b> · ${headCount}`,
+      '🩺 <i>Boletim médico atualizado</i>',
+      '',
+      items.slice(0, 8).map((x, i) => formatTgPick(x, i)).join('\n\n'),
+    ].join('\n');
+
     if (items.length === 1) {
       const x = items[0];
       const isCombo = Array.isArray(x.legs);
@@ -135,41 +222,22 @@ export function buildAlertMessages({
       const matchTxt = isCombo ? `${x.legs.length} jogos` : `${x.home} - ${x.away}`;
       const dt = !isCombo && x.commenceTime ? fmtDt(x.commenceTime) : '';
       const fundTxt = x.fundScore != null ? ` · Fund. ${x.fundScore}/100` : '';
-      const reason = !isCombo && x.scouting?.reasons?.[0] ? ` · ${x.scouting.reasons[0]}` : '';
-      const body = `${matchTxt}${dt ? ` · 🕒 ${dt}` : ''} @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€${fundTxt}${reason}`;
-      alerts.push({
-        id: `conv_${x.id}`,
-        type: 'conviction',
-        at: now,
-        title,
-        body,
-        badge,
-      });
-      lines.push(`${hasHigh ? '🔥' : '🩺'} <b>${esc(title)}</b>\n${esc(body)}`);
+      const body = `${matchTxt}${dt ? ` · 🕒 ${dt}` : ''} @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€${fundTxt}`;
+      alerts.push({ id: `conv_${x.id}`, type: 'conviction', at: now, title, body, badge, tgHtml });
       continue;
     }
     const itemLines = items.slice(0, 8).map((x) => {
       const isCombo = Array.isArray(x.legs);
-      const fundTxt = x.fundScore != null ? ` · Fund. ${x.fundScore}/100` : '';
       if (isCombo) {
-        const legTxt = (x.legs || []).map((l) => `${l.label} @${Number(l.odd).toFixed(2)}`).join(' + ');
-        return `• ${x.title} (${legTxt}) @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€${fundTxt}`;
+        const legTxt = (x.legs || []).map((l) => `${cleanBetLabel(l.label)} @${Number(l.odd).toFixed(2)}`).join(' + ');
+        return `• ${x.title} (${legTxt}) @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€`;
       }
       const dt = x.commenceTime ? fmtDt(x.commenceTime) : '';
-      const reason = x.scouting?.reasons?.[0] ? ` · ${x.scouting.reasons[0]}` : '';
-      return `• ${x.label} (${x.home} - ${x.away}${dt ? ` · 🕒 ${dt}` : ''}) @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€${fundTxt}${reason}`;
+      return `• ${cleanBetLabel(x.label)} (${x.home} - ${x.away}${dt ? ` · ${dt}` : ''}) @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€`;
     });
     const title = `${agName} — Previsões Pré-Jogo (${items.length} · boletim médico verificado)`;
     const body = itemLines.join('\n');
-    alerts.push({
-      id: `batch_${aid}_${dayKey}_${items[0].id}`,
-      type: 'conviction',
-      at: now,
-      title,
-      body,
-      badge,
-    });
-    lines.push(`${hasHigh ? '🔥' : '🩺'} <b>${esc(title)}</b>\n${esc(body)}`);
+    alerts.push({ id: `batch_${aid}_${dayKey}_${items[0].id}`, type: 'conviction', at: now, title, body, badge, tgHtml });
   }
 
   // 2) Resultados Fechados (GREEN / RED / VOID)
@@ -181,15 +249,8 @@ export function buildAlertMessages({
     const pnlTxt = `${pnlNum >= 0 ? '+' : ''}${pnlNum.toFixed(2)}€`;
     const title = `${ic} ${x.status} (${pnlTxt}) — ${agName}`;
     const body = `${x.label || x.title}${x.home ? ` (${x.home} - ${x.away})` : ''}${x.score ? ` · 🏁 ${x.score}` : ''}${ag ? ` · Banca ${Number(ag.bankCurrent).toFixed(2)}€` : ''}`;
-    alerts.push({
-      id: `set_${x.id}_${x.status}`,
-      type: 'settled',
-      at: now,
-      title,
-      body,
-      badge: `${ic} ${x.status}`,
-    });
-    lines.push(`${ic} <b>${esc(x.status)} ${esc(pnlTxt)}</b> — ${esc(agName)}\n${esc(body)}`);
+    const tgHtml = `${ic} <b>${esc(pnlTxt)}</b> · ${esc(agName)}${ag ? ` (${Number(ag.bankCurrent).toFixed(2)}€)` : ''}\n👉 ${esc(cleanBetLabel(x.label || x.title))} @${Number(x.odd || 0).toFixed(2)}${x.score ? ` · 🏁 ${esc(x.score)}` : ''}`;
+    alerts.push({ id: `set_${x.id}_${x.status}`, type: 'settled', at: now, title, body, badge: `${ic} ${x.status}`, tgHtml });
   }
 
   // 3) Baixas Críticas (estrelas OUT nos próximos jogos)
@@ -215,20 +276,11 @@ export function buildAlertMessages({
   for (const ci of critFound.slice(0, 3)) {
     const title = `🚑 Baixa crítica: ${ci.team}`;
     const body = `${ci.player.name}${ci.player.statSummary ? ` (${ci.player.statSummary})` : ''} — ${ci.player.status} para ${ci.match}`;
-    alerts.push({
-      id: ci.id,
-      type: 'injury',
-      at: now,
-      title,
-      body,
-      badge: '🚑 Baixa crítica',
-    });
-    lines.push(`🚑 <b>${esc(title)}</b>\n${esc(body)}`);
+    const tgHtml = `🚑 <b>${esc(ci.team)}</b> — ${esc(ci.player.name)} (${esc(ci.player.status)})\n${esc(ci.match)}`;
+    alerts.push({ id: ci.id, type: 'injury', at: now, title, body, badge: '🚑 Baixa crítica', tgHtml });
   }
 
-  const telegramText = lines.length
-    ? `<b>📊 Prognostik — Atualização</b>\n\n${lines.join('\n\n')}`
-    : '';
+  const telegramText = buildTelegramMessages(alerts).join(TG_DIV);
   return { alerts, telegramText };
 }
 
