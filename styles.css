@@ -126,7 +126,7 @@ button.chip.sp-F.on{background:var(--F-bg);color:var(--F);border-color:rgba(34,1
 button.chip.sp-T.on{background:var(--T-bg);color:var(--T);border-color:rgba(56,189,248,.45)}
 button.chip.ev-on.on{background:var(--g-bg);color:var(--g);border-color:var(--g-bd)}
 
-main#app{padding:18px 0 32px}
+main#app{padding:18px 0 88px}
 #st{font-size:12.5px;color:var(--mut);margin-bottom:8px}
 .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .search{flex:1;min-width:190px;max-width:300px;background:var(--card);border-radius:999px;padding:7px 14px;font-size:13px}
@@ -574,6 +574,10 @@ html[data-theme="light"] .agent-spotlight{
 .cmp-bank-row:first-of-type{border-top:0}
 .team-logo{width:18px;height:18px;object-fit:contain;flex-shrink:0;vertical-align:middle;border-radius:3px}
 .team-logo.lg{width:22px;height:22px}
+html:not([data-theme="light"]) .team-logo{background:rgba(241,245,249,.16);padding:1.5px;border-radius:4px}
+html:not([data-theme="light"]) .stand-tbl .team-logo{background:rgba(241,245,249,.26)}
+select.search{white-space:nowrap}
+.lcard .lg-tag{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .league-logo{width:16px;height:16px;object-fit:contain;flex-shrink:0;vertical-align:middle;border-radius:3px}
 .league-logo.sec{width:22px;height:22px}
 .league-logo.light-pill{background:rgba(255,255,255,.92);padding:1px 3px;border-radius:4px;width:auto;max-width:58px}
@@ -1032,7 +1036,7 @@ html[data-theme="light"] .leg.leg-RED,html[data-theme="light"] .card.bank-bet .l
     padding-bottom:calc(118px + env(safe-area-inset-bottom));
   }
   .wrap{padding:0 10px;width:100%;max-width:100%;min-width:0}
-  main#app{padding:12px 10px 24px!important;min-width:0}
+  main#app{padding:12px 10px 96px!important;min-width:0}
 
   /* Garantir ZERO overflow horizontal em todos os cartões e grids */
   .dash-grid,.games-grid,.combos-grid,.live-grid,.bt-grid,.calc-grid,.gold-trio,.agents-grid,.ctx-grid,.kpi-grid,.bkt-grid,.mc-sum-grid,.mc-roster-grid{

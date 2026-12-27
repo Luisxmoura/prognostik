@@ -568,4 +568,8 @@ test('escala proporcional à banca: tiers, stakes sem teto de 10€, volume de v
   assert.ok(cRich.tickets.length > cPoor.tickets.length, `combinadas rico (${cRich.tickets.length}) > defensivo (${cPoor.tickets.length})`);
   const cSumRich = cRich.tickets.reduce((a, t) => a + t.stake, 0);
   assert.ok(cSumRich <= computeBankrollScale(richComb, 220, true).maxDailyExposure + 0.01);
+
+  // Acentuação correta em stakeReason ("Convicção média", nunca "Convicção media")
+  const medStake = computeDynamicStake({ ...val, bankCurrent: 100 }, { ev: 0.02, fundScore: 55, _w: 1 }, 100, false);
+  assert.ok(!/Convicção media\b/.test(medStake.stakeReason), `sem acento em: ${medStake.stakeReason}`);
 });

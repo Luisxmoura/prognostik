@@ -526,6 +526,7 @@ function computeBankrollScaleClient(ag, bank, isCombo = ag?.strategy?.mode === '
   const maxDailyExposure = +(b * exposureCapPct).toFixed(2);
   return { bank: b, bankStart, ratio: +ratio.toFixed(3), tierCode, tierLabel, growthMult: +growthMult.toFixed(3), minPct, maxPct, minEur, maxEur, basePicks, extraPicks, picksTarget, maxDailyExposure };
 }
+const itemAgentId = x => x?.agentId || (x?.legacy ? 'legacy' : (x?.legs ? 'combinadas' : 'valor'));
 function computeDynamicStakeClient(ag, evVal, fundScore, w = 1, isCombo = false) {
   const scale = computeBankrollScaleClient(ag, ag?.bankCurrent, isCombo);
   const b = scale.bank;
@@ -541,7 +542,8 @@ function computeDynamicStakeClient(ag, evVal, fundScore, w = 1, isCombo = false)
   const stake = +clamp(Math.round(b * effPct * 2) / 2, scale.minEur, scale.maxEur).toFixed(2);
   const pos = (effPct - scale.minPct) / Math.max(0.001, scale.maxPct - scale.minPct);
   const tier = pos >= 0.70 ? 'alta' : pos >= 0.35 ? 'media' : 'moderada';
-  return { stake, tier, stakeReason: `Convicção ${tier} (${(effPct * 100).toFixed(1)}% de ${b.toFixed(0)}€ · ${scale.tierLabel} · Fund. ${fs})`, scale };
+  const tierPt = tier === 'media' ? 'média' : tier;
+  return { stake, tier, stakeReason: `Convicção ${tierPt} (${(effPct * 100).toFixed(1)}% de ${b.toFixed(0)}€ · ${scale.tierLabel} · Fund. ${fs})`, scale };
 }
 function pickDailyBetForAgent(ag, existingItems = []) {
   if (!ag || !LEGS.length) return null;
@@ -550,7 +552,7 @@ function pickDailyBetForAgent(ag, existingItems = []) {
   const wts = s.weights || {};
   const pendingEvs = new Set();
   for (const x of existingItems) {
-    if ((x.agentId || (x.legs ? 'combinadas' : 'valor')) === ag.id && x.status === 'PENDING') {
+    if (itemAgentId(x) === ag.id && x.status === 'PENDING') {
       if (x.eventId) pendingEvs.add(x.eventId);
       if (Array.isArray(x.legs)) x.legs.forEach(l => l.eventId && pendingEvs.add(l.eventId));
     }
@@ -740,15 +742,29 @@ function makeSimulatedScore(item, isWin) {
   return wantHome ? `${hi} - ${lo}` : `${lo} - ${hi}`;
 }
 function recalcAgentStats(ag, allItems) {
-  const mine = allItems.filter(x => (x.agentId || (x.legs ? 'combinadas' : 'valor')) === ag.id);
+  const mine = allItems.filter(x => itemAgentId(x) === ag.id);
   let greens = 0, reds = 0, voids = 0, pending = 0, staked = 0, pnl = 0;
+  const clvItems = [];
   for (const x of mine) {
     if (x.status === 'PENDING') pending++;
     else if (x.status === 'GREEN') { greens++; staked += +x.stake || 0; pnl += +x.pnl || 0; }
     else if (x.status === 'RED') { reds++; staked += +x.stake || 0; pnl += +x.pnl || 0; }
     else if (x.status === 'VOID') voids++;
+    if (Array.isArray(x.legs)) {
+      for (const l of x.legs) if (l.clv != null && Number.isFinite(+l.clv)) clvItems.push(+l.clv);
+    } else if (x.clv != null && Number.isFinite(+x.clv)) {
+      clvItems.push(+x.clv);
+    }
   }
   const settled = greens + reds;
+  const prev = ag.stats || {};
+  const clvCount = clvItems.length ? clvItems.length : (+prev.clvCount || 0);
+  const clvAvg = clvItems.length
+    ? +(clvItems.reduce((a, v) => a + v, 0) / clvItems.length).toFixed(4)
+    : (+prev.clvAvg || 0);
+  const clvBeatRate = clvItems.length
+    ? +(clvItems.filter(v => v > 0).length / clvItems.length).toFixed(4)
+    : (+prev.clvBeatRate || 0);
   ag.bankCurrent = +((ag.bankStart || 100) + pnl).toFixed(2);
   ag.stats = {
     greens, reds, voids, pending,
@@ -756,6 +772,7 @@ function recalcAgentStats(ag, allItems) {
     pnl: +pnl.toFixed(2),
     roi: staked > 0 ? +(pnl / staked).toFixed(4) : 0,
     winRate: settled > 0 ? +(greens / settled).toFixed(4) : 0,
+    clvAvg, clvCount, clvBeatRate,
   };
 }
 function learnAgentFromSettlement(ag, settledItems, allItems) {
@@ -868,7 +885,7 @@ function runAgentCycleInternal(ag, sim) {
   const allArr = () => [...(sim.tickets || []), ...(sim.picks || [])];
   const isCombo = ag.strategy?.mode === 'combos';
   const targetArr = isCombo ? sim.tickets : sim.picks;
-  let pending = targetArr.filter(x => (x.agentId || (x.legs ? 'combinadas' : 'valor')) === ag.id && x.status === 'PENDING');
+  let pending = targetArr.filter(x => itemAgentId(x) === ag.id && x.status === 'PENDING');
   if (!pending.length) {
     const fresh = pickDailyBetForAgent(ag, allArr());
     if (!fresh) return null;
@@ -905,7 +922,7 @@ function runAgentCycleInternal(ag, sim) {
   const learned = learnAgentFromSettlement(ag, settledNow, allArr());
   // Gerar próximas apostas proporcionais à banca atual (mais banca = mais volume de valor)
   const scNext = computeBankrollScaleClient(ag, ag.bankCurrent, isCombo);
-  const curPend = targetArr.filter(x => (x.agentId || (x.legs ? 'combinadas' : 'valor')) === ag.id && x.status === 'PENDING').length;
+  const curPend = targetArr.filter(x => itemAgentId(x) === ag.id && x.status === 'PENDING').length;
   const toOpen = curPend < scNext.picksTarget
     ? Math.max(1, Math.min(1 + Math.max(0, scNext.extraPicks), scNext.picksTarget - curPend))
     : 0;
@@ -1259,20 +1276,36 @@ const P = c => c.reduce((s,l)=>s*l.p,1), O = c => c.reduce((s,l)=>s*l.o,1);
 function five(){
   const cKey = `${LEGS.length}|${gen}|${onlyEV?1:0}|${noRisk?1:0}|${sgm?1:0}|${IN_PLAY_EVS.size}|${live?.at||0}`;
   if (_fiveCache.key === cKey && _fiveCache.data) return _fiveCache.data;
+  const dedupByEv = (arr, limit) => {
+    const s = new Set(), r = [];
+    for (const l of arr) {
+      if (s.has(l.e)) continue;
+      s.add(l.e); r.push(l);
+      if (r.length >= limit) break;
+    }
+    return r;
+  };
   const base=agentEligibleLegs().filter(l=>!IN_PLAY_EVS.has(l.e)&&(!onlyEV||ev(l.p,l.o)>0)&&(!noRisk||!l.flag)),used=new Set;
   const posAll=[...base].filter(l=>ev(l.p,l.o)>0).sort((a,b)=>ev(b.p,b.o)-ev(a.p,a.o));
-  const posReal=posAll.filter(l=>l.p>=0.30&&l.o<=4.0&&l.refSource!=='Power De-Vig');
-  const posFallback=base.filter(l=>l.p>=0.35&&l.o<=3.6&&ev(l.p,l.o)>=-0.025).sort((a,b)=>ev(b.p,b.o)-ev(a.p,a.o));
-  const pos=posReal.length>=3?posReal.slice(0,11):[...posReal,...posFallback.filter(x=>!posReal.includes(x))].slice(0,11);
-  const multiPool=['B','F','T'].flatMap(s=>base.filter(l=>EV[l.e][0]==s&&l.p>.38&&l.o<=3.6).sort((a,b)=>ev(b.p,b.o)-ev(a.p,a.o)).slice(0,4));
+  const posReal=dedupByEv(posAll.filter(l=>!l.derived&&l.p>=0.28&&l.o<=4.2&&l.refSource!=='Power De-Vig'),8);
+  const posAnyEv=dedupByEv(posAll.filter(l=>l.p>=0.28&&l.o<=4.2&&l.refSource!=='Power De-Vig'),8);
+  const posFallback=dedupByEv(base.filter(l=>!l.derived&&l.p>=0.32&&l.o<=3.8&&ev(l.p,l.o)>=-0.035).sort((a,b)=>ev(b.p,b.o)-ev(a.p,a.o)),11);
+  const pos=dedupByEv([...posReal,...posAnyEv,...posFallback],11);
+  const multiPool=['B','F','T'].flatMap(s=>{
+    const strict=dedupByEv(base.filter(l=>EV[l.e][0]==s&&l.p>.38&&l.o<=3.6).sort((a,b)=>ev(b.p,b.o)-ev(a.p,a.o)),4);
+    if(strict.length>=2)return strict;
+    return dedupByEv(base.filter(l=>EV[l.e][0]==s&&l.p>=0.30&&l.o<=4.2).sort((a,b)=>ev(b.p,b.o)-ev(a.p,a.o)),4);
+  });
   const max1Synth=c=>c.filter(l=>!l.derived).length>=Math.max(1,c.length-1);
-  const riskCand=base.filter(l=>!l.derived&&l.p>=0.35&&l.o>=1.50&&l.o<=2.85);
-  const riskBase=(riskCand.length>=6?riskCand:base.filter(l=>l.p>=0.26&&l.o<=3.2)).sort((a,b)=>(ev(b.p,b.o)+b.p*.15)-(ev(a.p,a.o)+a.p*.15)).slice(0,10);
+  const riskCand=dedupByEv(base.filter(l=>!l.derived&&l.p>=0.35&&l.o>=1.50&&l.o<=2.85).sort((a,b)=>(ev(b.p,b.o)+b.p*.15)-(ev(a.p,a.o)+a.p*.15)),10);
+  const riskBase=riskCand.length>=5?riskCand:dedupByEv(base.filter(l=>l.p>=0.26&&l.o<=3.2).sort((a,b)=>(ev(b.p,b.o)+b.p*.15)-(ev(a.p,a.o)+a.p*.15)),10);
+  const consPool=dedupByEv(base.filter(l=>!l.flag&&l.conf>=58).sort((a,b)=>b.p-a.p),10);
+  const bkPool=dedupByEv(base.filter(l=>EV[l.e][0]=='B'&&l.p>=.34).sort((a,b)=>ev(b.p,b.o)+b.p*.4-(ev(a.p,a.o)+a.p*.4)),11);
   const out = [
-    ['Conservadora',base.filter(l=>!l.flag&&l.conf>=58).sort((a,b)=>b.p-a.p).slice(0,10),[2],c=>P(c),c=>P(c)>=0.35&&O(c)<=4.0],
-    ['Valor (+EV)',pos,[2,3],c=>ev(P(c),O(c))*P(c)**.35,c=>P(c)>=0.10&&O(c)<=15.0&&max1Synth(c)],
-    ['Basquetebol',base.filter(l=>EV[l.e][0]=='B'&&l.p>=.34).sort((a,b)=>ev(b.p,b.o)+b.p*.4-(ev(a.p,a.o)+a.p*.4)).slice(0,11),[2,3],c=>P(c)*(1+2*ev(P(c),O(c))),c=>P(c)>=0.14&&O(c)<=12.0],
-    ['Multi-desporto',multiPool,[3],c=>new Set(c.map(l=>EV[l.e][0])).size*10+ev(P(c),O(c)),c=>P(c)>=0.12&&O(c)<=15.0],
+    ['Conservadora',consPool,[2],c=>P(c),c=>P(c)>=0.35&&O(c)<=4.0],
+    ['Valor (+EV)',pos,[2,3],c=>ev(P(c),O(c))*Math.max(0.01,P(c))**.35,c=>P(c)>=0.08&&O(c)<=15.0&&max1Synth(c)],
+    ['Basquetebol',bkPool,[2,3],c=>P(c)*(1+2*ev(P(c),O(c))),c=>P(c)>=0.14&&O(c)<=12.0],
+    ['Multi-desporto',multiPool,[3,2],c=>new Set(c.map(l=>EV[l.e][0])).size*10+ev(P(c),O(c)),c=>P(c)>=0.09&&O(c)<=15.0],
     ['Arriscada',riskBase,[4,3],c=>O(c)*P(c)**.65,c=>P(c)>=0.04&&O(c)<=25.0&&max1Synth(c)]
   ].map(([n,pool,ks,score,ok],i)=>{
     const all=ks.flatMap(k=>subsets(pool,k)).filter(ok).sort((a,b)=>score(b)-score(a)).filter(c=>!used.has(c.map(l=>l.id).sort().join()));
@@ -1289,7 +1322,13 @@ const save=()=>{try{localStorage.setItem('bq',JSON.stringify(bank))}catch(e){}sc
 const cash=()=>bank.bets.reduce((s,b)=>s+(b.r==1?b.s*(b.o-1):b.r==0?-b.s:0),bank.start);
 function reg(ids, fromSlip = false){
   const c=ids.split(',').map(i=>findLeg(i)).filter(Boolean);if(!c.length)return;
-  const s=+prompt('Stake (€)',String(slipStake||1));if(!(s>0))return;
+  let s = 0;
+  if (fromSlip) {
+    const inVal = +($('slipStake')?.value || slipStake || 0);
+    s = inVal > 0 ? inVal : +slipStake;
+  }
+  if (!(s > 0)) s = +prompt('Stake (€)', String(slipStake || 1));
+  if (!(s > 0)) return;
   const legs=c.map(l=>({
     mkt:l.mkt,
     home:EV[l.e]?.[1]||'',
@@ -1406,7 +1445,7 @@ function followAgentBets(agentId) {
   const ag = getActiveAgents().find(a => a.id === agentId);
   if (!ag) return;
   const { picks, tickets } = getActiveSim();
-  const mine = [...tickets, ...picks].filter(x => (x.agentId || (x.legs ? 'combinadas' : 'valor')) === agentId && x.status === 'PENDING');
+  const mine = [...tickets, ...picks].filter(x => itemAgentId(x) === agentId && x.status === 'PENDING');
   const toCopy = mine.length ? mine : [pickDailyBetForAgent(ag, [...tickets, ...picks])].filter(Boolean);
   let added = 0;
   for (const x of toCopy) {
@@ -3123,7 +3162,7 @@ function renderJogos(){
       <option value="unibet_fr" ${$('casa')?.value==='unibet_fr'?'selected':''}>🟢 Unibet</option>
     </select>
     ${Object.keys(leagueStandings||{}).length?`<button type="button" class="chip" data-a="standings">🏆 Classificações</button>`:''}
-    <select id="gLeague" class="search" style="max-width:210px;cursor:pointer">
+    <select id="gLeague" class="search" style="max-width:260px;cursor:pointer">
       <option value="">🏆 Todas as ligas (${leagueOpts.reduce((s,x)=>s+x[1],0)})</option>
       ${leagueOpts.map(([nm,cn])=>`<option value="${clean(nm)}" ${gLeague===nm?'selected':''}>${clean(nm)} (${cn})</option>`).join('')}
     </select>
@@ -3154,8 +3193,8 @@ function renderJogos(){
       const liveSc = findLiveScoreForMatch(EV[e][1], EV[e][2], sp);
       const isLiveEv = IN_PLAY_EVS.has(e) || liveSc?.state === 'in';
       const livePillHtml = liveSc && !liveSc.noScoreFeed && liveSc.homeScore !== ''
-        ? `<span class="live-pill ${liveSc.state==='in'?'in':'post'}">${liveSc.state==='in'?'<span class="live-dot"></span>':'🏁'} ${clean(liveSc.homeScore)}-${clean(liveSc.awayScore)} · ${clean(liveSc.statusText)}</span>${isLiveEv?'<span class="m" style="font-size:10.5px">pré-jogo</span>':''}`
-        : (isLiveEv ? `<span class="live-pill in"><span class="live-dot"></span> Ao vivo · pré-jogo</span>` : '');
+        ? `<span class="live-pill ${liveSc.state==='in'?'in':'post'}">${liveSc.state==='in'?'<span class="live-dot"></span>':'🏁'} ${clean(liveSc.homeScore)}-${clean(liveSc.awayScore)} · ${clean(liveSc.statusText)}</span>`
+        : (isLiveEv ? `<span class="live-pill in" title="Jogo em curso · odds de referência pré-jogo"><span class="live-dot"></span> Ao vivo</span>` : '');
       return`<article class="gcard ${sp} ${isExp?'expanded':''}">
         <div class="gcard-top">
           <div class="gcard-meta"><span class="tag ${sp}">${ICO[sp]}</span><span class="m">${TM[e]?whenShort(TM[e]):'Demo'}</span>${livePillHtml}${steamBadge}${b2bPill}${injCnt?`<span class="badge b-bad" style="padding:1px 7px;font-size:10.5px">🚑 ${injCnt}</span>`:''}</div>
@@ -3305,7 +3344,8 @@ function renderGameExpanded(e, oBtn){
       })
       .slice(0,8);
     if(h2hBooks.length>=2){
-      const cols = h2hBooks[0].o.map(o=>o.name);
+      const colRank = name => name === home ? 0 : name === 'Draw' ? 1 : name === away ? 2 : 3;
+      const cols = h2hBooks[0].o.map(o=>o.name).sort((a,b)=>colRank(a)-colRank(b));
       const bestByCol = cols.map(name=>Math.max(...h2hBooks.map(b=>b.o.find(x=>x.name===name)?.price||0)));
       const allBestByCol = cols.map(name=>Math.max(...raw.bookmakers.map(b=>b.markets?.find(m=>m.key==='h2h')?.outcomes?.find(x=>x.name===name)?.price||0)));
       const invSum = allBestByCol.every(x=>x>1) ? allBestByCol.reduce((s,x)=>s+1/x,0) : 9;
@@ -3519,8 +3559,8 @@ function renderAgentsCompareChart(list) {
     let last = +(ag.bankStart || 100);
     const pts = labels.map((d, idx) => {
       if (idx === 0) return +(ag.bankStart || 100);
+      if (idx === labels.length - 1) return +(ag.bankCurrent ?? byDate[d] ?? last);
       if (byDate[d] != null) last = byDate[d];
-      else if (idx === labels.length - 1) last = +(ag.bankCurrent || last);
       return last;
     });
     return { ag, pts };
@@ -3568,8 +3608,8 @@ function getAgentDivergences() {
     arr.push({ dir, ag: agNames[parentAg] || parentAg, label: it.label, match: `${it.home} - ${it.away}` });
     byEv.set(it.eventId, arr);
   };
-  for (const p of picks) push(p, p.agentId || 'valor');
-  for (const tk of tickets) if (tk.status === 'PENDING') for (const l of (tk.legs || [])) push(l, tk.agentId || 'combinadas');
+  for (const p of picks) if (!p.legacy) push(p, itemAgentId(p));
+  for (const tk of tickets) if (!tk.legacy && tk.status === 'PENDING') for (const l of (tk.legs || [])) push(l, itemAgentId(tk));
   const out = [];
   for (const [eventId, list] of byEv.entries()) {
     const hs = list.filter(x => x.dir === 'H');
@@ -3724,7 +3764,7 @@ function renderAgentes(){
   const divs = getAgentDivergences();
   const divBanner = divs.length ? `<div class="div-banner"><b>⚡ Divergência entre Agentes (${divs.length})</b>${divs.slice(0,3).map(d=>`<span class="m">• ${clean(d.summary)}</span>`).join('')}</div>` : '';
   const alertsHtml = serverAlerts.length
-    ? `<div class="alerts-strip"><div class="row" style="margin:0 0 4px"><b>🔔 Alertas Recentes (Telegram / Feed)</b><span class="m" style="font-size:11px">0 € · ver <code>⚙️ Definições</code> p/ ligar bot Telegram</span></div>${serverAlerts.slice(0,4).map(a=>`<div class="alert-row"><div><b>${clean(a.title)}</b><div class="m" style="font-size:11px">${clean(a.body)}</div></div><span class="lg-tag" style="white-space:nowrap">${clean(a.badge||'Alerta')}</span></div>`).join('')}</div>`
+    ? `<div class="alerts-strip"><div class="row" style="margin:0 0 4px"><b>🔔 Alertas Recentes (Telegram / Feed)</b><span class="m" style="font-size:11px">Grátis (0 €) · ver <code>⚙️ Definições</code> p/ bot Telegram</span></div>${serverAlerts.slice(0,4).map(a=>`<div class="alert-row"><div><b>${clean(a.title)}</b><div class="m" style="font-size:11px">${clean(a.body)}</div></div><span class="lg-tag" style="white-space:nowrap">${clean(a.badge||'Alerta')}</span></div>`).join('')}</div>`
     : '';
 
   const board = `<div class="agents-grid">${sorted.map(ag=>{
@@ -3753,7 +3793,7 @@ function renderAgentes(){
   let detailHtml = '';
   if(selAgent){
     const allCombined = [...tickets,...picks];
-    const myPending = allCombined.filter(x=>(x.agentId||(x.legs?'combinadas':'valor'))===selAgent.id && x.status==='PENDING');
+    const myPending = allCombined.filter(x=>itemAgentId(x)===selAgent.id && x.status==='PENDING');
     let spotItem = myPending[0] || null, isPreview = false;
     if(!spotItem){ spotItem = pickDailyBetForAgent(selAgent, allCombined); isPreview = true; }
 
@@ -3876,7 +3916,7 @@ function renderAgentes(){
 
   const agMap = Object.fromEntries(list.map(a=>[a.id,a]));
   const allItems = [...tickets,...picks].filter(x=>{
-    const aid = x.agentId || (x.legacy ? 'legacy' : (x.legs ? 'combinadas' : 'valor'));
+    const aid = itemAgentId(x);
     if(activeAgentId!=='ALL' && aid!==activeAgentId)return false;
     if(simFlt!=='ALL' && x.status!==simFlt)return false;
     return true;
@@ -3884,7 +3924,7 @@ function renderAgentes(){
 
   const badge = x => x.status==='GREEN'?`<span class="badge b-ok">🟢 GREEN +${(+x.pnl).toFixed(2)}€</span>`:x.status==='RED'?`<span class="badge b-bad">🔴 RED ${(+x.pnl).toFixed(2)}€</span>`:x.status==='VOID'?`<span class="badge b-pend">⚪ Anulada</span>`:`<span class="badge b-pend">${x.simulated?'🧪':'⏳'} Em jogo</span>`;
   const itemCards = allItems.slice(0,60).map(x=>{
-    const aid = x.agentId || (x.legacy?'legacy':(x.legs?'combinadas':'valor'));
+    const aid = itemAgentId(x);
     const ag = agMap[aid];
     const agPill = ag?`<span class="lg-tag" style="border:1px solid ${ag.color}44">${ag.icon} ${clean(ag.name)}</span>`:`<span class="lg-tag">Histórico</span>`;
     const simBannerPill = x.simulated?`<span class="ai-chip">Sim.</span>`:(x.liveSettled?`<span class="badge b-ok" style="padding:1px 7px;font-size:10.5px">⚡ Tempo real</span>`:'');
@@ -3904,7 +3944,8 @@ function renderAgentes(){
       ? `<span class="form-impact-pill ${(x.ctxDelta||0)>0.002?'pos':(x.ctxDelta||0)<-0.002?'neg':''}" title="${clean(x.formNote||'Análise fundamental aplicada')}">${(x.ctxDelta||0)>=0?'+':''}${((x.ctxDelta||0)*100).toFixed(1)}%</span>`
       : '';
     const scoutLine = (x.scouting?.reasons?.length ? x.scouting.reasons.join(' · ') : x.formNote) || '';
-    const stkPill = x.stakeReason ? ` · <span class="lg-tag" title="${clean(x.stakeReason)}">${x.stakeTier==='alta'?'🔥':'💶'} ${clean(x.stakeReason)}</span>` : '';
+    const stkReasonTxt = x.stakeReason ? x.stakeReason.replace(/\bConvicção media\b/g, 'Convicção média') : '';
+    const stkPill = stkReasonTxt ? ` · <span class="lg-tag" title="${clean(stkReasonTxt)}">${x.stakeTier==='alta'?'🔥':'💶'} ${clean(stkReasonTxt)}</span>` : '';
     const liveMatchOdd = x.status==='PENDING' ? findMatchingLiveLeg(x)?.o : null;
     const clvVal = x.clv != null ? +x.clv : (liveMatchOdd > 1.01 ? (+x.odd / liveMatchOdd - 1) : null);
     const clvClose = x.closeOdd ?? liveMatchOdd;
@@ -5537,7 +5578,7 @@ function answerAI(raw){
   const matchedAgent=agList.find(a=>agRegex[a.id]?.test(q));
   if(matchedAgent){
     const st=matchedAgent.stats||{};
-    const myItems=[...(simData.tickets||[]),...(simData.picks||[])].filter(x=>(x.agentId||(x.legs?'combinadas':'valor'))===matchedAgent.id);
+    const myItems=[...(simData.tickets||[]),...(simData.picks||[])].filter(x=>itemAgentId(x)===matchedAgent.id);
     const pend=myItems.filter(x=>x.status==='PENDING').slice(0,3);
     const pl=+((matchedAgent.bankCurrent||100)-(matchedAgent.bankStart||100)).toFixed(2);
     return`<b>${matchedAgent.icon} ${clean(matchedAgent.name)}</b><div class="m">${clean(matchedAgent.role)}</div>`+
@@ -5720,7 +5761,7 @@ async function askGemini(userText){
   const agSim=getActiveSim();
   const agSummary=getActiveAgents().map(a=>{
     const st=a.stats||{};
-    const pend=[...(agSim.tickets||[]),...(agSim.picks||[])].filter(x=>x.status==='PENDING'&&(x.agentId||(x.legs?'combinadas':'valor'))===a.id).slice(0,2).map(x=>`${x.label||x.title} @${(+x.odd||0).toFixed(2)}`);
+    const pend=[...(agSim.tickets||[]),...(agSim.picks||[])].filter(x=>x.status==='PENDING'&&itemAgentId(x)===a.id).slice(0,2).map(x=>`${x.label||x.title} @${(+x.odd||0).toFixed(2)}`);
     return{nome:a.name,banca:+(a.bankCurrent||100).toFixed(2),pl:+((a.bankCurrent||100)-(a.bankStart||100)).toFixed(2),G:st.greens||0,R:st.reds||0,emJogo:st.pending||0,roi:st.staked?+(st.roi*100).toFixed(1):0,...(st.avgClv!=null?{clv:+(st.avgClv*100).toFixed(2)}:{}),...(pend.length?{pendentes:pend}:{})};
   });
   const classificacoes=getRelevantStandingsForAi(userText,focusIds);
@@ -5743,7 +5784,7 @@ async function askGemini(userText){
 
   const sys=`És o analista quantitativo sénior e treinador de apostas do Prognostik. Responde SEMPRE em português europeu natural, direto, afiado e sem palha.
 REGRAS DE QUALIDADE:
-1. Responde PRIMEIRO e diretamente à pergunta exata do utilizador (se perguntou pela banca, analisa a banca e pendentes; se perguntou pela tabela, dá a classificação real; se perguntou por um jogo ao vivo, dá o placar/marcadores/estatísticas reais; se perguntou por Ouro/Dobradinha/Combinada, usa exatamente o objeto "ouro").
+1. Responde PRIMEIRO e diretamente à pergunta exata do utilizador (se perguntou pela banca, analisa a banca e pendentes; se perguntou pela tabela, dá a classificação real; se perguntou por um jogo ao vivo, dá o placar/marcadores/estatísticas reais; se perguntou por Ouro/Dobradinha/Combinada, usa os dados do Trio de Ouro mas NUNCA cites nomes internos de chaves JSON como "objeto ouro", "dobradinha", "fundScore" ou "trioOuro" — escreve sempre em português natural: "Aposta de Ouro", "Dobradinha de Ouro", "Combinada de Ouro").
 2. Quando analisares um jogo pré-jogo em "jogosFocados", usa esta estrutura curta com markdown limpo:
 ### 📌 Veredito
 ### 📊 Fatores-chave
@@ -5855,7 +5896,7 @@ function resetChat(){
   const modeNote=(canUseProxy()||geminiKey)
     ? `<div class="m" style="margin-top:6px">✨ <b>IA Cloud ativa</b> — cruzo odds, <b>Poisson/xG</b>, lesões, <b>Betclic vs Melhor Casa</b>, <b>Trio de Ouro</b>, classificações, jogos ao vivo e a tua banca.</div>`
     : `<div class="ai-cloud-hint">🔒 <b>Modo Local ativo</b> (sem convite). Respondo já ao Trio de Ouro, Banca, Classificações, Ao Vivo e jogos — para respostas analíticas completas com <b>Gemma 4 26B / Llama 70B</b>, ativa o teu código em <b>⚙️ Definições</b> ou abre o link <code>?convite=...</code>.</div>`;
-  addChatMsg('bot',`Olá! Sou o <b>Consultor IA</b> do Prognostik.<br><br>Pergunta pelo <b>Trio de Ouro</b>, pela <b>tua banca</b>, por <b>classificações</b>, por um <b>jogo</b> (pré-jogo ou ao vivo) ou usa os atalhos abaixo.${modeNote}`);
+  addChatMsg('bot',`Olá! Sou o <b>Consultor IA</b> do Prognostik. <br><br>Pergunta pelo <b>Trio de Ouro</b>, pela <b>tua banca</b>, por <b>classificações</b>, por um <b>jogo</b> (pré-jogo ou ao vivo) ou usa os atalhos abaixo.${modeNote}`);
 }
 chatFab.onclick=()=>openChatWith('');
 $('ai-close').onclick=()=>{chatBox.hidden=true;chatFab.style.display='inline-flex'};

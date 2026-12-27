@@ -799,7 +799,8 @@ export function computeDynamicStake(agent, candidate, bank = 100, isCombo = fals
   const stake = +clamp(rawEur, scale.minEur, scale.maxEur).toFixed(2);
   const pos = (effPct - scale.minPct) / Math.max(0.001, scale.maxPct - scale.minPct);
   const tier = pos >= 0.70 ? 'alta' : pos >= 0.35 ? 'media' : 'moderada';
-  const stakeReason = `Convicção ${tier} (${(effPct * 100).toFixed(1)}% de ${b.toFixed(0)}€ · ${scale.tierLabel} · Fund. ${fs})`;
+  const tierPt = tier === 'media' ? 'média' : tier;
+  const stakeReason = `Convicção ${tierPt} (${(effPct * 100).toFixed(1)}% de ${b.toFixed(0)}€ · ${scale.tierLabel} · Fund. ${fs})`;
   return { stake, stakePctEff: +effPct.toFixed(4), tier, stakeReason, scale };
 }
 
