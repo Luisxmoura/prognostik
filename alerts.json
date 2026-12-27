@@ -1,6 +1,14 @@
 {
-  "updatedAt": 1798340541412,
+  "updatedAt": 1798350387550,
   "alerts": [
+    {
+      "id": "set_sim_basket_1798298943915_tgk0_GREEN",
+      "type": "settled",
+      "at": 1798350387549,
+      "title": "🟢 GREEN (+3.84€) — 🏀 Especialista Basket",
+      "body": "Vencedor Detroit Pistons (Chicago Bulls - Detroit Pistons) · 🏁 106 - 115 · Banca 98.83€",
+      "badge": "🟢 GREEN"
+    },
     {
       "id": "set_sim_basket_1798298943915_kb1r_GREEN",
       "type": "settled",
@@ -191,14 +199,6 @@
       "at": 1798298944054,
       "title": "🚑 Baixa crítica: Portland Trail Blazers",
       "body": "Damian Lillard (20.9 pts · 30 min) — Out para Washington Wizards - Portland Trail Blazers",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_9309de3312832381732f0c61d63dbf50_home_jalen_johnson",
-      "type": "injury",
-      "at": 1798298944054,
-      "title": "🚑 Baixa crítica: Atlanta Hawks",
-      "body": "Jalen Johnson (19.7 pts · 33 min) — Out para Atlanta Hawks - Charlotte Hornets",
       "badge": "🚑 Baixa crítica"
     }
   ]
