@@ -48,6 +48,9 @@ const kelly = (p,o,f,cap) => Math.min(cap,Math.max(0,(p*o-1)/(o-1))*f);
 const median = a => {const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const hit = (a,l,n) => a.slice(-n).filter(v=>v>l).length+'/'+Math.min(n,a.length);
 
+const APP_VERSION = 'v2.9';
+const APP_BUILD_DATE = '27/12/2026';
+
 // ---------- Dados / Estado Global ----------
 const emptyModel = () => ({version:1,settledCount:0,greens:0,reds:0,voids:0,brierSum:0,brierBaseSum:0,slope:1,buckets:{}});
 let serverSim = {bankStart:100,bankCurrent:100,model:emptyModel(),picks:[],tickets:[]};
@@ -4693,6 +4696,23 @@ function status(){
     const used=+q.used||0,rem=q.remaining!=null?+q.remaining:Math.max(0,(+q.limit||500)-used),lim=+q.limit||(used+rem)||500,pct=clamp(rem/lim*100,0,100);
     const cls=pct>50?'':pct>20?'warn':'low';
     $('tok').innerHTML=`⚡ <b>${rem}</b>/${lim} <span class="tok-mini ${cls}"><i style="width:${pct.toFixed(1)}%"></i></span>`;
+  }
+  updateFooterMeta();
+}
+
+function updateFooterMeta(){
+  const vEl=$('ft-ver'), uEl=$('ft-upd');
+  if(vEl) vEl.textContent=`PROGNOSTIK ${APP_VERSION}`;
+  if(uEl){
+    const ts=Math.max(Number(live?.at)||0, Number(serverSim?.updatedAt)||0, Number(agentsState?.updatedAt)||0, Number(combosHistory?.updatedAt)||0);
+    if(ts>0){
+      try{
+        const dt=new Date(ts).toLocaleString('pt-PT',{timeZone:'Europe/Lisbon',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+        uEl.textContent=`🕒 Última atualização: ${dt}`;
+        return;
+      }catch(e){}
+    }
+    uEl.textContent=`🕒 Última atualização: ${APP_BUILD_DATE}`;
   }
 }
 

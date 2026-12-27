@@ -1,10 +1,10 @@
 // Service Worker PWA do Prognostik (0 € · Offline-ready · Dados sempre frescos)
-const CACHE = 'prognostik-static-v34';
+const CACHE = 'prognostik-static-v35';
 const EMOJI_CACHE = 'prognostik-emoji-v2';
 const STATIC_ASSETS = [
   './fonts/DepartureMono-Regular.woff2',
-  './styles.css?v=21',
-  './app.js?v=29',
+  './styles.css?v=22',
+  './app.js?v=30',
   './icon.svg?v=2',
   './icon-192.png?v=2',
   './icon-512.png?v=2',
