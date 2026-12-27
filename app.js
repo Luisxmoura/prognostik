@@ -3157,6 +3157,7 @@ function renderJogos(){
     <button type="button" class="chip ${gByVal?'on':''}" data-a="gval">${gByVal?'💎 Melhor Valor':'🕒 Por Hora'}</button>
     <select id="gCasa" class="search" style="max-width:155px;cursor:pointer" title="Escolher casa de referência das odds">
       <option value="best" ${($('casa')?.value||'best')==='best'?'selected':''}>🏆 Melhor casa</option>
+      <option value="onexbet" ${$('casa')?.value==='onexbet'?'selected':''}>🔵 1xBet</option>
       <option value="betclic_fr" ${$('casa')?.value==='betclic_fr'?'selected':''}>🎯 Betclic</option>
       <option value="pinnacle" ${$('casa')?.value==='pinnacle'?'selected':''}>📊 Pinnacle</option>
       <option value="unibet_fr" ${$('casa')?.value==='unibet_fr'?'selected':''}>🟢 Unibet</option>
@@ -3334,7 +3335,8 @@ function renderGameExpanded(e, oBtn){
   // 3) Comparador de Casas de Apostas (mercado h2h)
   let cmpHtml = '';
   if(raw && Array.isArray(raw.bookmakers) && raw.bookmakers.length >= 2){
-    const prefOrder = ['betclic_fr','pinnacle','unibet_fr','betsson','onexbet','betfair_ex_eu','marathonbet','winamax_fr','williamhill','coolbet'];
+    const selCasa = $('casa')?.value || 'best';
+    const prefOrder = [...new Set([selCasa, 'betclic_fr', 'onexbet', 'pinnacle', 'unibet_fr', 'betsson', 'betfair_ex_eu', 'marathonbet', 'winamax_fr', 'williamhill', 'coolbet'].filter(k => k && k !== 'best'))];
     const h2hBooks = raw.bookmakers
       .map(b=>({k:b.key,t:BKN[b.key]||b.title||b.key,o:b.markets?.find(m=>m.key==='h2h')?.outcomes}))
       .filter(b=>b.o?.length>=2)
@@ -3353,8 +3355,14 @@ function renderGameExpanded(e, oBtn){
         ? `<span class="arb-badge ok">⚖️ Arbitragem (+${((1 - invSum) * 100).toFixed(2)}%)</span>`
         : (invSum <= 1.018 ? `<span class="arb-badge near">⚖️ Quase-arbitragem (margem ${((invSum - 1) * 100).toFixed(1)}%)</span>` : '');
       const colLbl = name => name==='Draw'?'X':(name===home?'1':name===away?'2':name.slice(0,8));
-      const bc = raw.bookmakers.find(b=>b.key==='betclic_fr')?.markets?.find(m=>m.key==='h2h')?.outcomes;
-      const bcStrip = bc?.length ? `<div class="cmp-betclic-strip"><b>🎯 Betclic vs Melhor Casa:</b> ${cols.map((n,ci)=>{
+      const cmpOrder = [...new Set([selCasa !== 'best' ? selCasa : 'betclic_fr', 'onexbet', 'betclic_fr'])];
+      const cmpBook = cmpOrder.map(k => raw.bookmakers.find(b => b.key === k && b.markets?.find(m => m.key === 'h2h')?.outcomes?.length)).find(Boolean);
+      const cmpIcoMap = { onexbet: '🔵', pinnacle: '📊', unibet_fr: '🟢', betclic_fr: '🎯' };
+      const cmpKey = cmpBook?.key || '';
+      const cmpName = BKN[cmpKey] || cmpBook?.title || cmpKey;
+      const cmpIco = cmpIcoMap[cmpKey] || '🎯';
+      const bc = cmpBook?.markets?.find(m=>m.key==='h2h')?.outcomes;
+      const bcStrip = bc?.length ? `<div class="cmp-betclic-strip"><b>${cmpIco} ${clean(cmpName)} vs Melhor Casa:</b> ${cols.map((n,ci)=>{
         const bp = bc.find(x=>x.name===n)?.price, best = allBestByCol[ci];
         if(!bp || !best) return '';
         const diff = (bp - best) / best * 100;
