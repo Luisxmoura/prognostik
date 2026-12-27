@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798350388011,
+  "updatedAt": 1798374207899,
   "days": [
     {
       "date": "2026-12-27",
@@ -298,7 +298,103 @@
             }
           ]
         }
-      ]
+      ],
+      "gold": {
+        "ouro": {
+          "id": "gold_ouro_2026-12-27",
+          "kind": "ouro",
+          "date": "2026-12-27",
+          "key": "2ee851b5ebd78b657ea5a33c4b05dfdc:dnb:away:",
+          "eventId": "2ee851b5ebd78b657ea5a33c4b05dfdc",
+          "sport": "F",
+          "sportKey": "soccer_belgium_first_div",
+          "league": "Belgium First Div",
+          "home": "KV Mechelen",
+          "away": "SV Zulte-Waregem",
+          "commenceTime": "2026-12-27T18:15:00Z",
+          "threeWay": false,
+          "market": "dnb",
+          "side": "away",
+          "line": null,
+          "label": "DNB SV Zulte-Waregem (Empate Anula)",
+          "odd": 1.73,
+          "bookmaker": "Mercado EU (DNB)",
+          "pModel": 0.638,
+          "ev": 0.1037,
+          "fundScore": 92,
+          "consensus": 4,
+          "agents": [
+            "conservador",
+            "valor",
+            "futebol",
+            "combinadas"
+          ],
+          "reasons": [
+            "Forma U5: EDDDD vs EVVED",
+            "Remates à baliza: 2.7 vs 7.7/j",
+            "Defesa (golos sofr./j): 3 vs 2.2"
+          ],
+          "stake": 10,
+          "pnl": 0,
+          "status": "PENDING",
+          "score": null,
+          "settledAt": null
+        },
+        "dobradinha": {
+          "id": "gold_dob_2026-12-27",
+          "kind": "dobradinha",
+          "date": "2026-12-27",
+          "title": "Dobradinha de Ouro (~2×)",
+          "odd": 2.35,
+          "pModel": 0.5218,
+          "ev": 0.2262,
+          "avgFund": 76,
+          "stake": 10,
+          "pnl": 0,
+          "status": "PENDING",
+          "settledAt": null,
+          "legs": [
+            {
+              "key": "66cb0f1b125af7ca4659af3183762b24:h2h:away:",
+              "eventId": "66cb0f1b125af7ca4659af3183762b24",
+              "sport": "F",
+              "sportKey": "soccer_epl",
+              "league": "EPL",
+              "home": "Crystal Palace",
+              "away": "Arsenal",
+              "commenceTime": "2026-12-27T19:00:00Z",
+              "threeWay": true,
+              "market": "h2h",
+              "side": "away",
+              "line": null,
+              "label": "Vencedor Arsenal",
+              "odd": 1.46,
+              "pModel": 0.7521,
+              "status": "PENDING",
+              "score": null
+            },
+            {
+              "key": "fdb2a62776da25e9c6cfea171b08cec0:cards:over:3.5",
+              "eventId": "fdb2a62776da25e9c6cfea171b08cec0",
+              "sport": "F",
+              "sportKey": "soccer_portugal_primeira_liga",
+              "league": "Primeira Liga - Portugal",
+              "home": "FC Porto",
+              "away": "Nacional",
+              "commenceTime": "2026-12-28T20:45:00Z",
+              "threeWay": false,
+              "market": "cards",
+              "side": "over",
+              "line": 3.5,
+              "label": "Mais de 3.5 cartões",
+              "odd": 1.61,
+              "pModel": 0.6938,
+              "status": "PENDING",
+              "score": null
+            }
+          ]
+        }
+      }
     },
     {
       "date": "2026-12-26",

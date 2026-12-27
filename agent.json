@@ -21,10 +21,10 @@
   },
   "strategy": {
     "minProb": 0.34,
-    "minEdge": -0.015,
+    "minEdge": -0.018,
     "minOdd": 1.45,
     "maxOdd": 3.6,
-    "stakePct": 0.1262,
+    "stakePct": 0.1338,
     "picksPerDay": 5,
     "sports": [
       "B",
@@ -376,7 +376,7 @@
   "journal": [
     {
       "date": "2026-12-27",
-      "at": 1798350387548,
+      "at": 1798374207865,
       "settled": 1,
       "greens": 1,
       "reds": 0,
@@ -392,14 +392,14 @@
         "1 resolvidas agora: 1G / 0R (+10.77€)."
       ],
       "changes": [
+        "EV mín. -1.5% → -1.8%",
+        "Stake base 12.6% → 13.4% (🚀 Aceleração)",
         "EV mín. -1.2% → -1.5%",
         "Stake base 11.9% → 12.6% (🚀 Aceleração)",
         "🧠 Gradiente IA: +0 aposta(s) própria(s) e +6 observada(s) (shadow)",
         "EV mín. -0.9% → -1.2%",
         "Stake base 11.2% → 11.9% (🚀 Aceleração)",
-        "EV mín. -0.6% → -0.9%",
-        "Stake base 10.6% → 11.2% (🚀 Aceleração)",
-        "Basquetebol · Handicap/Spread · odds 1.50–2.15: peso 1.00 → 1.04 ↑ (GREEN)"
+        "EV mín. -0.6% → -0.9%"
       ]
     },
     {

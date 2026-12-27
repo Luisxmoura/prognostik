@@ -1,6 +1,30 @@
 {
-  "updatedAt": 1798350387550,
+  "updatedAt": 1798374207945,
   "alerts": [
+    {
+      "id": "gold_new_gold_ouro_2026-12-27",
+      "type": "gold",
+      "at": 1798374207938,
+      "title": "👑 Aposta de Ouro (2026-12-27)",
+      "body": "DNB SV Zulte-Waregem (Empate Anula) (KV Mechelen - SV Zulte-Waregem · Belgium First Div) @1.73 · 🕒 domingo, 27/12, 18:15 · Prob. 63.8% · Fund. 92/100 · 4 agentes · Forma U5: EDDDD vs EVVED",
+      "badge": "👑 Aposta Ouro"
+    },
+    {
+      "id": "gold_new_gold_dob_2026-12-27",
+      "type": "gold",
+      "at": 1798374207938,
+      "title": "⚡ Dobradinha de Ouro @2.35 (2026-12-27)",
+      "body": "• Vencedor Arsenal (Crystal Palace - Arsenal) @1.46 | • Mais de 3.5 cartões (FC Porto - Nacional) @1.61 · Prob. 52.2% · Fund. 76/100",
+      "badge": "⚡ Dobradinha"
+    },
+    {
+      "id": "inj_9309de3312832381732f0c61d63dbf50_home_jalen_johnson",
+      "type": "injury",
+      "at": 1798374207938,
+      "title": "🚑 Baixa crítica: Atlanta Hawks",
+      "body": "Jalen Johnson (19.7 pts · 33 min) — Out para Atlanta Hawks - Charlotte Hornets",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "set_sim_basket_1798298943915_tgk0_GREEN",
       "type": "settled",
@@ -176,30 +200,6 @@
       "title": "🟢 GREEN (+13.80€) — ⚽ Especialista Futebol",
       "body": "Vencedor Bolton Wanderers (Bolton Wanderers - Burnley) · 🏁 2 - 1 · Banca 113.80€",
       "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_valor_1798128222555_qop6_GREEN",
-      "type": "settled",
-      "at": 1798298944054,
-      "title": "🟢 GREEN (+13.80€) — 💎 Caçador de Valor",
-      "body": "Vencedor Bolton Wanderers (Bolton Wanderers - Burnley) · 🏁 2 - 1 · Banca 114.57€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_conservador_1798128222555_9hct_GREEN",
-      "type": "settled",
-      "at": 1798298944054,
-      "title": "🟢 GREEN (+4.60€) — 🛡️ O Conservador",
-      "body": "Dupla Hipótese Bolton Wanderers ou Empate (1X) (Bolton Wanderers - Burnley) · 🏁 2 - 1 · Banca 96.19€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "inj_de67d90d643a0a3e7b6c41da95a1a0a5_away_damian_lillard",
-      "type": "injury",
-      "at": 1798298944054,
-      "title": "🚑 Baixa crítica: Portland Trail Blazers",
-      "body": "Damian Lillard (20.9 pts · 30 min) — Out para Washington Wizards - Portland Trail Blazers",
-      "badge": "🚑 Baixa crítica"
     }
   ]
 }
