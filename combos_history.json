@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798386624307,
+  "updatedAt": 1798397603584,
   "days": [
     {
       "date": "2026-12-27",
@@ -405,9 +405,9 @@
           "avgFund": 72,
           "stake": 2,
           "potentialReturn": 174.12,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -2,
+          "status": "RED",
+          "settledAt": 1798397600577,
           "legs": [
             {
               "key": "5b74cd66d034e40568553b0e702b69f1:h2h:away:",
@@ -426,8 +426,8 @@
               "odd": 3.56,
               "pModel": 0.4223,
               "fundScore": 83,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "2 - 0"
             },
             {
               "key": "2ee851b5ebd78b657ea5a33c4b05dfdc:h2h:away:",

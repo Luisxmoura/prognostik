@@ -1,6 +1,94 @@
 {
-  "updatedAt": 1798386624328,
+  "updatedAt": 1798397603597,
   "alerts": [
+    {
+      "id": "gold_set_gold_euro_2026-12-27_RED",
+      "type": "gold_settled",
+      "at": 1798397603594,
+      "title": "🔴 Euromilhões Prognostik: RED (2026-12-27)",
+      "body": "@87.06 · 🔴 Vencedor Nottingham Forest (Manchester United - Nottingham Forest · 🏁 2 - 0) | ⏳ Vencedor SV Zulte-Waregem (KV Mechelen - SV Zulte-Waregem) | ⏳ Mais de 4.5 cartões (FC Porto - Nacional) | ⏳ Mais de 4.5 cartões (Gent - Royal Antwerp) | ⏳ Menos de 2.5 golos (Gil Vicente - Arouca)",
+      "badge": "🔴 Euromilhões RED"
+    },
+    {
+      "id": "batch_basket_2026-12-27_sim_basket_1798397600587_5ops",
+      "type": "conviction",
+      "at": 1798397603594,
+      "title": "🏀 Especialista Basket — Previsões de Hoje (3 · por convicção & confiança)",
+      "body": "• Miami Heat -9.5 (Miami Heat - Charlotte Hornets · Hoje 23:10) @1.95 · Stake 9.50€ · 🔥 Alta · Conf. 92%\n• Cleveland Cavaliers -11.5 (Cleveland Cavaliers - Washington Wizards · Hoje 23:10) @2.00 · Stake 9.50€ · 🔥 Alta · Conf. 92%\n• Menos de 221.5 pontos (San Antonio Spurs - Atlanta Hawks · Amanhã 00:10) @1.94 · Stake 9.50€ · 🔥 Alta · Conf. 71%",
+      "badge": "🔥 Alta convicção"
+    },
+    {
+      "id": "set_sim_futebol_1798374877589_fk72_RED",
+      "type": "settled",
+      "at": 1798397603594,
+      "title": "🔴 RED (-16.00€) — ⚽ Especialista Futebol",
+      "body": "Ambas Marcam: Sim (BTTS) (Genk - Lommel SK) · 🏁 0 - 1 · Banca 124.18€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_valor_1798374877589_38uo_RED",
+      "type": "settled",
+      "at": 1798397603594,
+      "title": "🔴 RED (-19.50€) — 💎 Caçador de Valor",
+      "body": "Ambas Marcam: Sim (BTTS) (Genk - Lommel SK) · 🏁 0 - 1 · Banca 116.72€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_conservador_1798374877589_428v_GREEN",
+      "type": "settled",
+      "at": 1798397603594,
+      "title": "🟢 GREEN (+2.52€) — 🛡️ O Conservador",
+      "body": "Dupla Hipótese Santa Clara ou Empate (1X) (Santa Clara - CF Estrela) · 🏁 4 - 0 · Banca 88.18€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_conservador_1798306223277_zaml_RED",
+      "type": "settled",
+      "at": 1798397603594,
+      "title": "🔴 RED (-9.50€) — 🛡️ O Conservador",
+      "body": "Mais de 8.5 cantos (Coventry City - Chelsea) · 🏁 6 cantos (5-1) · 1 - 3 · Banca 88.18€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_futebol_1798215113032_q30b_RED",
+      "type": "settled",
+      "at": 1798397603594,
+      "title": "🔴 RED (-16.00€) — ⚽ Especialista Futebol",
+      "body": "DNB Nottingham Forest (Empate Anula) (Manchester United - Nottingham Forest) · 🏁 2 - 0 · Banca 124.18€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_valor_1798215113032_etn1_RED",
+      "type": "settled",
+      "at": 1798397603594,
+      "title": "🔴 RED (-19.50€) — 💎 Caçador de Valor",
+      "body": "DNB Nottingham Forest (Empate Anula) (Manchester United - Nottingham Forest) · 🏁 2 - 0 · Banca 116.72€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_tk_combinadas_1798298943915_2_RED",
+      "type": "settled",
+      "at": 1798397603594,
+      "title": "🔴 RED (-4.00€) — 🎯 Estrategista Combinadas",
+      "body": "Tripla Estrategista Combinadas · Banca 87.46€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "inj_6096ed1bf26268622d4bc6f3da0f0c7d_away_naz_reid",
+      "type": "injury",
+      "at": 1798397603594,
+      "title": "🚑 Baixa crítica: Charlotte Hornets",
+      "body": "Naz Reid (17.7 pts · 33 min) — Out para Miami Heat - Charlotte Hornets",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_c5c7e995033853dc33d3f59eec77f0d5_away_kyshawn_george",
+      "type": "injury",
+      "at": 1798397603594,
+      "title": "🚑 Baixa crítica: Washington Wizards",
+      "body": "Kyshawn George (17.6 pts · 34 min) — Out para Cleveland Cavaliers - Washington Wizards",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "set_sim_basket_1798298943915_4dx9_GREEN",
       "type": "settled",
@@ -112,94 +200,6 @@
       "title": "💎 Caçador de Valor — Previsões Pré-Jogo (5 · boletim médico verificado)",
       "body": "• DNB Lincoln City (Empate Anula) (Burnley - Lincoln City · 🕒 terça, 29/12, 19:45) @2.67 · Stake 19.50€ · Fund. 92/100 · Remates à baliza: 3.7 vs 4.7/j\n• Vencedor West Ham United (Southampton - West Ham United · 🕒 terça, 29/12, 20:15) @2.60 · Stake 19.50€ · Fund. 91/100 · Forma U5: VDEDV vs VVDEV\n• Dupla Hipótese Empate ou Bolton Wanderers (X2) (Middlesbrough - Bolton Wanderers · 🕒 terça, 29/12, 19:45) @3.60 · Stake 19.50€ · Fund. 53/100 · Remates à baliza: 5.7 vs 4.3/j\n• Ambas Marcam: Sim (BTTS) (Genk - Lommel SK · 🕒 domingo, 27/12, 15:00) @2.65 · Stake 19.50€ · Fund. 60/100 · ⚽ BTTS U5: 60% vs 80% · 3.4 g/j\n• Menos de 8.5 cantos (Wrexham AFC - Blackburn Rovers · 🕒 terça, 29/12, 18:00) @2.77 · Stake 19.50€ · Fund. 50/100 · 🚩 Cantos U3: Casa 5 + Fora 5 (est. 8.7 vs 8.5)",
       "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "batch_futebol_2026-12-27_sim_futebol_1798374877589_cvq6",
-      "type": "conviction",
-      "at": 1798374885458,
-      "title": "⚽ Especialista Futebol — Previsões Pré-Jogo (5 · boletim médico verificado)",
-      "body": "• DNB Lincoln City (Empate Anula) (Burnley - Lincoln City · 🕒 terça, 29/12, 19:45) @2.67 · Stake 16.00€ · Fund. 92/100 · Remates à baliza: 3.7 vs 4.7/j\n• Vencedor West Ham United (Southampton - West Ham United · 🕒 terça, 29/12, 20:15) @2.60 · Stake 16.00€ · Fund. 92/100 · Forma U5: VDEDV vs VVDEV\n• Vencedor Stoke City (Bristol City - Stoke City · 🕒 terça, 29/12, 19:45) @2.50 · Stake 16.00€ · Fund. 84/100 · Forma U5: DDDDD vs EVDVD\n• Ambas Marcam: Sim (BTTS) (Genk - Lommel SK · 🕒 domingo, 27/12, 15:00) @2.65 · Stake 16.00€ · Fund. 62/100 · ⚽ BTTS U5: 60% vs 80% · 3.4 g/j\n• Mais de 4.5 cartões (Gent - Royal Antwerp · 🕒 domingo, 27/12, 17:30) @2.42 · Stake 16.00€ · Fund. 64/100 · 🟨 Cartões U3: Casa 3 + Fora 4.3 (est. 6.3 vs 4.5)",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_tk_combinadas_1798374877589_1",
-      "type": "conviction",
-      "at": 1798374885458,
-      "title": "🎯 Estrategista Combinadas: Dupla Estrategista Combinadas",
-      "body": "2 jogos @2.29 · Stake 4.50€ · Fund. 92/100",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "inj_de67d90d643a0a3e7b6c41da95a1a0a5_away_damian_lillard",
-      "type": "injury",
-      "at": 1798374885458,
-      "title": "🚑 Baixa crítica: Portland Trail Blazers",
-      "body": "Damian Lillard (20.9 pts · 30 min) — Out para Washington Wizards - Portland Trail Blazers",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "gold_new_gold_ouro_2026-12-27",
-      "type": "gold",
-      "at": 1798374207938,
-      "title": "👑 Aposta de Ouro (2026-12-27)",
-      "body": "DNB SV Zulte-Waregem (Empate Anula) (KV Mechelen - SV Zulte-Waregem · Belgium First Div) @1.73 · 🕒 domingo, 27/12, 18:15 · Prob. 63.8% · Fund. 92/100 · 4 agentes · Forma U5: EDDDD vs EVVED",
-      "badge": "👑 Aposta Ouro"
-    },
-    {
-      "id": "gold_new_gold_dob_2026-12-27",
-      "type": "gold",
-      "at": 1798374207938,
-      "title": "⚡ Dobradinha de Ouro @2.35 (2026-12-27)",
-      "body": "• Vencedor Arsenal (Crystal Palace - Arsenal) @1.46 | • Mais de 3.5 cartões (FC Porto - Nacional) @1.61 · Prob. 52.2% · Fund. 76/100",
-      "badge": "⚡ Dobradinha"
-    },
-    {
-      "id": "inj_9309de3312832381732f0c61d63dbf50_home_jalen_johnson",
-      "type": "injury",
-      "at": 1798374207938,
-      "title": "🚑 Baixa crítica: Atlanta Hawks",
-      "body": "Jalen Johnson (19.7 pts · 33 min) — Out para Atlanta Hawks - Charlotte Hornets",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "set_sim_basket_1798298943915_tgk0_GREEN",
-      "type": "settled",
-      "at": 1798350387549,
-      "title": "🟢 GREEN (+3.84€) — 🏀 Especialista Basket",
-      "body": "Vencedor Detroit Pistons (Chicago Bulls - Detroit Pistons) · 🏁 106 - 115 · Banca 98.83€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_basket_1798298943915_kb1r_GREEN",
-      "type": "settled",
-      "at": 1798340541411,
-      "title": "🟢 GREEN (+6.11€) — 🏀 Especialista Basket",
-      "body": "Indiana Pacers -2.5 (Utah Jazz - Indiana Pacers) · 🏁 114 - 118 · Banca 94.99€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_valor_1798298943915_x313_GREEN",
-      "type": "settled",
-      "at": 1798340541411,
-      "title": "🟢 GREEN (+10.77€) — 💎 Caçador de Valor",
-      "body": "Indiana Pacers -2.5 (Utah Jazz - Indiana Pacers) · 🏁 114 - 118 · Banca 139.22€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_futebol_1798298943915_e9ag_GREEN",
-      "type": "settled",
-      "at": 1798328441548,
-      "title": "🟢 GREEN (+12.29€) — ⚽ Especialista Futebol",
-      "body": "Vencedor Manchester City (Newcastle United - Manchester City) · 🏁 1 - 2 · Banca 133.31€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_valor_1798298943915_ui1d_GREEN",
-      "type": "settled",
-      "at": 1798328441548,
-      "title": "🟢 GREEN (+12.38€) — 💎 Caçador de Valor",
-      "body": "Vencedor Manchester City (Newcastle United - Manchester City) · 🏁 1 - 2 · Banca 128.45€",
-      "badge": "🟢 GREEN"
     }
   ]
 }
