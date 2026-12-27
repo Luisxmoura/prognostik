@@ -614,7 +614,7 @@ test('ouro & dobradinha diários: seleção hoje/amanhã e alertas Telegram (nov
 });
 
 test('lançamento JIT pré-jogo por agente: espera pela janela ≤3h, cooldown 16h e alertas agrupados', () => {
-  const t0 = Date.parse('2026-12-27T12:00:00Z');
+  const t0 = Date.now() + 2 * 36e5;
   const fStart = new Date(t0 + 2 * 36e5).toISOString();  // futebol daqui a 2h (dentro da janela)
   const bStart = new Date(t0 + 11 * 36e5).toISOString(); // basket daqui a 11h (fora da janela)
   const events = [

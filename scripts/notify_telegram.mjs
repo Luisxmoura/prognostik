@@ -1,5 +1,8 @@
 // Alertas automáticos do Prognostik (Telegram + feed local alerts.json, 0 €).
 // Nunca imprime tokens ou chat IDs em logs.
+import { createHash } from 'node:crypto';
+
+const DEFAULT_BROADCAST_URL = 'https://prognostik-gemini-proxy.nuvio-iptv-worker.workers.dev/telegram-broadcast';
 
 const esc = (s) =>
   String(s ?? '')
@@ -293,26 +296,61 @@ export async function sendTelegramAlert(text, env = process.env) {
     return { sent: false, reason: 'missing_secrets' };
   }
   const redact = (msg) => String(msg ?? '').replaceAll(token, '[REDACTED]');
-  try {
-    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: text.slice(0, 3900),
-        parse_mode: 'HTML',
-        disable_web_page_preview: true,
-      }),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) {
-      console.warn(`[TELEGRAM] Falha HTTP ${res.status} ao enviar alerta.`);
-      return { sent: false, reason: `http_${res.status}` };
+  const bodyText = text.slice(0, 3900);
+
+  // 1) Tenta broadcast via Worker (envia para o privado + todos os grupos ativados com /ativargrupo)
+  const bUrl = String(env?.TELEGRAM_BROADCAST_URL || DEFAULT_BROADCAST_URL).trim();
+  if (bUrl) {
+    try {
+      const authHash = createHash('sha256').update(token).digest('hex');
+      const bRes = await fetch(bUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Bot-Auth': authHash,
+        },
+        body: JSON.stringify({ text: bodyText }),
+        signal: AbortSignal.timeout(9000),
+      });
+      if (bRes.ok) {
+        const data = await bRes.json().catch(() => null);
+        if (data?.sent > 0) {
+          console.log(`[TELEGRAM] Alerta enviado com sucesso (${data.sent}/${data.targets} chats).`);
+          return { sent: true, targets: data.targets, via: 'worker' };
+        }
+      } else {
+        console.warn(`[TELEGRAM] Broadcast Worker HTTP ${bRes.status}; a usar envio direto.`);
+      }
+    } catch (err) {
+      console.warn(`[TELEGRAM] Falha no broadcast Worker (${redact(err?.message || err)}); a usar envio direto.`);
     }
-    console.log('[TELEGRAM] Alerta enviado com sucesso.');
-    return { sent: true };
-  } catch (err) {
-    console.warn(`[TELEGRAM] Erro ao enviar alerta: ${redact(err?.message || err)}`);
-    return { sent: false, reason: 'network_error' };
   }
+
+  // 2) Fallback direto via Bot API (suporta múltiplos IDs separados por vírgula)
+  const ids = chatId.split(/[,;\s]+/).map((s) => s.trim()).filter(Boolean);
+  let sentCount = 0;
+  for (const tid of ids) {
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: tid,
+          text: bodyText,
+          parse_mode: 'HTML',
+          disable_web_page_preview: true,
+        }),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (res.ok) sentCount++;
+      else console.warn(`[TELEGRAM] Falha HTTP ${res.status} ao enviar alerta.`);
+    } catch (err) {
+      console.warn(`[TELEGRAM] Erro ao enviar alerta: ${redact(err?.message || err)}`);
+    }
+  }
+  if (sentCount > 0) {
+    console.log(`[TELEGRAM] Alerta enviado com sucesso (${sentCount}/${ids.length} direto).`);
+    return { sent: true, targets: ids.length, via: 'direct' };
+  }
+  return { sent: false, reason: 'send_failed' };
 }

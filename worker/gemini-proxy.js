@@ -199,6 +199,84 @@ async function replyTg(chatId, html, token) {
   return res.ok;
 }
 
+const TG_GROUPS_KEY = 'tg_groups_v1';
+
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(str ?? '')));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function getOwnerChatIds(env) {
+  return String(env?.TELEGRAM_CHAT_ID || '')
+    .split(/[,;\s]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+async function loadTgGroups(env) {
+  if (!env?.SYNC_KV) return [];
+  try {
+    const raw = await env.SYNC_KV.get(TG_GROUPS_KEY, { type: 'json' });
+    return Array.isArray(raw) ? raw.filter((g) => g && g.id) : [];
+  } catch {
+    return [];
+  }
+}
+
+async function saveTgGroups(env, list) {
+  if (!env?.SYNC_KV) return false;
+  const clean = list
+    .filter((g) => g && g.id)
+    .slice(0, 20)
+    .map((g) => ({
+      id: String(g.id),
+      title: String(g.title || 'Grupo').slice(0, 80),
+      addedAt: Number(g.addedAt) || Date.now(),
+    }));
+  await env.SYNC_KV.put(TG_GROUPS_KEY, JSON.stringify(clean));
+  return true;
+}
+
+async function handleTelegramBroadcast(request, env) {
+  const token = String(env?.TELEGRAM_BOT_TOKEN || '').trim();
+  if (!token) return json({ error: 'TELEGRAM_BOT_TOKEN não configurado.' }, 503, '');
+
+  const expectedAuth = await sha256Hex(token);
+  const provided = (request.headers.get('X-Bot-Auth') || '').trim().toLowerCase();
+  if (!provided || !safeEqual(provided, expectedAuth)) {
+    return json({ error: 'Não autorizado.' }, 401, '');
+  }
+
+  let payload;
+  try {
+    payload = await request.json();
+  } catch {
+    return json({ error: 'JSON inválido.' }, 400, '');
+  }
+  const msgList = Array.isArray(payload?.messages)
+    ? payload.messages.map((m) => String(m || '').trim()).filter(Boolean).slice(0, 10)
+    : (payload?.text ? [String(payload.text).trim()] : []);
+  if (!msgList.length) return json({ ok: true, targets: 0, sent: 0, failed: 0 }, 200, '');
+
+  const groups = await loadTgGroups(env);
+  const targets = [...new Set([...getOwnerChatIds(env), ...groups.map((g) => String(g.id))])];
+  let sent = 0;
+  let failed = 0;
+  for (const tid of targets) {
+    for (let i = 0; i < msgList.length; i++) {
+      try {
+        const ok = await replyTg(tid, msgList[i], token);
+        if (ok) sent++;
+        else failed++;
+      } catch {
+        failed++;
+      }
+      if (i < msgList.length - 1) await new Promise((r) => setTimeout(r, 150));
+    }
+  }
+  return json({ ok: true, targets: targets.length, sent, failed }, 200, '');
+}
+
 async function handleTelegramUpdate(request, env) {
   const token = String(env?.TELEGRAM_BOT_TOKEN || '').trim();
   if (!token) return json({ error: 'TELEGRAM_BOT_TOKEN não configurado no Worker.' }, 503, '');
@@ -219,16 +297,100 @@ async function handleTelegramUpdate(request, env) {
   }
   const msg = update?.message || update?.edited_message;
   const chatId = String(msg?.chat?.id || '').trim();
+  const fromId = String(msg?.from?.id || '').trim();
+  const chatType = String(msg?.chat?.type || 'private');
+  const isGroup = chatType === 'group' || chatType === 'supergroup';
   const rawText = String(msg?.text || '').trim();
   if (!chatId || !rawText) return json({ ok: true }, 200, '');
 
-  const allowedChat = String(env?.TELEGRAM_CHAT_ID || '').trim();
-  if (allowedChat && !safeEqual(chatId, allowedChat)) {
-    await replyTg(chatId, '🔒 Este bot é privado do proprietário do Prognostik.', token);
+  const ownerIds = getOwnerChatIds(env);
+  const isOwner = ownerIds.length === 0 || ownerIds.some((id) => safeEqual(fromId, id) || (!isGroup && safeEqual(chatId, id)));
+  const cmd = rawText.split(/\s+/)[0].toLowerCase().replace(/@[a-z0-9_]+$/i, '');
+
+  // Comandos de gestão de grupos (apenas proprietário)
+  if (cmd === '/ativargrupo') {
+    if (!isOwner) {
+      await replyTg(chatId, '🔒 Apenas o proprietário do Prognostik pode ativar grupos.', token);
+      return json({ ok: true }, 200, '');
+    }
+    if (!isGroup) {
+      await replyTg(chatId, 'ℹ️ Adiciona o <b>@PrognostikBot</b> ao teu grupo e escreve <code>/ativargrupo</code> lá dentro!', token);
+      return json({ ok: true }, 200, '');
+    }
+    const groups = await loadTgGroups(env);
+    const title = String(msg?.chat?.title || 'Grupo').slice(0, 80);
+    const next = [...groups.filter((g) => !safeEqual(String(g.id), chatId)), { id: chatId, title, addedAt: Date.now() }];
+    const saved = await saveTgGroups(env, next);
+    if (!saved) {
+      await replyTg(chatId, '⚠️ Armazenamento KV indisponível neste momento.', token);
+      return json({ ok: true }, 200, '');
+    }
+    await replyTg(
+      chatId,
+      [
+        `✅ <b>Grupo ativado: ${escTg(title)}</b>`,
+        '',
+        'Este grupo passa a receber automaticamente:',
+        '• 👑 Aposta de Ouro &amp; ⚡ Dobradinha',
+        '• 🩺 Previsões pré-jogo de cada agente',
+        '• 🟢 GREEN / 🔴 RED assim que terminam',
+        '',
+        'Comandos: /ouro · /hoje · /jogo · /agentes · /aovivo · /combinadas',
+        '💬 Para perguntar à IA no grupo, escreve <code>@PrognostikBot &lt;pergunta&gt;</code> ou responde a uma mensagem do bot.',
+      ].join('\n'),
+      token
+    );
     return json({ ok: true }, 200, '');
   }
 
-  const cmd = rawText.split(/\s+/)[0].toLowerCase().replace(/@[a-z0-9_]+$/i, '');
+  if (cmd === '/desativargrupo') {
+    if (!isOwner) {
+      await replyTg(chatId, '🔒 Apenas o proprietário do Prognostik pode gerir grupos.', token);
+      return json({ ok: true }, 200, '');
+    }
+    if (!isGroup) {
+      await replyTg(chatId, 'ℹ️ Usa <code>/desativargrupo</code> dentro do grupo que queres desligar.', token);
+      return json({ ok: true }, 200, '');
+    }
+    const groups = await loadTgGroups(env);
+    const next = groups.filter((g) => !safeEqual(String(g.id), chatId));
+    await saveTgGroups(env, next);
+    await replyTg(chatId, '🔕 <b>Grupo desativado.</b> Este grupo deixou de receber alertas automáticos.', token);
+    return json({ ok: true }, 200, '');
+  }
+
+  if (cmd === '/grupos') {
+    if (!isOwner) {
+      await replyTg(chatId, '🔒 Apenas o proprietário do Prognostik pode ver os grupos ativos.', token);
+      return json({ ok: true }, 200, '');
+    }
+    const groups = await loadTgGroups(env);
+    const txt = groups.length
+      ? `👥 <b>Grupos ativos (${groups.length})</b>\n\n${groups.map((g) => `• <b>${escTg(g.title)}</b> (<code>${escTg(g.id)}</code>)`).join('\n')}`
+      : '👥 Ainda não há grupos ativos. Adiciona o bot a um grupo e escreve <code>/ativargrupo</code> lá dentro.';
+    await replyTg(chatId, txt, token);
+    return json({ ok: true }, 200, '');
+  }
+
+  const groups = isGroup ? await loadTgGroups(env) : [];
+  const isAllowedGroup = isGroup && groups.some((g) => safeEqual(String(g.id), chatId));
+  const isAllowedChat = (!isGroup && isOwner) || isAllowedGroup || (isGroup && ownerIds.some((id) => safeEqual(chatId, id)));
+  if (!isAllowedChat) {
+    if (!isGroup || rawText.startsWith('/')) {
+      await replyTg(chatId, '🔒 Este bot é privado do proprietário do Prognostik.', token);
+    }
+    return json({ ok: true }, 200, '');
+  }
+
+  // Em grupos, só responde a comandos, menções @PrognostikBot ou respostas a mensagens do bot
+  if (isGroup) {
+    const isMention = /@prognostikbot\b/i.test(rawText);
+    const isReplyToBot = msg?.reply_to_message?.from?.is_bot === true;
+    if (!rawText.startsWith('/') && !isMention && !isReplyToBot) {
+      return json({ ok: true }, 200, '');
+    }
+  }
+  const cleanText = rawText.replace(/@prognostikbot\b/gi, '').trim() || rawText;
 
   try {
     if (cmd === '/start' || cmd === '/ajuda' || cmd === '/help') {
@@ -236,14 +398,17 @@ async function handleTelegramUpdate(request, env) {
         '🤖 <b>Prognostik Bot — Comandos</b>',
         '',
         '/hoje — Jogos das próximas 24h e picks dos agentes',
-        '/ouro — Aposta Ouro, Dobradinha (~2x) e Combinada de Ouro',
-        '/jogo <equipa> — Ficha rápida (odds, 11, lesões e H2H)',
+        '/ouro — Aposta Ouro, Dobradinha (~2x) e histórico',
+        '/jogo &lt;equipa&gt; — Ficha rápida (odds, 11, lesões e H2H)',
         '/agentes — Banca combinada, ranking, ROI e CLV',
         '/combinadas — As 5 combinadas guardadas mais recentes',
         '/aovivo — Jogos a decorrer agora (ESPN + EuroLeague)',
         '/alertas — Últimos alertas (convicção, fechos, baixas)',
+        ...(isOwner ? ['', '<b>Gestão de grupos (admin):</b>', '/ativargrupo · /desativargrupo · /grupos'] : []),
         '',
-        '💬 Ou escreve qualquer pergunta livre (ex.: <i>"analisa Arsenal"</i>, <i>"lesões Hawks"</i>, <i>"melhor aposta hoje"</i>) para falar com a IA!',
+        isGroup
+          ? '💬 Para perguntar à IA neste grupo, escreve <code>@PrognostikBot &lt;pergunta&gt;</code> ou responde a uma mensagem do bot.'
+          : '💬 Ou escreve qualquer pergunta livre (ex.: <i>"analisa Arsenal"</i>, <i>"lesões Hawks"</i>, <i>"melhor aposta hoje"</i>) para falar com a IA!',
       ].join('\n');
       await replyTg(chatId, help, token);
       return json({ ok: true }, 200, '');
@@ -566,7 +731,7 @@ async function handleTelegramUpdate(request, env) {
       fetchSiteJson('agents.json'),
       fetchSiteJson('sim.json'),
     ]);
-    const qNorm = normTg(rawText);
+    const qNorm = normTg(cleanText);
     const qTokens = qNorm.split(' ').filter((w) => w.length >= 4);
     const allEvs = odds?.events || [];
     const matched = allEvs
@@ -597,7 +762,7 @@ async function handleTelegramUpdate(request, env) {
       .map((p) => ({ ag: p.agentId, jogo: `${p.home} - ${p.away}`, pick: p.label, odd: p.odd, stake: p.stake, fund: p.fundScore }));
 
     const sys = `És o Bot Telegram do Prognostik. Responde sempre em português europeu, conciso (máx. 12 linhas), direto e usando APENAS os dados reais fornecidos. Não recomendes underdogs extremos (@8+). Menciona estatísticas reais (remates à baliza, FG%/3P%, defesa, baixas críticas, H2H, descanso/B2B) se existirem.\nDados: ${JSON.stringify({ jogosRelevantes: matched, agentes: agSummary, picksPendentes: pendPicks })}`;
-    const contents = [{ role: 'user', parts: [{ text: rawText }] }];
+    const contents = [{ role: 'user', parts: [{ text: cleanText }] }];
     const aiRes = env?.GEMINI_API_KEY
       ? await runGemini(sys, contents, env.GEMINI_API_KEY)
       : await runWorkersAI(sys, contents, env.AI);
@@ -682,6 +847,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/telegram' && request.method === 'POST') {
       return handleTelegramUpdate(request, env);
+    }
+    if (url.pathname === '/telegram-broadcast' && request.method === 'POST') {
+      return handleTelegramBroadcast(request, env);
     }
 
     const origin = request.headers.get('Origin') || '';
