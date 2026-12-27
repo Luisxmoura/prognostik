@@ -22,11 +22,98 @@ export function buildAlertMessages({
   agentsState = { agents: [] },
   contextMatches = {},
   events = [],
+  goldNew = null,
+  goldSettled = [],
   now = Date.now(),
 }) {
   const alerts = [];
   const lines = [];
   const agById = new Map((agentsState?.agents || []).map((a) => [a.id, a]));
+  const fmtDt = (iso) => {
+    try {
+      return new Date(iso).toLocaleString('pt-PT', {
+        weekday: 'short',
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'Europe/Lisbon',
+      });
+    } catch {
+      return '';
+    }
+  };
+
+  // 0) Aposta de Ouro & Dobradinha de Ouro do dia (novas)
+  if (goldNew?.ouro) {
+    const o = goldNew.ouro;
+    const dt = o.commenceTime ? fmtDt(o.commenceTime) : '';
+    const title = `👑 Aposta de Ouro (${o.date || ''})`;
+    const body = `${o.label} (${o.home} - ${o.away}${o.league ? ` · ${o.league}` : ''}) @${Number(o.odd).toFixed(2)}${dt ? ` · 🕒 ${dt}` : ''} · Prob. ${(Number(o.pModel || 0) * 100).toFixed(1)}% · Fund. ${o.fundScore ?? '—'}/100${o.consensus ? ` · ${o.consensus} agentes` : ''}${o.reasons?.[0] ? ` · ${o.reasons[0]}` : ''}`;
+    alerts.push({
+      id: `gold_new_${o.id}`,
+      type: 'gold',
+      at: now,
+      title,
+      body,
+      badge: '👑 Aposta Ouro',
+    });
+    lines.push(`<b>${esc(title)}</b>\n${esc(body)}`);
+  }
+  if (goldNew?.dobradinha) {
+    const d = goldNew.dobradinha;
+    const legsJoined = (d.legs || [])
+      .map((l) => `• ${l.label} (${l.home} - ${l.away}) @${Number(l.odd).toFixed(2)}`)
+      .join(' | ');
+    const title = `⚡ Dobradinha de Ouro @${Number(d.odd).toFixed(2)} (${d.date || ''})`;
+    const body = `${legsJoined} · Prob. ${(Number(d.pModel || 0) * 100).toFixed(1)}% · Fund. ${d.avgFund ?? '—'}/100`;
+    alerts.push({
+      id: `gold_new_${d.id}`,
+      type: 'gold',
+      at: now,
+      title,
+      body,
+      badge: '⚡ Dobradinha',
+    });
+    lines.push(`<b>${esc(title)}</b>\n${esc(body)}`);
+  }
+
+  // 0b) Resultados da Aposta de Ouro & Dobradinha de Ouro (GREEN / RED / VOID)
+  for (const x of (goldSettled || [])) {
+    const ic = x.status === 'GREEN' ? '🟢' : x.status === 'RED' ? '🔴' : '⚪';
+    const isDob = x.kind === 'dobradinha' || Array.isArray(x.legs);
+    if (isDob) {
+      const legSummary = (x.legs || [])
+        .map((l) => {
+          const lic = l.status === 'GREEN' ? '🟢' : l.status === 'RED' ? '🔴' : l.status === 'VOID' ? '⚪' : '⏳';
+          return `${lic} ${l.label} (${l.home} - ${l.away}${l.score ? ` · 🏁 ${l.score}` : ''})`;
+        })
+        .join(' | ');
+      const title = `${ic} Dobradinha de Ouro: ${x.status} (${x.date || ''})`;
+      const body = `@${Number(x.odd).toFixed(2)} · ${legSummary}`;
+      alerts.push({
+        id: `gold_set_${x.id}_${x.status}`,
+        type: 'gold_settled',
+        at: now,
+        title,
+        body,
+        badge: `${ic} Dobradinha ${x.status}`,
+      });
+      lines.push(`<b>${esc(title)}</b>\n${esc(body)}`);
+    } else {
+      const title = `${ic} Aposta de Ouro: ${x.status} (${x.date || ''})`;
+      const body = `${x.label} (${x.home} - ${x.away}) @${Number(x.odd).toFixed(2)}${x.score ? ` · 🏁 ${x.score}` : ''}`;
+      alerts.push({
+        id: `gold_set_${x.id}_${x.status}`,
+        type: 'gold_settled',
+        at: now,
+        title,
+        body,
+        badge: `${ic} Ouro ${x.status}`,
+      });
+      lines.push(`<b>${esc(title)}</b>\n${esc(body)}`);
+    }
+  }
 
   // 1) Apostas de Alta Convicção (novas)
   const highConv = [];

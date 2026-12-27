@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gradeOutcome as g, namesMatch as n, buildDailyFiveCombos, pruneCombosHistory, updateAgentClosingLines, extractCandidateLegs, sgTeamMatch, sortLastFiveNewest, normalizeMatchScore, classifySoccerInjury, summarizeInjuryImpact, computeSeasonSplitsFromSchedule, extractStandingsEntries, ESPN_MAP } from './fetch_odds.mjs';
+import { gradeOutcome as g, namesMatch as n, buildDailyFiveCombos, buildDailyGoldPicks, pruneCombosHistory, updateAgentClosingLines, extractCandidateLegs, sgTeamMatch, sortLastFiveNewest, normalizeMatchScore, classifySoccerInjury, summarizeInjuryImpact, computeSeasonSplitsFromSchedule, extractStandingsEntries, ESPN_MAP } from './fetch_odds.mjs';
 import { createEmptyAgentsState, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeBankrollScale, computeDynamicStake, computeAgentMerit } from './agents.mjs';
 import { buildAlertMessages, sendTelegramAlert } from './notify_telegram.mjs';
 
@@ -572,4 +572,43 @@ test('escala proporcional à banca: tiers, stakes sem teto de 10€, volume de v
   // Acentuação correta em stakeReason ("Convicção média", nunca "Convicção media")
   const medStake = computeDynamicStake({ ...val, bankCurrent: 100 }, { ev: 0.02, fundScore: 55, _w: 1 }, 100, false);
   assert.ok(!/Convicção media\b/.test(medStake.stakeReason), `sem acento em: ${medStake.stakeReason}`);
+});
+
+test('ouro & dobradinha diários: seleção hoje/amanhã e alertas Telegram (nova + GREEN/RED)', () => {
+  const now = Date.parse('2026-12-27T12:00:00Z');
+  const soon = new Date(now + 4 * 36e5).toISOString();
+  const tomorrow = new Date(now + 26 * 36e5).toISOString();
+  const tooFar = new Date(now + 72 * 36e5).toISOString();
+  const st = createEmptyAgentsState();
+
+  const cands = [
+    { key: 'g1:h2h:home:', eventId: 'g1', sport: 'F', sportKey: 'soccer_epl', league: 'EPL', home: 'Arsenal', away: 'Brighton', commenceTime: soon, threeWay: true, market: 'h2h', side: 'home', odd: 1.45, pBase: 0.67, pModel: 0.72, ev: 0.044, conf: 82, refSource: 'Pinnacle', label: 'Vencedor Arsenal' },
+    { key: 'g2:h2h:home:', eventId: 'g2', sport: 'B', sportKey: 'basketball_nba', league: 'NBA', home: 'Celtics', away: 'Heat', commenceTime: tomorrow, threeWay: false, market: 'h2h', side: 'home', odd: 1.40, pBase: 0.70, pModel: 0.73, ev: 0.022, conf: 80, refSource: 'Pinnacle', label: 'Vencedor Celtics' },
+    { key: 'g3:h2h:home:', eventId: 'g3', sport: 'F', sportKey: 'soccer_spain_la_liga', league: 'La Liga', home: 'Real', away: 'Getafe', commenceTime: tooFar, threeWay: true, market: 'h2h', side: 'home', odd: 1.30, pBase: 0.80, pModel: 0.88, ev: 0.144, conf: 90, refSource: 'Pinnacle', label: 'Vencedor Real' },
+  ];
+  const ctx = {
+    g1: { home: { form: 'WWWWW', avgF: 2.2, avgA: 0.7, injuryImpact: { score: 0 } }, away: { form: 'LLDLL', avgF: 0.8, avgA: 1.9, injuryImpact: { score: 2.0 } } },
+    g2: { home: { form: 'WWWWL', avgF: 118, avgA: 106, injuryImpact: { score: 0 } }, away: { form: 'LLWLL', avgF: 105, avgA: 116, injuryImpact: { score: 1.8 } } },
+  };
+  const gold = buildDailyGoldPicks(cands, st, ctx, now);
+  assert.ok(gold.ouro, 'deve selecionar Aposta de Ouro');
+  assert.ok(gold.dobradinha, 'deve selecionar Dobradinha de Ouro');
+  assert.notEqual(gold.ouro.eventId, 'g3', 'não deve incluir jogos >48h');
+  assert.equal(gold.dobradinha.legs.length, 2);
+  assert.notEqual(gold.dobradinha.legs[0].eventId, gold.dobradinha.legs[1].eventId);
+  assert.ok(gold.dobradinha.odd >= 1.80 && gold.dobradinha.odd <= 2.40, `odd dobradinha esperada ~2.00, obtida ${gold.dobradinha.odd}`);
+
+  const { alerts: newAlerts, telegramText: newTg } = buildAlertMessages({ goldNew: gold, agentsState: st, now });
+  assert.equal(newAlerts.length, 2);
+  assert.ok(newAlerts[0].title.includes('Aposta de Ouro'));
+  assert.ok(newAlerts[1].title.includes('Dobradinha de Ouro'));
+  assert.ok(newTg.includes('Aposta de Ouro') && newTg.includes('Dobradinha de Ouro'));
+
+  const ouroWin = { ...gold.ouro, status: 'GREEN', score: '2 - 0', pnl: +(gold.ouro.stake * (gold.ouro.odd - 1)).toFixed(2) };
+  const dobLoss = { ...gold.dobradinha, status: 'RED', pnl: -gold.dobradinha.stake, legs: [{ ...gold.dobradinha.legs[0], status: 'GREEN', score: '2 - 0' }, { ...gold.dobradinha.legs[1], status: 'RED', score: '98 - 104' }] };
+  const { alerts: setAlerts, telegramText: setTg } = buildAlertMessages({ goldSettled: [ouroWin, dobLoss], agentsState: st, now });
+  assert.equal(setAlerts.length, 2);
+  assert.ok(setAlerts[0].title.includes('GREEN'));
+  assert.ok(setAlerts[1].title.includes('RED'));
+  assert.ok(setTg.includes('2 - 0') && setTg.includes('98 - 104'));
 });

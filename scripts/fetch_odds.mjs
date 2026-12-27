@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { loadAgents, selectAgentPicks, reviewAllAgents } from './agents.mjs';
+import { loadAgents, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeAgentMerit } from './agents.mjs';
 import { buildAlertMessages, sendTelegramAlert } from './notify_telegram.mjs';
 
 // Modos:
@@ -2504,17 +2504,215 @@ export function buildDailyFiveCombos(candidates, now = Date.now()) {
   return combos;
 }
 
-function ensureDailyCombosSnapshot(hist, events, model, now = Date.now()) {
+export function buildDailyGoldPicks(candidates, agentsState = { agents: [] }, contextMatches = {}, now = Date.now()) {
   const today = new Date(now).toISOString().slice(0, 10);
-  if (!hist.days.some((d) => d.date === today) && Array.isArray(events) && events.length) {
-    const combos = buildDailyFiveCombos(extractCandidateLegs(events, model), now);
-    if (combos.length) {
-      hist.days.unshift({ date: today, createdAt: now, combos });
-      console.log(`[HISTÓRICO] Guardadas ${combos.length} combinadas sugeridas para ${today} (retenção máx. 7 dias).`);
+  const endOfTomorrow = new Date(now);
+  endOfTomorrow.setUTCDate(endOfTomorrow.getUTCDate() + 1);
+  endOfTomorrow.setUTCHours(23, 59, 59, 999);
+  const goldMaxMs = endOfTomorrow.getTime();
+  const minStartMs = now + 15 * 60 * 1000;
+  const agents = Array.isArray(agentsState?.agents) ? agentsState.agents : [];
+
+  const enriched = (candidates || [])
+    .filter((c) => {
+      const tm = Date.parse(c.commenceTime || '');
+      if (!Number.isFinite(tm) || tm < minStartMs || tm > goldMaxMs) return false;
+      if (!tennisVerifiable(c) || (c.sport === 'T' && c.market === 'totals')) return false;
+      return Number(c.pModel) >= 0.30 && Number(c.odd) > 1.01 && Number(c.odd) <= 4.0;
+    })
+    .map((c) => {
+      const adj = computeContextAdjustment(c, contextMatches?.[String(c.eventId)], null);
+      const votes = agents.filter((ag) => {
+        const s = ag.strategy || {};
+        if (!(s.sports || ['B', 'F', 'T']).includes(c.sport)) return false;
+        if (c.odd < (s.minOdd ?? 1.2) || c.odd > (s.maxOdd ?? 4)) return false;
+        if (adj.pAdj < (s.minProb ?? 0.35)) return false;
+        if (adj.evAdj < (s.minEdge ?? 0)) return false;
+        if (contextMatches?.[String(c.eventId)]) {
+          if (ag.id === 'conservador' && (adj.fundScore < 52 || (adj.backedForm != null && adj.backedForm < 0.25) || adj.backedInjScore >= 3.2)) return false;
+          if ((ag.id === 'futebol' || ag.id === 'basket') && (adj.fundScore < 48 || adj.backedInjScore >= 4.2)) return false;
+          if (ag.id === 'combinadas' && (adj.fundScore < 50 || adj.backedInjScore >= 3.5)) return false;
+          if (ag.id === 'valor' && adj.fundScore < 42) return false;
+        }
+        return true;
+      });
+      const meritSum = +votes.reduce((s, ag) => s + computeAgentMerit(ag), 0).toFixed(2);
+      return { c, adj, votes, meritSum };
+    });
+
+  const goldCands = enriched
+    .filter((x) => x.votes.length >= 2)
+    .sort((a, b) => (b.meritSum - a.meritSum) || ((b.adj.fundScore + b.adj.evAdj * 300) - (a.adj.fundScore + a.adj.evAdj * 300)));
+
+  const chosenOuro = goldCands.find((x) => x.votes.length >= 3 && x.adj.fundScore >= 58)
+    || goldCands.find((x) => x.adj.fundScore >= 55 && x.adj.evAdj >= 0)
+    || goldCands[0]
+    || [...enriched]
+      .filter((x) => x.adj.pAdj >= 0.45 && x.c.odd <= 2.9)
+      .sort((a, b) => (b.adj.fundScore + b.adj.evAdj * 240) - (a.adj.fundScore + a.adj.evAdj * 240))[0]
+    || null;
+
+  const ouro = chosenOuro ? {
+    id: `gold_ouro_${today}`,
+    kind: 'ouro',
+    date: today,
+    key: chosenOuro.c.key,
+    eventId: String(chosenOuro.c.eventId),
+    sport: chosenOuro.c.sport,
+    sportKey: chosenOuro.c.sportKey,
+    league: chosenOuro.c.league,
+    home: chosenOuro.c.home,
+    away: chosenOuro.c.away,
+    commenceTime: chosenOuro.c.commenceTime,
+    threeWay: Boolean(chosenOuro.c.threeWay),
+    market: chosenOuro.c.market,
+    side: chosenOuro.c.side,
+    line: chosenOuro.c.line ?? null,
+    label: chosenOuro.c.label,
+    odd: +Number(chosenOuro.c.odd).toFixed(2),
+    bookmaker: chosenOuro.c.bookmaker || 'Mercado EU',
+    pModel: +chosenOuro.adj.pAdj.toFixed(4),
+    ev: +chosenOuro.adj.evAdj.toFixed(4),
+    fundScore: chosenOuro.adj.fundScore,
+    consensus: chosenOuro.votes.length,
+    agents: chosenOuro.votes.map((a) => a.id),
+    reasons: (chosenOuro.adj.scouting?.reasons || []).slice(0, 3),
+    stake: 10,
+    pnl: 0,
+    status: 'PENDING',
+    score: null,
+    settledAt: null,
+  } : null;
+
+  // ⚡ Dobradinha de Ouro (~2× — alvo odd 1.80–2.40, ideal 2.00) sem correlação de evento
+  const byEvBest = new Map();
+  const rankPool = [
+    ...goldCands,
+    ...enriched
+      .filter((x) => x.votes.length < 2 && x.adj.pAdj >= 0.42 && x.c.odd >= 1.15 && x.c.odd <= 2.90 && (x.votes.length >= 1 || x.adj.fundScore >= 56))
+      .sort((a, b) => (b.meritSum - a.meritSum) || ((b.adj.fundScore + b.adj.evAdj * 240) - (a.adj.fundScore + a.adj.evAdj * 240))),
+  ];
+  for (const x of rankPool) {
+    const eid = String(x.c.eventId);
+    if (!byEvBest.has(eid)) byEvBest.set(eid, x);
+  }
+  const uniquePool = [...byEvBest.values()].slice(0, 18);
+
+  const clampProb = (v) => Math.max(0.05, Math.min(0.98, Number(v) || 0.5));
+  let bestLegs = null;
+  let bestDScore = -1e9;
+  for (let i = 0; i < uniquePool.length; i++) {
+    for (let j = i + 1; j < uniquePool.length; j++) {
+      const a = uniquePool[i], b = uniquePool[j];
+      const o = Number(a.c.odd) * Number(b.c.odd);
+      if (o < 1.80 || o > 2.40) continue;
+      const p = clampProb(a.adj.pAdj) * clampProb(b.adj.pAdj);
+      const bonus = (o >= 1.90 && o <= 2.25) ? 18 : 0;
+      const sc = (a.meritSum + b.meritSum) * 14 + ((a.adj.fundScore + b.adj.fundScore) / 2) * 0.9 + (p * o - 1) * 180 + p * 60 - Math.abs(o - 2.00) * 65 + bonus;
+      if (sc > bestDScore) { bestDScore = sc; bestLegs = [a, b]; }
+    }
+  }
+  if (!bestLegs && uniquePool.length >= 3) {
+    const cap = Math.min(10, uniquePool.length);
+    for (let i = 0; i < cap; i++) {
+      for (let j = i + 1; j < cap; j++) {
+        for (let k = j + 1; k < cap; k++) {
+          const a = uniquePool[i], b = uniquePool[j], d = uniquePool[k];
+          const o = Number(a.c.odd) * Number(b.c.odd) * Number(d.c.odd);
+          if (o < 1.80 || o > 2.40) continue;
+          const p = clampProb(a.adj.pAdj) * clampProb(b.adj.pAdj) * clampProb(d.adj.pAdj);
+          const sc = (a.meritSum + b.meritSum + d.meritSum) * 10 + ((a.adj.fundScore + b.adj.fundScore + d.adj.fundScore) / 3) * 0.9 + (p * o - 1) * 160 - Math.abs(o - 2.00) * 65;
+          if (sc > bestDScore) { bestDScore = sc; bestLegs = [a, b, d]; }
+        }
+      }
+    }
+  }
+  if (!bestLegs && uniquePool.length >= 2) {
+    let closeDist = 1e9;
+    const cap = Math.min(12, uniquePool.length);
+    for (let i = 0; i < cap; i++) {
+      for (let j = i + 1; j < cap; j++) {
+        const dist = Math.abs(Number(uniquePool[i].c.odd) * Number(uniquePool[j].c.odd) - 2.00);
+        if (dist < closeDist) { closeDist = dist; bestLegs = [uniquePool[i], uniquePool[j]]; }
+      }
+    }
+  }
+
+  let dobradinha = null;
+  if (bestLegs?.length >= 2) {
+    const odd = +bestLegs.reduce((pr, x) => pr * Number(x.c.odd), 1).toFixed(2);
+    const prob = +bestLegs.reduce((pr, x) => pr * clampProb(x.adj.pAdj), 1).toFixed(4);
+    const avgFund = Math.round(bestLegs.reduce((s, x) => s + (x.adj.fundScore || 50), 0) / bestLegs.length);
+    dobradinha = {
+      id: `gold_dob_${today}`,
+      kind: 'dobradinha',
+      date: today,
+      title: 'Dobradinha de Ouro (~2×)',
+      odd,
+      pModel: prob,
+      ev: +(prob * odd - 1).toFixed(4),
+      avgFund,
+      stake: 10,
+      pnl: 0,
+      status: 'PENDING',
+      settledAt: null,
+      legs: bestLegs.map((x) => ({
+        key: x.c.key,
+        eventId: String(x.c.eventId),
+        sport: x.c.sport,
+        sportKey: x.c.sportKey,
+        league: x.c.league,
+        home: x.c.home,
+        away: x.c.away,
+        commenceTime: x.c.commenceTime,
+        threeWay: Boolean(x.c.threeWay),
+        market: x.c.market,
+        side: x.c.side,
+        line: x.c.line ?? null,
+        label: x.c.label,
+        odd: +Number(x.c.odd).toFixed(2),
+        pModel: +x.adj.pAdj.toFixed(4),
+        status: 'PENDING',
+        score: null,
+      })),
+    };
+  }
+
+  return { ouro, dobradinha };
+}
+
+function ensureDailyCombosSnapshot(hist, events, model, now = Date.now(), agentsState = null, contextMatches = {}) {
+  const today = new Date(now).toISOString().slice(0, 10);
+  let createdGold = null;
+  if (Array.isArray(events) && events.length) {
+    const candidates = extractCandidateLegs(events, model, contextMatches);
+    let day = hist.days.find((d) => d.date === today);
+    if (!day) {
+      const combos = buildDailyFiveCombos(candidates, now);
+      if (combos.length) {
+        day = { date: today, createdAt: now, combos, gold: null };
+        hist.days.unshift(day);
+        console.log(`[HISTÓRICO] Guardadas ${combos.length} combinadas sugeridas para ${today} (retenção máx. 7 dias).`);
+      }
+    }
+    if (day && !day.gold) {
+      const g = buildDailyGoldPicks(candidates, agentsState, contextMatches, now);
+      if (g.ouro || g.dobradinha) {
+        day.gold = g;
+        createdGold = g;
+        console.log(`[OURO] Guardado para ${today}: ouro=${g.ouro ? `${g.ouro.label} @${g.ouro.odd}` : 'n/d'} | dobradinha=${g.dobradinha ? `@${g.dobradinha.odd} (${g.dobradinha.legs.length}j)` : 'n/d'}.`);
+      }
+    } else if (!day) {
+      const g = buildDailyGoldPicks(candidates, agentsState, contextMatches, now);
+      if (g.ouro || g.dobradinha) {
+        hist.days.unshift({ date: today, createdAt: now, combos: [], gold: g });
+        createdGold = g;
+        console.log(`[OURO] Guardado para ${today}: ouro=${g.ouro ? `${g.ouro.label} @${g.ouro.odd}` : 'n/d'} | dobradinha=${g.dobradinha ? `@${g.dobradinha.odd} (${g.dobradinha.legs.length}j)` : 'n/d'}.`);
+      }
     }
   }
   pruneCombosHistory(hist, now);
-  return hist;
+  return { hist, createdGold };
 }
 
 async function main() {
@@ -2615,6 +2813,12 @@ async function main() {
   const comboTicketsFlat = combosHistory.days.flatMap((d) => d.combos || []);
   const combosSettled = await settlePendingSimulations({ picks: [], tickets: comboTicketsFlat, bankCurrent: 0, model: { buckets: {} } });
   if (combosSettled.length) console.log(`Histórico Combinadas: ${combosSettled.length} combinadas liquidadas.`);
+  const goldOuroFlat = combosHistory.days.map((d) => d.gold?.ouro).filter((x) => x && x.status === 'PENDING');
+  const goldDobFlat = combosHistory.days.map((d) => d.gold?.dobradinha).filter((x) => x && x.status === 'PENDING');
+  const goldSettled = (goldOuroFlat.length || goldDobFlat.length)
+    ? await settlePendingSimulations({ picks: goldOuroFlat, tickets: goldDobFlat, bankCurrent: 0, model: { buckets: {} } })
+    : [];
+  if (goldSettled.length) console.log(`Ouro/Dobradinha: ${goldSettled.length} liquidadas (${goldSettled.map((g) => `${g.kind}:${g.status}`).join(', ')}).`);
   console.log(`Resultados: ${settled.length} apostas resolvidas. Banca global simulada: ${sim.bankCurrent.toFixed(2)}€`);
   for (const x of settled) console.log(`  [${x.agentId || 'legacy'}] ${x.status.padEnd(5)} ${(x.label || x.title || '').slice(0, 55)} (${x.pnl >= 0 ? '+' : ''}${(+x.pnl).toFixed(2)}€)`);
 
@@ -2668,6 +2872,9 @@ async function main() {
   // Recalcular stats (incl. CLV) caso tenha havido novas apostas ou novas odds de fecho
   if (!SETTLE_ONLY || settled.length) reviewAllAgents(agentsState, sim, [], Date.now(), { shadow, contextMatches: ctxForAlerts });
 
+  // Garantir snapshot diário das 5 combinadas + Aposta de Ouro & Dobradinha antes dos alertas
+  const { createdGold } = ensureDailyCombosSnapshot(combosHistory, eventsForSnapshot, sim.model, Date.now(), agentsState, ctxForAlerts);
+
   // Gerar alerts.json e enviar alertas para Telegram (se secrets configurados)
   const prevAlertsData = existsSync(root('alerts.json')) ? JSON.parse(readFileSync(root('alerts.json'), 'utf8')) : { alerts: [] };
   const prevAlerts = Array.isArray(prevAlertsData?.alerts) ? prevAlertsData.alerts : [];
@@ -2679,18 +2886,20 @@ async function main() {
     agentsState,
     contextMatches: ctxForAlerts,
     events: eventsForSnapshot,
+    goldNew: createdGold,
+    goldSettled,
   });
   const trulyNew = freshAlerts.filter((a) => !prevIds.has(a.id));
   const mergedAlerts = [...trulyNew, ...prevAlerts].slice(0, 25);
   writeJsonAtomic(root('alerts.json'), { updatedAt: Date.now(), alerts: mergedAlerts });
   if (trulyNew.length && telegramText) {
+    const escTgOut = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const newTgText = trulyNew
-      .map((a) => `<b>${a.title.replace(/</g, '&lt;')}</b>\n${a.body.replace(/</g, '&lt;')}`)
+      .map((a) => `<b>${escTgOut(a.title)}</b>\n${escTgOut(a.body)}`)
       .join('\n\n');
     await sendTelegramAlert(`<b>📊 Prognostik — Atualização</b>\n\n${newTgText}`);
   }
 
-  ensureDailyCombosSnapshot(combosHistory, eventsForSnapshot, sim.model);
   sim.updatedAt = Date.now();
   writeJsonAtomic(root('sim.json'), sim);
   writeJsonAtomic(root('agents.json'), agentsState);

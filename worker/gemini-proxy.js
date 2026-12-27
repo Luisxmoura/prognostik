@@ -344,11 +344,63 @@ async function handleTelegramUpdate(request, env) {
     }
 
     if (cmd === '/ouro') {
-      const [sim, odds, ctxData] = await Promise.all([
+      const [sim, odds, ctxData, combosHist] = await Promise.all([
         fetchSiteJson('sim.json'),
         fetchSiteJson('odds.json'),
         fetchSiteJson('context.json'),
+        fetchSiteJson('combos_history.json'),
       ]);
+      const goldDays = (combosHist?.days || []).filter((d) => d?.gold && (d.gold.ouro || d.gold.dobradinha));
+      const latestGoldDay = goldDays[0] || null;
+      const latestAgeMs = latestGoldDay ? Date.now() - (Date.parse(`${latestGoldDay.date}T00:00:00Z`) || 0) : Infinity;
+      if (latestGoldDay && latestAgeMs <= 48 * 36e5) {
+        const stBadge = (st) => (st === 'GREEN' ? '🟢 GREEN' : st === 'RED' ? '🔴 RED' : st === 'VOID' ? '⚪ VOID' : '⏳ Em jogo');
+        const fmtDt = (iso) => {
+          try {
+            return new Date(iso).toLocaleString('pt-PT', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' });
+          } catch {
+            return '';
+          }
+        };
+        const out = [];
+        const o = latestGoldDay.gold.ouro;
+        const d = latestGoldDay.gold.dobradinha;
+        if (o) {
+          out.push(
+            `👑 <b>Aposta de Ouro (${escTg(latestGoldDay.date)})</b> — ${stBadge(o.status)}`,
+            `<b>${escTg(o.label)}</b> · <b>@${(+o.odd).toFixed(2)}</b>`,
+            `${escTg(o.home)} - ${escTg(o.away)} (${escTg(o.league || '')})`,
+            `🕒 ${escTg(fmtDt(o.commenceTime))}${o.consensus ? ` · Consenso: ${o.consensus} agente(s)` : ''}`,
+            `📊 Fund. ${o.fundScore ?? '—'}/100 · Prob. ${((+o.pModel || 0) * 100).toFixed(1)}% · EV ${(+o.ev || 0) >= 0 ? '+' : ''}${((+o.ev || 0) * 100).toFixed(1)}%`,
+          );
+          if (o.reasons?.length) out.push(`🎯 ${escTg(o.reasons.slice(0, 3).join(' · '))}`);
+          if (o.score) out.push(`🏁 Resultado: <b>${escTg(o.score)}</b>`);
+        }
+        if (d) {
+          out.push('', `⚡ <b>Dobradinha de Ouro (~2×)</b> · <b>@${(+d.odd).toFixed(2)}</b> — ${stBadge(d.status)}`);
+          for (const l of d.legs || []) {
+            const lic = l.status === 'GREEN' ? '🟢' : l.status === 'RED' ? '🔴' : l.status === 'VOID' ? '⚪' : '⏳';
+            out.push(`${lic} ${escTg(l.label)} (${escTg(l.home)} - ${escTg(l.away)}) <b>@${(+l.odd).toFixed(2)}</b>${l.score ? ` · 🏁 ${escTg(l.score)}` : ''}`);
+          }
+        }
+        const recent = goldDays.slice(0, 5);
+        if (recent.length) {
+          let oG = 0, oR = 0, dG = 0, dR = 0;
+          const hLines = [];
+          for (const gd of recent) {
+            const os = gd.gold?.ouro?.status;
+            const ds = gd.gold?.dobradinha?.status;
+            if (os === 'GREEN') oG++; else if (os === 'RED') oR++;
+            if (ds === 'GREEN') dG++; else if (ds === 'RED') dR++;
+            const oIc = os === 'GREEN' ? '🟢' : os === 'RED' ? '🔴' : os === 'VOID' ? '⚪' : '⏳';
+            const dIc = ds === 'GREEN' ? '🟢' : ds === 'RED' ? '🔴' : ds === 'VOID' ? '⚪' : '⏳';
+            hLines.push(`• ${escTg(gd.date.slice(5))}: Ouro ${os ? oIc : '—'} | Dobradinha ${ds ? dIc : '—'}`);
+          }
+          out.push('', `📜 <b>Histórico Recente</b> (Ouro ${oG}G/${oR}R · Dobr. ${dG}G/${dR}R)`, ...hLines);
+        }
+        await replyTg(chatId, out.join('\n'), token);
+        return json({ ok: true }, 200, '');
+      }
       const now = Date.now();
       const maxT = now + 40 * 36e5;
       const pend = (sim?.picks || []).filter((p) => {
