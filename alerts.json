@@ -1,6 +1,22 @@
 {
-  "updatedAt": 1798328441548,
+  "updatedAt": 1798340541412,
   "alerts": [
+    {
+      "id": "set_sim_basket_1798298943915_kb1r_GREEN",
+      "type": "settled",
+      "at": 1798340541411,
+      "title": "🟢 GREEN (+6.11€) — 🏀 Especialista Basket",
+      "body": "Indiana Pacers -2.5 (Utah Jazz - Indiana Pacers) · 🏁 114 - 118 · Banca 94.99€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_valor_1798298943915_x313_GREEN",
+      "type": "settled",
+      "at": 1798340541411,
+      "title": "🟢 GREEN (+10.77€) — 💎 Caçador de Valor",
+      "body": "Indiana Pacers -2.5 (Utah Jazz - Indiana Pacers) · 🏁 114 - 118 · Banca 139.22€",
+      "badge": "🟢 GREEN"
+    },
     {
       "id": "set_sim_futebol_1798298943915_e9ag_GREEN",
       "type": "settled",
@@ -184,22 +200,6 @@
       "title": "🚑 Baixa crítica: Atlanta Hawks",
       "body": "Jalen Johnson (19.7 pts · 33 min) — Out para Atlanta Hawks - Charlotte Hornets",
       "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_9309de3312832381732f0c61d63dbf50_away_coby_white",
-      "type": "injury",
-      "at": 1798298944054,
-      "title": "🚑 Baixa crítica: Charlotte Hornets",
-      "body": "Coby White (18.1 pts · 26 min) — Out para Atlanta Hawks - Charlotte Hornets",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "set_sim_basket_1798215113032_b1g8_GREEN",
-      "type": "settled",
-      "at": 1798290300774,
-      "title": "🟢 GREEN (+5.80€) — 🏀 Especialista Basket",
-      "body": "Vencedor Denver Nuggets (Golden State Warriors - Denver Nuggets) · 🏁 108 - 116 · Banca 88.88€",
-      "badge": "🟢 GREEN"
     }
   ]
 }
