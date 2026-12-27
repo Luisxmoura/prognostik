@@ -10,21 +10,21 @@
     "greens": 7,
     "reds": 3,
     "voids": 0,
-    "pending": 7,
+    "pending": 12,
     "staked": 75.92,
     "pnl": 39.22,
     "roi": 0.5166,
     "winRate": 0.7,
     "clvAvg": 0.0002,
-    "clvCount": 16,
-    "clvBeatRate": 0.1875
+    "clvCount": 20,
+    "clvBeatRate": 0.15
   },
   "strategy": {
     "minProb": 0.34,
-    "minEdge": -0.018,
+    "minEdge": -0.02,
     "minOdd": 1.45,
     "maxOdd": 3.6,
-    "stakePct": 0.1338,
+    "stakePct": 0.14,
     "picksPerDay": 5,
     "sports": [
       "B",
@@ -376,7 +376,7 @@
   "journal": [
     {
       "date": "2026-12-27",
-      "at": 1798374207865,
+      "at": 1798374885438,
       "settled": 1,
       "greens": 1,
       "reds": 0,
@@ -386,20 +386,20 @@
       "lessons": [
         "Calibração: 7G vs 5.7 esperados em 10 apostas — desempenho acima do modelo.",
         "Brier IA 0.243 vs Mercado 0.247 (10 próprias + 176 observadas).",
-        "CLV médio: +0.0% em 16 apostas (19% acima do fecho).",
-        "Banca em lucro (+51.7% ROI): stake aumentada para maximizar retorno.",
+        "CLV médio: +0.0% em 20 apostas (15% acima do fecho).",
         "Gestão de banca 🚀 Aceleração (139.22€): stakes 8.50€–19.50€ · até 7 apostas/dia.",
+        "Banca em lucro (+51.7% ROI): stake aumentada para maximizar retorno.",
         "1 resolvidas agora: 1G / 0R (+10.77€)."
       ],
       "changes": [
+        "EV mín. -2.0% → -2.0%",
+        "EV mín. -1.8% → -2.0%",
+        "Stake base 13.4% → 14.0% (🚀 Aceleração)",
         "EV mín. -1.5% → -1.8%",
         "Stake base 12.6% → 13.4% (🚀 Aceleração)",
         "EV mín. -1.2% → -1.5%",
         "Stake base 11.9% → 12.6% (🚀 Aceleração)",
-        "🧠 Gradiente IA: +0 aposta(s) própria(s) e +6 observada(s) (shadow)",
-        "EV mín. -0.9% → -1.2%",
-        "Stake base 11.2% → 11.9% (🚀 Aceleração)",
-        "EV mín. -0.6% → -0.9%"
+        "🧠 Gradiente IA: +0 aposta(s) própria(s) e +6 observada(s) (shadow)"
       ]
     },
     {

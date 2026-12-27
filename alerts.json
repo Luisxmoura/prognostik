@@ -1,6 +1,46 @@
 {
-  "updatedAt": 1798374207945,
+  "updatedAt": 1798374885464,
   "alerts": [
+    {
+      "id": "batch_conservador_2026-12-27_sim_conservador_1798374877589_yxb5",
+      "type": "conviction",
+      "at": 1798374885458,
+      "title": "🛡️ O Conservador — Previsões Pré-Jogo (3 · boletim médico verificado)",
+      "body": "• Dupla Hipótese Wrexham AFC ou Empate (1X) (Wrexham AFC - Blackburn Rovers · 🕒 terça, 29/12, 18:00) @1.26 · Stake 9.00€ · Fund. 92/100 · Forma U5: VDVEV vs DDEDV\n• Dupla Hipótese Santa Clara ou Empate (1X) (Santa Clara - CF Estrela · 🕒 domingo, 27/12, 15:30) @1.28 · Stake 9.00€ · Fund. 77/100 · Remates à baliza: 4.3 vs 3.3/j\n• Vencedor Hapoel Tel Aviv (Hapoel Tel Aviv - Maccabi Tel Aviv · 🕒 terça, 29/12, 19:00) @1.42 · Stake 8.50€ · Fund. 72/100 · Forma U5: DVDDV vs DDDDV",
+      "badge": "🔥 Alta convicção"
+    },
+    {
+      "id": "batch_valor_2026-12-27_sim_valor_1798374877589_8ylb",
+      "type": "conviction",
+      "at": 1798374885458,
+      "title": "💎 Caçador de Valor — Previsões Pré-Jogo (5 · boletim médico verificado)",
+      "body": "• DNB Lincoln City (Empate Anula) (Burnley - Lincoln City · 🕒 terça, 29/12, 19:45) @2.67 · Stake 19.50€ · Fund. 92/100 · Remates à baliza: 3.7 vs 4.7/j\n• Vencedor West Ham United (Southampton - West Ham United · 🕒 terça, 29/12, 20:15) @2.60 · Stake 19.50€ · Fund. 91/100 · Forma U5: VDEDV vs VVDEV\n• Dupla Hipótese Empate ou Bolton Wanderers (X2) (Middlesbrough - Bolton Wanderers · 🕒 terça, 29/12, 19:45) @3.60 · Stake 19.50€ · Fund. 53/100 · Remates à baliza: 5.7 vs 4.3/j\n• Ambas Marcam: Sim (BTTS) (Genk - Lommel SK · 🕒 domingo, 27/12, 15:00) @2.65 · Stake 19.50€ · Fund. 60/100 · ⚽ BTTS U5: 60% vs 80% · 3.4 g/j\n• Menos de 8.5 cantos (Wrexham AFC - Blackburn Rovers · 🕒 terça, 29/12, 18:00) @2.77 · Stake 19.50€ · Fund. 50/100 · 🚩 Cantos U3: Casa 5 + Fora 5 (est. 8.7 vs 8.5)",
+      "badge": "🔥 Alta convicção"
+    },
+    {
+      "id": "batch_futebol_2026-12-27_sim_futebol_1798374877589_cvq6",
+      "type": "conviction",
+      "at": 1798374885458,
+      "title": "⚽ Especialista Futebol — Previsões Pré-Jogo (5 · boletim médico verificado)",
+      "body": "• DNB Lincoln City (Empate Anula) (Burnley - Lincoln City · 🕒 terça, 29/12, 19:45) @2.67 · Stake 16.00€ · Fund. 92/100 · Remates à baliza: 3.7 vs 4.7/j\n• Vencedor West Ham United (Southampton - West Ham United · 🕒 terça, 29/12, 20:15) @2.60 · Stake 16.00€ · Fund. 92/100 · Forma U5: VDEDV vs VVDEV\n• Vencedor Stoke City (Bristol City - Stoke City · 🕒 terça, 29/12, 19:45) @2.50 · Stake 16.00€ · Fund. 84/100 · Forma U5: DDDDD vs EVDVD\n• Ambas Marcam: Sim (BTTS) (Genk - Lommel SK · 🕒 domingo, 27/12, 15:00) @2.65 · Stake 16.00€ · Fund. 62/100 · ⚽ BTTS U5: 60% vs 80% · 3.4 g/j\n• Mais de 4.5 cartões (Gent - Royal Antwerp · 🕒 domingo, 27/12, 17:30) @2.42 · Stake 16.00€ · Fund. 64/100 · 🟨 Cartões U3: Casa 3 + Fora 4.3 (est. 6.3 vs 4.5)",
+      "badge": "🔥 Alta convicção"
+    },
+    {
+      "id": "conv_tk_combinadas_1798374877589_1",
+      "type": "conviction",
+      "at": 1798374885458,
+      "title": "🎯 Estrategista Combinadas: Dupla Estrategista Combinadas",
+      "body": "2 jogos @2.29 · Stake 4.50€ · Fund. 92/100",
+      "badge": "🔥 Alta convicção"
+    },
+    {
+      "id": "inj_de67d90d643a0a3e7b6c41da95a1a0a5_away_damian_lillard",
+      "type": "injury",
+      "at": 1798374885458,
+      "title": "🚑 Baixa crítica: Portland Trail Blazers",
+      "body": "Damian Lillard (20.9 pts · 30 min) — Out para Washington Wizards - Portland Trail Blazers",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "gold_new_gold_ouro_2026-12-27",
       "type": "gold",
@@ -160,46 +200,6 @@
       "title": "🛡️ O Conservador: Dupla Hipótese Empate ou Manchester City (X2)",
       "body": "Newcastle United - Manchester City @1.37 · Stake 9.50€ · Fund. 90/100 · Forma U5: VVDVV vs VVEDE",
       "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_conservador_1798298943915_o94q",
-      "type": "conviction",
-      "at": 1798298944054,
-      "title": "🛡️ O Conservador: Dupla Hipótese Empate ou SV Zulte-Waregem (X2)",
-      "body": "KV Mechelen - SV Zulte-Waregem @1.44 · Stake 9.50€ · Fund. 92/100 · Forma U5: EDDDD vs EVVED",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_valor_1798298943915_ui1d",
-      "type": "conviction",
-      "at": 1798298944054,
-      "title": "💎 Caçador de Valor: Vencedor Manchester City",
-      "body": "Newcastle United - Manchester City @2.08 · Stake 11.46€ · Fund. 92/100 · Forma U5: VVDVV vs VVEDE",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_valor_1798298943915_dhcu",
-      "type": "conviction",
-      "at": 1798298944054,
-      "title": "💎 Caçador de Valor: Memphis Grizzlies -8.5",
-      "body": "Los Angeles Clippers - Memphis Grizzlies @1.93 · Stake 11.46€ · Fund. 92/100 · Forma U5: VDDDD vs VVDDV",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_sim_valor_1798298943915_x313",
-      "type": "conviction",
-      "at": 1798298944054,
-      "title": "💎 Caçador de Valor: Indiana Pacers -2.5",
-      "body": "Utah Jazz - Indiana Pacers @1.94 · Stake 11.46€ · Fund. 92/100 · Forma U5: VDDDD vs VDVDV",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "set_sim_futebol_1798128222555_1yrr_GREEN",
-      "type": "settled",
-      "at": 1798298944054,
-      "title": "🟢 GREEN (+13.80€) — ⚽ Especialista Futebol",
-      "body": "Vencedor Bolton Wanderers (Bolton Wanderers - Burnley) · 🏁 2 - 1 · Banca 113.80€",
-      "badge": "🟢 GREEN"
     }
   ]
 }
