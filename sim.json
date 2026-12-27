@@ -1,128 +1,128 @@
 {
-  "updatedAt": 1798383504375,
+  "updatedAt": 1798386626357,
   "bankStart": 100,
-  "bankCurrent": 149.31,
+  "bankCurrent": 203.63,
   "model": {
     "version": 1,
-    "settledCount": 373,
-    "greens": 185,
-    "reds": 188,
-    "voids": 54,
-    "brierSum": 92.513761,
-    "brierBaseSum": 92.914883,
-    "slope": 0.8338,
+    "settledCount": 402,
+    "greens": 199,
+    "reds": 203,
+    "voids": 56,
+    "brierSum": 98.393241,
+    "brierBaseSum": 98.713633,
+    "slope": 0.86,
     "buckets": {
       "sp:B": {
-        "n": 194,
-        "w": 97,
-        "e": 97.0001,
-        "pnl": -2.44,
-        "staked": 194,
+        "n": 200,
+        "w": 100,
+        "e": 100.0001,
+        "pnl": -3.28,
+        "staked": 200,
         "bias": 0
       },
       "sm:B_totals_under": {
-        "n": 50,
+        "n": 51,
         "w": 29,
-        "e": 24.9266,
-        "pnl": 6.57,
-        "staked": 50,
-        "bias": 0.2889
+        "e": 25.4239,
+        "pnl": 5.57,
+        "staked": 51,
+        "bias": 0.2492
       },
       "od:mid": {
-        "n": 222,
-        "w": 111,
-        "e": 115.9133,
-        "pnl": -11.91,
-        "staked": 222,
-        "bias": -0.0862
+        "n": 236,
+        "w": 118,
+        "e": 123.3624,
+        "pnl": -13.01,
+        "staked": 236,
+        "bias": -0.0887
       },
       "sm:B_totals_over": {
-        "n": 50,
-        "w": 21,
-        "e": 25.0734,
-        "pnl": -9.09,
-        "staked": 50,
-        "bias": -0.2889
+        "n": 51,
+        "w": 22,
+        "e": 25.5761,
+        "pnl": -8.17,
+        "staked": 51,
+        "bias": -0.2492
       },
       "sm:B_h2h": {
-        "n": 64,
-        "w": 32,
-        "e": 32.0001,
-        "pnl": 0.68,
-        "staked": 64,
-        "bias": 0
-      },
-      "od:dog": {
-        "n": 114,
-        "w": 49,
-        "e": 37.4161,
-        "pnl": 36.97,
-        "staked": 114,
-        "bias": 0.4333
-      },
-      "od:fav": {
-        "n": 37,
-        "w": 25,
-        "e": 27.2418,
-        "pnl": -3.69,
-        "staked": 37,
-        "bias": -0.2552
-      },
-      "sm:B_spreads": {
-        "n": 30,
-        "w": 15,
-        "e": 15,
-        "pnl": -0.6,
-        "staked": 30,
-        "bias": 0
-      },
-      "sp:F": {
-        "n": 179,
-        "w": 88,
-        "e": 83.5711,
-        "pnl": 23.81,
-        "staked": 179,
-        "bias": 0.096
-      },
-      "sm:F_dc": {
-        "n": 43,
-        "w": 31,
-        "e": 26.5714,
-        "pnl": 10.73,
-        "staked": 43,
-        "bias": 0.3768
-      },
-      "sm:F_totals_under": {
-        "n": 23,
-        "w": 16,
-        "e": 11.3133,
-        "pnl": 9.2,
-        "staked": 23,
-        "bias": 0.45
-      },
-      "sm:F_totals_over": {
-        "n": 23,
-        "w": 7,
-        "e": 11.6867,
-        "pnl": -9.53,
-        "staked": 23,
-        "bias": -0.45
-      },
-      "sm:F_h2h": {
         "n": 66,
-        "w": 22,
-        "e": 21.9997,
-        "pnl": 11.53,
+        "w": 33,
+        "e": 33.0001,
+        "pnl": -0.01,
         "staked": 66,
         "bias": 0
       },
-      "sm:F_dnb": {
-        "n": 24,
-        "w": 12,
-        "e": 12,
-        "pnl": 1.88,
-        "staked": 24,
+      "od:dog": {
+        "n": 125,
+        "w": 52,
+        "e": 40.6529,
+        "pnl": 34.95,
+        "staked": 125,
+        "bias": 0.3909
+      },
+      "od:fav": {
+        "n": 41,
+        "w": 29,
+        "e": 30.2231,
+        "pnl": -2.43,
+        "staked": 41,
+        "bias": -0.1282
+      },
+      "sm:B_spreads": {
+        "n": 32,
+        "w": 16,
+        "e": 16,
+        "pnl": -0.67,
+        "staked": 32,
         "bias": 0
+      },
+      "sp:F": {
+        "n": 202,
+        "w": 99,
+        "e": 94.2383,
+        "pnl": 22.79,
+        "staked": 202,
+        "bias": 0.0918
+      },
+      "sm:F_dc": {
+        "n": 48,
+        "w": 34,
+        "e": 29.436,
+        "pnl": 10.5,
+        "staked": 48,
+        "bias": 0.3515
+      },
+      "sm:F_totals_under": {
+        "n": 26,
+        "w": 17,
+        "e": 12.7976,
+        "pnl": 8.25,
+        "staked": 26,
+        "bias": 0.45
+      },
+      "sm:F_totals_over": {
+        "n": 26,
+        "w": 9,
+        "e": 13.2024,
+        "pnl": -8.53,
+        "staked": 26,
+        "bias": -0.45
+      },
+      "sm:F_h2h": {
+        "n": 75,
+        "w": 25,
+        "e": 24.9997,
+        "pnl": 10.69,
+        "staked": 75,
+        "bias": 0
+      },
+      "sm:F_dnb": {
+        "n": 27,
+        "w": 14,
+        "e": 13.8026,
+        "pnl": 1.88,
+        "staked": 27,
+        "bias": 0.0237
       }
     }
   },
@@ -1177,10 +1177,10 @@
       "stakeTier": "media",
       "stakeReason": "Convicção media (7.4% banca · Fund. 92)",
       "createdAt": 1798298943915,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "score": "100 - 122",
+      "settledAt": 1798386605888,
+      "pnl": 6.04,
       "closeOdd": 1.93,
       "clv": 0
     },
@@ -1400,10 +1400,10 @@
       "stakeTier": "alta",
       "stakeReason": "Convicção alta (10.0% banca · Fund. 92)",
       "createdAt": 1798298943915,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "score": "0 - 3",
+      "settledAt": 1798386605888,
+      "pnl": 5.8,
       "closeOdd": 1.51,
       "clv": 0
     },
@@ -1455,10 +1455,10 @@
       "stakeTier": "alta",
       "stakeReason": "Convicção alta (10.0% banca · Fund. 74)",
       "createdAt": 1798298943915,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "score": "0 - 1",
+      "settledAt": 1798386605888,
+      "pnl": 17.07,
       "closeOdd": 2.5,
       "clv": 0
     },
@@ -1567,10 +1567,10 @@
       "stakeTier": "alta",
       "stakeReason": "Convicção alta (10.0% banca · Fund. 92)",
       "createdAt": 1798298943915,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "score": "100 - 122",
+      "settledAt": 1798386605888,
+      "pnl": 10.66,
       "closeOdd": 1.93,
       "clv": 0
     },
@@ -1679,10 +1679,10 @@
       "stakeTier": "alta",
       "stakeReason": "Convicção alta (10.0% banca · Fund. 92)",
       "createdAt": 1798298943915,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "score": "0 - 3",
+      "settledAt": 1798386605888,
+      "pnl": 5.84,
       "closeOdd": 1.51,
       "clv": 0
     },
@@ -1735,10 +1735,10 @@
       "stakeTier": "alta",
       "stakeReason": "Convicção alta (10.0% banca · Fund. 92)",
       "createdAt": 1798298943915,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "score": "100 - 122",
+      "settledAt": 1798386605888,
+      "pnl": 2.95,
       "closeOdd": 1.31,
       "clv": 0
     },
@@ -3931,9 +3931,9 @@
       "stakeReason": "Convicção alta (8.0% banca · Fund. 92)",
       "fundScore": 92,
       "createdAt": 1798298943915,
-      "status": "PENDING",
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "settledAt": 1798386605888,
+      "pnl": 5.96,
       "legs": [
         {
           "key": "ab2c8ee57af001c27ae4db05e15e3b00:h2h:away:",
@@ -3978,8 +3978,8 @@
             }
           },
           "formNote": "Forma U5: VDDDD vs VVDDV · FG%/3P%: 44.9%/37.1% vs 47.1%/37.4% · Defesa (pts sofr./j): 118.6 vs 107.2 · Fund. 92/100 (+10.0%)",
-          "status": "PENDING",
-          "score": null,
+          "status": "GREEN",
+          "score": "100 - 122",
           "closeOdd": 1.31,
           "clv": 0
         },
@@ -4476,8 +4476,8 @@
             }
           },
           "formNote": "Forma U5: DDVVD vs EVEVE · Remates à baliza: 3.3 vs 7.3/j · Defesa (golos sofr./j): 1.8 vs 1.4 · Fund. 92/100 (+10.0%)",
-          "status": "PENDING",
-          "score": null,
+          "status": "GREEN",
+          "score": "0 - 3",
           "closeOdd": 1.51,
           "clv": 0.0132
         }

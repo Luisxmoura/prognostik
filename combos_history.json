@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798383502303,
+  "updatedAt": 1798386624307,
   "days": [
     {
       "date": "2026-12-27",
@@ -153,8 +153,8 @@
               "label": "Vencedor Memphis Grizzlies",
               "odd": 1.31,
               "pModel": 0.7121,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "100 - 122"
             }
           ]
         },
@@ -165,9 +165,9 @@
           "pModel": 0.1239,
           "ev": 0.3592,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -10,
+          "status": "RED",
+          "settledAt": 1798386606828,
           "legs": [
             {
               "key": "ab2c8ee57af001c27ae4db05e15e3b00:totals:under:219.5",
@@ -185,8 +185,8 @@
               "label": "Menos de 219.5 pontos",
               "odd": 2,
               "pModel": 0.5286,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "100 - 122"
             },
             {
               "key": "bcbe960e6a5b39536305f784e72be6c9:totals:under:2.5",

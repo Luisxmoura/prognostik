@@ -1,6 +1,86 @@
 {
-  "updatedAt": 1798383502345,
+  "updatedAt": 1798386624328,
   "alerts": [
+    {
+      "id": "set_sim_basket_1798298943915_4dx9_GREEN",
+      "type": "settled",
+      "at": 1798386624327,
+      "title": "🟢 GREEN (+6.04€) — 🏀 Especialista Basket",
+      "body": "Memphis Grizzlies -8.5 (Los Angeles Clippers - Memphis Grizzlies) · 🏁 100 - 122 · Banca 104.87€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_futebol_1798298943915_x5jo_GREEN",
+      "type": "settled",
+      "at": 1798386624327,
+      "title": "🟢 GREEN (+5.80€) — ⚽ Especialista Futebol",
+      "body": "Vencedor Union Saint-Gilloise (Standard Liege - Union Saint-Gilloise) · 🏁 0 - 3 · Banca 156.18€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_futebol_1798298943915_eh4s_GREEN",
+      "type": "settled",
+      "at": 1798386624327,
+      "title": "🟢 GREEN (+17.07€) — ⚽ Especialista Futebol",
+      "body": "Vencedor SK Beveren (RAAL La Louvière - SK Beveren) · 🏁 0 - 1 · Banca 156.18€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_valor_1798298943915_dhcu_GREEN",
+      "type": "settled",
+      "at": 1798386624327,
+      "title": "🟢 GREEN (+10.66€) — 💎 Caçador de Valor",
+      "body": "Memphis Grizzlies -8.5 (Los Angeles Clippers - Memphis Grizzlies) · 🏁 100 - 122 · Banca 155.72€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_valor_1798298943915_9ald_GREEN",
+      "type": "settled",
+      "at": 1798386624327,
+      "title": "🟢 GREEN (+5.84€) — 💎 Caçador de Valor",
+      "body": "Vencedor Union Saint-Gilloise (Standard Liege - Union Saint-Gilloise) · 🏁 0 - 3 · Banca 155.72€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_conservador_1798298943915_9jdl_GREEN",
+      "type": "settled",
+      "at": 1798386624327,
+      "title": "🟢 GREEN (+2.95€) — 🛡️ O Conservador",
+      "body": "Vencedor Memphis Grizzlies (Los Angeles Clippers - Memphis Grizzlies) · 🏁 100 - 122 · Banca 95.16€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_tk_combinadas_1798298943915_1_GREEN",
+      "type": "settled",
+      "at": 1798386624327,
+      "title": "🟢 GREEN (+5.96€) — 🎯 Estrategista Combinadas",
+      "body": "Dupla Estrategista Combinadas · Banca 91.46€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "inj_1d08c42d1c7e9e05aa7999caa59e843d_away_isaiah_hartenstein",
+      "type": "injury",
+      "at": 1798386624327,
+      "title": "🚑 Baixa crítica: Oklahoma City Thunder",
+      "body": "Isaiah Hartenstein (8.6 pts · 27 min) — Out para Houston Rockets - Oklahoma City Thunder",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_6096ed1bf26268622d4bc6f3da0f0c7d_away_coby_white",
+      "type": "injury",
+      "at": 1798386624327,
+      "title": "🚑 Baixa crítica: Charlotte Hornets",
+      "body": "Coby White (18.1 pts · 26 min) — Out para Miami Heat - Charlotte Hornets",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_5629844b64f516e3ac845e724ab277ff_home_franz_wagner",
+      "type": "injury",
+      "at": 1798386624327,
+      "title": "🚑 Baixa crítica: Orlando Magic",
+      "body": "Franz Wagner (24.7 pts · 36 min) — Out para Orlando Magic - Milwaukee Bucks",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "recheck_1798383502336",
       "type": "recheck",
@@ -120,86 +200,6 @@
       "title": "🟢 GREEN (+12.38€) — 💎 Caçador de Valor",
       "body": "Vencedor Manchester City (Newcastle United - Manchester City) · 🏁 1 - 2 · Banca 128.45€",
       "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_conservador_1798298943915_w2cf_GREEN",
-      "type": "settled",
-      "at": 1798328441548,
-      "title": "🟢 GREEN (+3.52€) — 🛡️ O Conservador",
-      "body": "Dupla Hipótese Empate ou Manchester City (X2) (Newcastle United - Manchester City) · 🏁 1 - 2 · Banca 92.21€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_valor_1798215113032_oynj_RED",
-      "type": "settled",
-      "at": 1798311172495,
-      "title": "🔴 RED (-10.00€) — 💎 Caçador de Valor",
-      "body": "Vencedor Everton (Everton - Sunderland) · 🏁 0 - 2 · Banca 116.07€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_conservador_1798215113032_d94h_GREEN",
-      "type": "settled",
-      "at": 1798311172495,
-      "title": "🟢 GREEN (+2.50€) — 🛡️ O Conservador",
-      "body": "Dupla Hipótese West Ham United ou Empate (1X) (West Ham United - Norwich City) · 🏁 1 - 1 · Banca 88.69€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_conservador_1798215113032_355n_VOID",
-      "type": "settled",
-      "at": 1798311172495,
-      "title": "⚪ VOID (+0.00€) — 🛡️ O Conservador",
-      "body": "DNB Wolverhampton Wanderers (Empate Anula) (Wolverhampton Wanderers - Swansea City) · 🏁 2 - 2 · Banca 88.69€",
-      "badge": "⚪ VOID"
-    },
-    {
-      "id": "set_sim_futebol_1798128222555_m113_RED",
-      "type": "settled",
-      "at": 1798311172495,
-      "title": "🔴 RED (-10.00€) — ⚽ Especialista Futebol",
-      "body": "Vencedor Derby County (Preston North End - Derby County) · 🏁 1 - 1 · Banca 121.02€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_futebol_1798128222555_o8s5_GREEN",
-      "type": "settled",
-      "at": 1798311172495,
-      "title": "🟢 GREEN (+18.00€) — ⚽ Especialista Futebol",
-      "body": "Vencedor Cercle Brugge KSV (KV Kortrijk - Cercle Brugge KSV) · 🏁 0 - 1 · Banca 121.02€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_valor_1798128222555_6lak_RED",
-      "type": "settled",
-      "at": 1798311172495,
-      "title": "🔴 RED (-10.00€) — 💎 Caçador de Valor",
-      "body": "Vencedor Derby County (Preston North End - Derby County) · 🏁 1 - 1 · Banca 116.07€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_valor_1798128222555_4k92_GREEN",
-      "type": "settled",
-      "at": 1798311172495,
-      "title": "🟢 GREEN (+11.80€) — 💎 Caçador de Valor",
-      "body": "Vencedor Birmingham City (Blackburn Rovers - Birmingham City) · 🏁 0 - 2 · Banca 116.07€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_valor_1798128222555_ta5r_GREEN",
-      "type": "settled",
-      "at": 1798311172495,
-      "title": "🟢 GREEN (+9.70€) — 💎 Caçador de Valor",
-      "body": "Vencedor Brighton and Hove Albion (Fulham - Brighton and Hove Albion) · 🏁 0 - 4 · Banca 116.07€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "inj_de67d90d643a0a3e7b6c41da95a1a0a5_home_kyshawn_george",
-      "type": "injury",
-      "at": 1798311172495,
-      "title": "🚑 Baixa crítica: Washington Wizards",
-      "body": "Kyshawn George (17.6 pts · 34 min) — Out para Washington Wizards - Portland Trail Blazers",
-      "badge": "🚑 Baixa crítica"
     }
   ]
 }
