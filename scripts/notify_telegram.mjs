@@ -115,34 +115,61 @@ export function buildAlertMessages({
     }
   }
 
-  // 1) Apostas de Alta Convicção (novas)
-  const highConv = [];
-  for (const p of newPicks) {
-    if (p.legacy) continue;
-    const isHigh = Number(p.fundScore ?? 0) >= 68 || p.stakeTier === 'alta' || Number(p.ev ?? 0) >= 0.045;
-    if (isHigh) highConv.push(p);
+  // 1) Previsões pré-jogo dos agentes (agrupadas por agente — todas as picks do lançamento)
+  const byAgentNew = new Map();
+  for (const x of [...newPicks, ...newTickets]) {
+    if (!x || x.legacy) continue;
+    const aid = x.agentId || (Array.isArray(x.legs) ? 'combinadas' : 'valor');
+    if (!byAgentNew.has(aid)) byAgentNew.set(aid, []);
+    byAgentNew.get(aid).push(x);
   }
-  for (const tk of newTickets) {
-    if (tk.legacy) continue;
-    if (Number(tk.fundScore ?? 0) >= 65 || tk.stakeTier === 'alta') highConv.push(tk);
-  }
-  for (const x of highConv.slice(0, 6)) {
-    const agName = AGENT_NAMES[x.agentId] || x.agentId || 'Agente';
-    const isCombo = Array.isArray(x.legs);
-    const title = isCombo ? `${agName}: ${x.title}` : `${agName}: ${x.label}`;
-    const matchTxt = isCombo ? `${x.legs.length} jogos` : `${x.home} - ${x.away}`;
-    const fundTxt = x.fundScore != null ? ` · Fund. ${x.fundScore}/100` : '';
-    const reason = !isCombo && x.scouting?.reasons?.[0] ? ` · ${x.scouting.reasons[0]}` : '';
-    const body = `${matchTxt} @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€${fundTxt}${reason}`;
+  const dayKey = new Date(now).toISOString().slice(0, 10);
+  for (const [aid, items] of byAgentNew.entries()) {
+    const agName = AGENT_NAMES[aid] || agById.get(aid)?.name || aid;
+    const hasHigh = items.some((x) => Number(x.fundScore ?? 0) >= 68 || x.stakeTier === 'alta' || Number(x.ev ?? 0) >= 0.045);
+    const badge = hasHigh ? '🔥 Alta convicção' : '🩺 Pré-jogo';
+    if (items.length === 1) {
+      const x = items[0];
+      const isCombo = Array.isArray(x.legs);
+      const title = isCombo ? `${agName}: ${x.title}` : `${agName}: ${x.label}`;
+      const matchTxt = isCombo ? `${x.legs.length} jogos` : `${x.home} - ${x.away}`;
+      const dt = !isCombo && x.commenceTime ? fmtDt(x.commenceTime) : '';
+      const fundTxt = x.fundScore != null ? ` · Fund. ${x.fundScore}/100` : '';
+      const reason = !isCombo && x.scouting?.reasons?.[0] ? ` · ${x.scouting.reasons[0]}` : '';
+      const body = `${matchTxt}${dt ? ` · 🕒 ${dt}` : ''} @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€${fundTxt}${reason}`;
+      alerts.push({
+        id: `conv_${x.id}`,
+        type: 'conviction',
+        at: now,
+        title,
+        body,
+        badge,
+      });
+      lines.push(`${hasHigh ? '🔥' : '🩺'} <b>${esc(title)}</b>\n${esc(body)}`);
+      continue;
+    }
+    const itemLines = items.slice(0, 8).map((x) => {
+      const isCombo = Array.isArray(x.legs);
+      const fundTxt = x.fundScore != null ? ` · Fund. ${x.fundScore}/100` : '';
+      if (isCombo) {
+        const legTxt = (x.legs || []).map((l) => `${l.label} @${Number(l.odd).toFixed(2)}`).join(' + ');
+        return `• ${x.title} (${legTxt}) @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€${fundTxt}`;
+      }
+      const dt = x.commenceTime ? fmtDt(x.commenceTime) : '';
+      const reason = x.scouting?.reasons?.[0] ? ` · ${x.scouting.reasons[0]}` : '';
+      return `• ${x.label} (${x.home} - ${x.away}${dt ? ` · 🕒 ${dt}` : ''}) @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€${fundTxt}${reason}`;
+    });
+    const title = `${agName} — Previsões Pré-Jogo (${items.length} · boletim médico verificado)`;
+    const body = itemLines.join('\n');
     alerts.push({
-      id: `conv_${x.id}`,
+      id: `batch_${aid}_${dayKey}_${items[0].id}`,
       type: 'conviction',
       at: now,
       title,
       body,
-      badge: '🔥 Alta convicção',
+      badge,
     });
-    lines.push(`🔥 <b>${esc(title)}</b>\n${esc(body)}`);
+    lines.push(`${hasHigh ? '🔥' : '🩺'} <b>${esc(title)}</b>\n${esc(body)}`);
   }
 
   // 2) Resultados Fechados (GREEN / RED / VOID)

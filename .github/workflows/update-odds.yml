@@ -3,7 +3,7 @@ name: Atualizar Odds
 on:
   schedule:
     - cron: '0 9 * * *'    # manhã: resultados pendentes + odds + apostas do agente
-    - cron: '15 */2 * * *' # a cada 2h: fecha apostas terminadas a GREEN/RED (0 créditos API)
+    - cron: '15 */2 * * *' # a cada 2h: fecha apostas GREEN/RED + boletim médico e lança agentes ≤3h antes do 1.º jogo (0 créditos API)
     - cron: '55 23 * * *'  # fim do dia: resultados, banca e aprendizagem do agente
   workflow_dispatch:
     inputs:

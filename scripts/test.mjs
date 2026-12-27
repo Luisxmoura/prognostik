@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gradeOutcome as g, namesMatch as n, buildDailyFiveCombos, buildDailyGoldPicks, pruneCombosHistory, updateAgentClosingLines, extractCandidateLegs, sgTeamMatch, sortLastFiveNewest, normalizeMatchScore, classifySoccerInjury, summarizeInjuryImpact, computeSeasonSplitsFromSchedule, extractStandingsEntries, ESPN_MAP } from './fetch_odds.mjs';
+import { gradeOutcome as g, namesMatch as n, buildDailyFiveCombos, buildDailyGoldPicks, getAgentLaunchStatus, addDailySimulations, pruneCombosHistory, updateAgentClosingLines, extractCandidateLegs, sgTeamMatch, sortLastFiveNewest, normalizeMatchScore, classifySoccerInjury, summarizeInjuryImpact, computeSeasonSplitsFromSchedule, extractStandingsEntries, ESPN_MAP } from './fetch_odds.mjs';
 import { createEmptyAgentsState, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeBankrollScale, computeDynamicStake, computeAgentMerit } from './agents.mjs';
 import { buildAlertMessages, sendTelegramAlert } from './notify_telegram.mjs';
 
@@ -611,4 +611,65 @@ test('ouro & dobradinha diários: seleção hoje/amanhã e alertas Telegram (nov
   assert.ok(setAlerts[0].title.includes('GREEN'));
   assert.ok(setAlerts[1].title.includes('RED'));
   assert.ok(setTg.includes('2 - 0') && setTg.includes('98 - 104'));
+});
+
+test('lançamento JIT pré-jogo por agente: espera pela janela ≤3h, cooldown 16h e alertas agrupados', () => {
+  const t0 = Date.parse('2026-12-27T12:00:00Z');
+  const fStart = new Date(t0 + 2 * 36e5).toISOString();  // futebol daqui a 2h (dentro da janela)
+  const bStart = new Date(t0 + 11 * 36e5).toISOString(); // basket daqui a 11h (fora da janela)
+  const events = [
+    {
+      id: 'jit_f1', sport_key: 'soccer_epl', sport_title: 'EPL',
+      home_team: 'Arsenal', away_team: 'Brighton', commence_time: fStart,
+      bookmakers: [{ key: 'pinnacle', title: 'Pinnacle', markets: [
+        { key: 'h2h', outcomes: [{ name: 'Arsenal', price: 1.55 }, { name: 'Draw', price: 4.10 }, { name: 'Brighton', price: 5.80 }] },
+      ] }],
+    },
+    {
+      id: 'jit_b1', sport_key: 'basketball_nba', sport_title: 'NBA',
+      home_team: 'Boston Celtics', away_team: 'Miami Heat', commence_time: bStart,
+      bookmakers: [{ key: 'pinnacle', title: 'Pinnacle', markets: [
+        { key: 'h2h', outcomes: [{ name: 'Boston Celtics', price: 1.50 }, { name: 'Miami Heat', price: 2.75 }] },
+      ] }],
+    },
+  ];
+  const ctx = {
+    jit_f1: { home: { form: 'WWWWW', avgF: 2.2, avgA: 0.7, injuryImpact: { score: 0 } }, away: { form: 'LLDLL', avgF: 0.8, avgA: 1.9, injuryImpact: { score: 1.8 } } },
+    jit_b1: { home: { form: 'WWWWL', avgF: 118, avgA: 106, injuryImpact: { score: 0 } }, away: { form: 'LLWLL', avgF: 105, avgA: 116, injuryImpact: { score: 1.5 } } },
+  };
+  const st = createEmptyAgentsState();
+  const sim = { model: { buckets: {} }, picks: [], tickets: [] };
+  const fut = st.agents.find((a) => a.id === 'futebol');
+  const bk = st.agents.find((a) => a.id === 'basket');
+
+  assert.equal(getAgentLaunchStatus(fut, sim, events, t0).due, true);
+  assert.equal(getAgentLaunchStatus(bk, sim, events, t0).due, false);
+  assert.equal(getAgentLaunchStatus(bk, sim, events, t0).reason, 'waiting_window');
+
+  const r1 = addDailySimulations(sim, st, events, ctx, [], t0, { jitOnly: true });
+  assert.ok(r1.newPicks.some((p) => p.agentId === 'futebol'), 'futebol deve lançar pré-jogo');
+  assert.ok(!r1.newPicks.some((p) => p.agentId === 'basket'), 'basket NÃO deve lançar 11h antes');
+
+  // Avança para 1h45m antes do tip-off da NBA (21:15 UTC)
+  const tBasket = Date.parse(bStart) - (1.75 * 36e5);
+  assert.equal(getAgentLaunchStatus(bk, sim, events, tBasket).due, true);
+  const r2 = addDailySimulations(sim, st, events, ctx, [], tBasket, { jitOnly: true, onlyAgentIds: new Set(['basket']) });
+  assert.ok(r2.newPicks.some((p) => p.agentId === 'basket'), 'basket deve lançar ≤3h antes do 1.º jogo');
+
+  // Cooldown 16h evita duplo lançamento após a meia-noite UTC
+  const tAfterMidnight = tBasket + 2 * 36e5;
+  assert.equal(getAgentLaunchStatus(bk, sim, events, tAfterMidnight).reason, 'cooldown');
+
+  // Alertas agrupados incluem TODAS as picks do agente (mesmo sem convicção alta)
+  const { alerts: batchAlerts } = buildAlertMessages({
+    newPicks: [
+      { id: 'm1', agentId: 'basket', label: 'Vencedor Celtics', home: 'Celtics', away: 'Heat', odd: 1.50, stake: 6, fundScore: 54, stakeTier: 'moderada', ev: 0.005 },
+      { id: 'm2', agentId: 'basket', label: 'Mais de 218.5 pts', home: 'Lakers', away: 'Suns', odd: 1.90, stake: 5, fundScore: 56, stakeTier: 'moderada', ev: 0.01 },
+    ],
+    agentsState: st,
+    now: tBasket,
+  });
+  assert.equal(batchAlerts.length, 1);
+  assert.ok(batchAlerts[0].title.includes('Previsões Pré-Jogo (2'));
+  assert.ok(batchAlerts[0].body.includes('Vencedor Celtics') && batchAlerts[0].body.includes('Mais de 218.5 pts'));
 });

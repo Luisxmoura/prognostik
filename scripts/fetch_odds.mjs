@@ -905,8 +905,64 @@ export function extractCandidateLegs(events, model, contextMatches = {}) {
 // Ténis: só torneios com resultados verificáveis (ATP/WTA/United Cup). Exibições e ITF ficam de fora.
 const tennisVerifiable = (c) => c.sport !== 'T' || (/atp|wta|united cup|grand slam|davis|billie/i.test(c.league) && !/exhibition|itf|utr/i.test(c.league));
 
-function addDailySimulations(sim, agentsState, events, contextMatches = {}, shadow = []) {
-  const today = new Date().toISOString().slice(0, 10);
+const AGENT_LEAD_WINDOW_MS = 3 * 36e5;    // lança cada agente até 3h antes do seu 1.º jogo (apanha boletim médico fresco)
+const AGENT_PICK_COOLDOWN_MS = 16 * 36e5; // evita duplo lançamento no mesmo dia/noite (ex.: NBA 22h15 → 00h15 UTC)
+const AGENT_MIN_LEAD_MS = 20 * 60 * 1000; // alinha com selectAgentPicks (não aposta em jogos quase a começar)
+
+function eventSportCode(ev) {
+  const sk = String(ev?.sport_key || '');
+  if (sk.startsWith('basketball_')) return 'B';
+  if (sk.startsWith('tennis_')) return 'T';
+  return 'F';
+}
+
+function fmtLeadTime(ms) {
+  const totalMin = Math.max(0, Math.round(ms / 60000));
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  return h > 0 ? `${h}h${String(m).padStart(2, '0')}m` : `${m}m`;
+}
+
+export function getAgentLaunchStatus(agent, sim, events = [], now = Date.now()) {
+  const sports = agent?.strategy?.sports || ['B', 'F', 'T'];
+  let lastCreated = 0;
+  for (const p of sim?.picks || []) {
+    if (!p.legacy && p.agentId === agent.id && Number(p.createdAt) > lastCreated) lastCreated = Number(p.createdAt);
+  }
+  for (const tk of sim?.tickets || []) {
+    if (!tk.legacy && tk.agentId === agent.id && Number(tk.createdAt) > lastCreated) lastCreated = Number(tk.createdAt);
+  }
+  if (lastCreated > 0 && (now - lastCreated) < AGENT_PICK_COOLDOWN_MS) {
+    return { due: false, reason: 'cooldown', lastCreated, nextGameMs: null, leadMs: null, firstMatch: null };
+  }
+
+  let firstEv = null;
+  let nextGameMs = Infinity;
+  for (const ev of events || []) {
+    const sp = eventSportCode(ev);
+    if (!sports.includes(sp)) continue;
+    if (!tennisVerifiable({ sport: sp, league: ev?.sport_title || ev?.sport_key || '' })) continue;
+    const startMs = Date.parse(ev?.commence_time || '');
+    if (!Number.isFinite(startMs) || startMs < now + AGENT_MIN_LEAD_MS) continue;
+    if (startMs < nextGameMs) {
+      nextGameMs = startMs;
+      firstEv = ev;
+    }
+  }
+  if (!firstEv) {
+    return { due: false, reason: 'no_upcoming_games', nextGameMs: null, leadMs: null, firstMatch: null };
+  }
+  const leadMs = nextGameMs - now;
+  const firstMatch = `${firstEv.home_team} - ${firstEv.away_team}`;
+  if (leadMs > AGENT_LEAD_WINDOW_MS) {
+    return { due: false, reason: 'waiting_window', nextGameMs, leadMs, firstMatch };
+  }
+  return { due: true, reason: 'pre_game_window', nextGameMs, leadMs, firstMatch };
+}
+
+export function addDailySimulations(sim, agentsState, events, contextMatches = {}, shadow = [], now = Date.now(), opts = {}) {
+  const jitOnly = opts?.jitOnly !== false;
+  const onlyAgentIds = opts?.onlyAgentIds || null;
   const candidates = extractCandidateLegs(events, sim.model, contextMatches);
   const shadowOpenMap = {};
   for (const s of shadow || []) {
@@ -918,15 +974,21 @@ function addDailySimulations(sim, agentsState, events, contextMatches = {}, shad
   let totalTickets = 0;
   const newPicks = [];
   const newTickets = [];
-  const now = Date.now();
   const perAgentLog = [];
 
   for (const agent of agentsState.agents) {
-    const alreadyToday =
-      sim.picks.some((p) => p.agentId === agent.id && !p.legacy && new Date(p.createdAt).toISOString().slice(0, 10) === today) ||
-      sim.tickets.some((t) => t.agentId === agent.id && !t.legacy && new Date(t.createdAt).toISOString().slice(0, 10) === today);
-    if (alreadyToday) {
-      perAgentLog.push(`${agent.icon} ${agent.name}: já escolheu hoje`);
+    if (onlyAgentIds && !onlyAgentIds.has(agent.id)) continue;
+    const st = getAgentLaunchStatus(agent, sim, events, now);
+    if (st.reason === 'cooldown') {
+      perAgentLog.push(`${agent.icon} ${agent.name}: já lançou neste ciclo (cooldown 16h)`);
+      continue;
+    }
+    if (jitOnly && !st.due) {
+      if (st.reason === 'waiting_window') {
+        perAgentLog.push(`${agent.icon} ${agent.name}: aguarda boletim médico (1.º jogo ${st.firstMatch} em ${fmtLeadTime(st.leadMs)} — lança ≤3h antes)`);
+      } else {
+        perAgentLog.push(`${agent.icon} ${agent.name}: sem jogos elegíveis em breve`);
+      }
       continue;
     }
 
@@ -942,7 +1004,8 @@ function addDailySimulations(sim, agentsState, events, contextMatches = {}, shad
     if (tickets.length) { sim.tickets.unshift(...tickets); newTickets.push(...tickets); }
     totalPicks += picks.length;
     totalTickets += tickets.length;
-    perAgentLog.push(`${agent.icon} ${agent.name}: +${picks.length} simples, +${tickets.length} combinadas`);
+    const leadInfo = st.leadMs != null ? ` (pré-jogo · 1.º jogo em ${fmtLeadTime(st.leadMs)})` : '';
+    perAgentLog.push(`${agent.icon} ${agent.name}: +${picks.length} simples, +${tickets.length} combinadas${leadInfo}`);
   }
 
   sim.picks = sim.picks.slice(0, 500);
@@ -2840,10 +2903,10 @@ async function main() {
     ctxForAlerts = context.matches;
     writeJsonAtomic(root('context.json'), context, 0);
     console.log(`Contexto profundo recolhido (ESPN + SportsGambler + EuroLeague): ${Object.keys(context.matches).length}/${events.length} jogos.`);
-    const r = addDailySimulations(sim, agentsState, events, context.matches, shadow);
+    const r = addDailySimulations(sim, agentsState, events, context.matches, shadow, Date.now(), { jitOnly: true });
     newPicksForAlerts = r.newPicks || [];
     newTicketsForAlerts = r.newTickets || [];
-    console.log(`Novas apostas multi-agente (7 pilares fundamentais): +${r.addedPicks} simples, +${r.addedTickets} combinadas.`);
+    console.log(`Janela pré-jogo multi-agente (≤3h antes do 1.º jogo): +${r.addedPicks} simples, +${r.addedTickets} combinadas.`);
     for (const line of r.perAgentLog) console.log(`  ${line}`);
     // Atualiza contagem "pending" nos stats após adicionar apostas novas
     for (const ag of agentsState.agents) {
@@ -2865,12 +2928,51 @@ async function main() {
       events,
     }, 0);
     console.log(`Odds recolhidas: ${events.length} jogos.`);
+  } else if (eventsForSnapshot.length) {
+    // Execução de 2h (0 créditos API): verifica se algum agente entrou na janela pré-jogo (≤3h)
+    const nowJit = Date.now();
+    const dueAgents = agentsState.agents.filter((ag) => getAgentLaunchStatus(ag, sim, eventsForSnapshot, nowJit).due);
+    if (dueAgents.length) {
+      const dueSports = new Set(dueAgents.flatMap((ag) => ag.strategy?.sports || []));
+      const dueEvents = eventsForSnapshot.filter((ev) => {
+        const startMs = Date.parse(ev?.commence_time || '');
+        return dueSports.has(eventSportCode(ev)) && Number.isFinite(startMs) && startMs >= nowJit + 15 * 60 * 1000 && startMs <= nowJit + 48 * 36e5;
+      });
+      if (dueEvents.length) {
+        const freshCtx = await fetchMatchContext(dueEvents);
+        ctxForAlerts = { ...ctxForAlerts, ...(freshCtx?.matches || {}) };
+        writeJsonAtomic(root('context.json'), { updatedAt: Date.now(), matches: ctxForAlerts }, 0);
+        console.log(`Boletim médico atualizado pré-jogo (0 créditos API): ${Object.keys(freshCtx?.matches || {}).length}/${dueEvents.length} jogos.`);
+      }
+      const r = addDailySimulations(sim, agentsState, eventsForSnapshot, ctxForAlerts, shadow, nowJit, {
+        jitOnly: true,
+        onlyAgentIds: new Set(dueAgents.map((a) => a.id)),
+      });
+      newPicksForAlerts = r.newPicks || [];
+      newTicketsForAlerts = r.newTickets || [];
+      console.log(`Lançamento pré-jogo (0 créditos API): +${r.addedPicks} simples, +${r.addedTickets} combinadas.`);
+      for (const line of r.perAgentLog) console.log(`  ${line}`);
+      for (const ag of agentsState.agents) {
+        ag.stats.pending =
+          sim.picks.filter((p) => p.status === 'PENDING' && p.agentId === ag.id).length +
+          sim.tickets.filter((t) => t.status === 'PENDING' && t.agentId === ag.id).length;
+      }
+    } else {
+      for (const ag of agentsState.agents) {
+        const st = getAgentLaunchStatus(ag, sim, eventsForSnapshot, nowJit);
+        if (st.reason === 'waiting_window') {
+          console.log(`  ${ag.icon} ${ag.name}: aguarda boletim médico (1.º jogo ${st.firstMatch} em ${fmtLeadTime(st.leadMs)})`);
+        }
+      }
+    }
   }
 
   // Atualizar CLV (Closing Line Value) de todas as apostas dos agentes
   updateAgentClosingLines(sim, eventsForSnapshot, shadow);
   // Recalcular stats (incl. CLV) caso tenha havido novas apostas ou novas odds de fecho
-  if (!SETTLE_ONLY || settled.length) reviewAllAgents(agentsState, sim, [], Date.now(), { shadow, contextMatches: ctxForAlerts });
+  if (!SETTLE_ONLY || settled.length || newPicksForAlerts.length || newTicketsForAlerts.length) {
+    reviewAllAgents(agentsState, sim, [], Date.now(), { shadow, contextMatches: ctxForAlerts });
+  }
 
   // Garantir snapshot diário das 5 combinadas + Aposta de Ouro & Dobradinha antes dos alertas
   const { createdGold } = ensureDailyCombosSnapshot(combosHistory, eventsForSnapshot, sim.model, Date.now(), agentsState, ctxForAlerts);
