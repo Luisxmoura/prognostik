@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gradeOutcome as g, namesMatch as n, buildDailyFiveCombos, pruneCombosHistory, updateAgentClosingLines, extractCandidateLegs, sgTeamMatch, sortLastFiveNewest, normalizeMatchScore, classifySoccerInjury, summarizeInjuryImpact, computeSeasonSplitsFromSchedule, extractStandingsEntries, ESPN_MAP } from './fetch_odds.mjs';
-import { createEmptyAgentsState, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeDynamicStake, computeAgentMerit } from './agents.mjs';
+import { createEmptyAgentsState, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeBankrollScale, computeDynamicStake, computeAgentMerit } from './agents.mjs';
 import { buildAlertMessages, sendTelegramAlert } from './notify_telegram.mjs';
 
 test('liquidação', () => {
@@ -507,4 +507,65 @@ test('extractCandidateLegs e agentes exploram Cantos, Cartões, Remates, BTTS e 
   assert.ok(picks.length >= 1, 'Especialista Futebol deve selecionar pelo menos 1 pick em mercados especiais');
   assert.ok(picks.every((p) => ['corners', 'cards', 'sot', 'btts', 'team_totals'].includes(p.market)));
   assert.equal(new Set(picks.map((p) => p.market)).size, picks.length, 'deve diversificar entre mercados diferentes');
+});
+
+test('escala proporcional à banca: tiers, stakes sem teto de 10€, volume de valor e exposição', () => {
+  const st = createEmptyAgentsState();
+  const val = st.agents.find((a) => a.id === 'valor');
+  const comb = st.agents.find((a) => a.id === 'combinadas');
+
+  // Tiers corretos conforme rácio bankCurrent / bankStart (100€)
+  assert.equal(computeBankrollScale(val, 60, false).tierCode, 'defensivo');
+  assert.equal(computeBankrollScale(val, 85, false).tierCode, 'defensivo');
+  assert.equal(computeBankrollScale(val, 100, false).tierCode, 'base');
+  assert.equal(computeBankrollScale(val, 121, false).tierCode, 'expansao');
+  assert.equal(computeBankrollScale(val, 155, false).tierCode, 'aceleracao');
+  assert.equal(computeBankrollScale(val, 220, false).tierCode, 'alta');
+  assert.equal(computeBankrollScale(val, 400, false).tierCode, 'alta');
+
+  // Stakes estritamente crescentes e SEM teto fixo de 10€
+  const cand = { ev: 0.055, fundScore: 70, _w: 1.1 };
+  const s60 = computeDynamicStake({ ...val, bankCurrent: 60 }, cand, 60, false).stake;
+  const s100 = computeDynamicStake({ ...val, bankCurrent: 100 }, cand, 100, false).stake;
+  const s121 = computeDynamicStake({ ...val, bankCurrent: 121 }, cand, 121, false).stake;
+  const s155 = computeDynamicStake({ ...val, bankCurrent: 155 }, cand, 155, false).stake;
+  const s220 = computeDynamicStake({ ...val, bankCurrent: 220 }, cand, 220, false).stake;
+  const s400 = computeDynamicStake({ ...val, bankCurrent: 400 }, cand, 400, false).stake;
+  assert.ok(s60 < s100 && s100 < s121 && s121 < s155 && s155 < s220 && s220 < s400, `stakes devem subir com a banca: ${s60}, ${s100}, ${s121}, ${s155}, ${s220}, ${s400}`);
+  assert.ok(s220 > 15, `banca 220€ deve apostar >15€, obteve ${s220}`);
+  assert.ok(s400 > 30, `banca 400€ deve apostar >30€, obteve ${s400}`);
+
+  // selectAgentPicks desbloqueia mais apostas de alto valor e respeita maxDailyExposure
+  const future = new Date(Date.now() + 24 * 36e5).toISOString();
+  const mkts = ['h2h', 'totals', 'dc', 'dnb', 'btts', 'corners', 'cards', 'sot', 'team_totals', 'h2h'];
+  const cands = Array.from({ length: 10 }, (_, i) => ({
+    key: `sc${i}:m:home:`, eventId: `sc${i}`, sport: 'F', league: 'EPL',
+    home: `TeamH${i}`, away: `TeamA${i}`, commenceTime: future, threeWay: false,
+    market: mkts[i], side: 'home', odd: 1.85, pBase: 0.56, pModel: 0.58, ev: 0.07,
+    refSource: 'Pinnacle', label: `Pick ${i}`,
+  }));
+  const ctx = Object.fromEntries(cands.map((c) => [c.eventId, {
+    home: { form: 'WDWWW', avgF: 2.0, avgA: 0.9, stats: { sotF: 6.0, sotA: 3.0, csRate: 45 }, injuryImpact: { score: 0 } },
+    away: { form: 'LLDLL', avgF: 0.9, avgA: 1.9, stats: { sotF: 3.0, sotA: 5.5, csRate: 15 }, injuryImpact: { score: 1.5 } },
+  }]));
+
+  const poorVal = { ...val, bankCurrent: 85 };
+  const richVal = { ...val, bankCurrent: 200 };
+  const rPoor = selectAgentPicks(poorVal, cands, new Set(), Date.now(), ctx);
+  const rRich = selectAgentPicks(richVal, cands, new Set(), Date.now(), ctx);
+  assert.ok(rRich.picks.length > rPoor.picks.length, `rico (${rRich.picks.length}) deve abrir mais apostas que defensivo (${rPoor.picks.length})`);
+  const sumPoor = rPoor.picks.reduce((a, p) => a + p.stake, 0);
+  const sumRich = rRich.picks.reduce((a, p) => a + p.stake, 0);
+  assert.ok(sumRich > sumPoor, `exposição rica (${sumRich}) > defensiva (${sumPoor})`);
+  assert.ok(sumPoor <= computeBankrollScale(poorVal, 85, false).maxDailyExposure + 0.01);
+  assert.ok(sumRich <= computeBankrollScale(richVal, 200, false).maxDailyExposure + 0.01);
+
+  // Combinadas também desbloqueiam slots extra quando a banca cresce
+  const poorComb = { ...comb, bankCurrent: 85 };
+  const richComb = { ...comb, bankCurrent: 220 };
+  const cPoor = selectAgentPicks(poorComb, cands, new Set(), Date.now(), ctx);
+  const cRich = selectAgentPicks(richComb, cands, new Set(), Date.now(), ctx);
+  assert.ok(cRich.tickets.length > cPoor.tickets.length, `combinadas rico (${cRich.tickets.length}) > defensivo (${cPoor.tickets.length})`);
+  const cSumRich = cRich.tickets.reduce((a, t) => a + t.stake, 0);
+  assert.ok(cSumRich <= computeBankrollScale(richComb, 220, true).maxDailyExposure + 0.01);
 });

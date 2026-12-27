@@ -486,6 +486,63 @@ function findMatchingLiveLeg(item) {
   return all.find(l => l.e === item.eventId && l.g === item.market && l.side === item.side && (item.line == null || Math.abs((l.line ?? -999) - (+item.line)) < 0.1))
     || (item.home && item.away ? all.find(l => norm(EV[l.e]?.[1]) === norm(item.home) && norm(EV[l.e]?.[2]) === norm(item.away) && l.g === item.market && l.side === item.side) : null);
 }
+function fmtEurShort(v) {
+  const n = +v || 0;
+  return Number.isInteger(n) ? `${n}€` : `${n.toFixed(2)}€`;
+}
+function computeBankrollScaleClient(ag, bank, isCombo = ag?.strategy?.mode === 'combos') {
+  const bankStart = Math.max(20, +(ag?.bankStart || 100));
+  const b = Math.max(10, +(bank ?? ag?.bankCurrent ?? bankStart));
+  const ratio = b / bankStart;
+  const basePicks = Math.max(1, +(ag?.strategy?.picksPerDay || (isCombo ? 2 : 3)));
+  let tierCode = 'base', tierLabel = '⚖️ Base', growthMult = 1.00;
+  let minPct = isCombo ? 0.04 : 0.05, maxPct = isCombo ? 0.08 : 0.10;
+  let extraPicks = 0, exposureCapPct = 0.55;
+  if (ratio < 0.90) {
+    tierCode = 'defensivo'; tierLabel = '🛡️ Defensivo';
+    growthMult = clamp(0.70 + (ratio - 0.50) * 0.75, 0.55, 0.92);
+    minPct = isCombo ? 0.025 : 0.03; maxPct = isCombo ? 0.055 : 0.07;
+    extraPicks = -1; exposureCapPct = 0.42;
+  } else if (ratio < 1.12) {
+    tierCode = 'base'; tierLabel = '⚖️ Base'; growthMult = 1.00;
+    minPct = isCombo ? 0.04 : 0.05; maxPct = isCombo ? 0.08 : 0.10;
+    extraPicks = 0; exposureCapPct = 0.55;
+  } else if (ratio < 1.35) {
+    tierCode = 'expansao'; tierLabel = '📈 Expansão'; growthMult = 1.14;
+    minPct = isCombo ? 0.045 : 0.055; maxPct = isCombo ? 0.095 : 0.12;
+    extraPicks = 1; exposureCapPct = 0.65;
+  } else if (ratio < 1.75) {
+    tierCode = 'aceleracao'; tierLabel = '🚀 Aceleração'; growthMult = 1.28;
+    minPct = isCombo ? 0.05 : 0.06; maxPct = isCombo ? 0.11 : 0.14;
+    extraPicks = 2; exposureCapPct = 0.72;
+  } else {
+    tierCode = 'alta'; tierLabel = '👑 Alta Banca'; growthMult = 1.42;
+    minPct = isCombo ? 0.055 : 0.065; maxPct = isCombo ? 0.125 : 0.16;
+    extraPicks = 3; exposureCapPct = 0.75;
+  }
+  const minEur = +Math.max(1, Math.round(b * minPct * 2) / 2).toFixed(2);
+  const maxEur = +Math.max(minEur, Math.round(b * maxPct * 2) / 2).toFixed(2);
+  const picksTarget = clamp(basePicks + extraPicks, 1, isCombo ? 4 : 9);
+  const maxDailyExposure = +(b * exposureCapPct).toFixed(2);
+  return { bank: b, bankStart, ratio: +ratio.toFixed(3), tierCode, tierLabel, growthMult: +growthMult.toFixed(3), minPct, maxPct, minEur, maxEur, basePicks, extraPicks, picksTarget, maxDailyExposure };
+}
+function computeDynamicStakeClient(ag, evVal, fundScore, w = 1, isCombo = false) {
+  const scale = computeBankrollScaleClient(ag, ag?.bankCurrent, isCombo);
+  const b = scale.bank;
+  const rawBase = +(ag?.strategy?.stakePct || (isCombo ? 0.055 : 0.07));
+  const basePct = rawBase >= 0.025 ? rawBase : (isCombo ? 0.055 : 0.07);
+  const edgeMult = evVal >= 0.05 ? 1.25 : evVal >= 0.025 ? 1.12 : evVal >= 0 ? 1.0 : 0.85;
+  const fs = +(fundScore ?? 55);
+  const fundMult = fs >= 68 ? 1.2 : fs >= 58 ? 1.08 : fs < 48 ? 0.82 : 1.0;
+  const peak = Math.max(+(ag?.bankStart || 100), b, ...((ag?.bankHistory || []).map(h => +h.bank || 0)));
+  const dd = peak > 0 ? (peak - b) / peak : 0;
+  const ddMult = dd > 0.2 ? 0.72 : dd > 0.12 ? 0.85 : 1.0;
+  const effPct = clamp(basePct * scale.growthMult * edgeMult * fundMult * Math.sqrt(clamp(w, 0.55, 1.35)) * ddMult, scale.minPct, scale.maxPct);
+  const stake = +clamp(Math.round(b * effPct * 2) / 2, scale.minEur, scale.maxEur).toFixed(2);
+  const pos = (effPct - scale.minPct) / Math.max(0.001, scale.maxPct - scale.minPct);
+  const tier = pos >= 0.70 ? 'alta' : pos >= 0.35 ? 'media' : 'moderada';
+  return { stake, tier, stakeReason: `Convicção ${tier} (${(effPct * 100).toFixed(1)}% de ${b.toFixed(0)}€ · ${scale.tierLabel} · Fund. ${fs})`, scale };
+}
 function pickDailyBetForAgent(ag, existingItems = []) {
   if (!ag || !LEGS.length) return null;
   const s = ag.strategy || {};
@@ -534,25 +591,6 @@ function pickDailyBetForAgent(ag, existingItems = []) {
   if (!pool.length) pool = allPool.filter(l => sports.includes(EV[l.e][0]));
   if (!pool.length) return null;
   pool.sort((a, b) => scoreLeg(b) - scoreLeg(a));
-
-function computeDynamicStakeClient(ag, evVal, fundScore, w = 1, isCombo = false) {
-  const b = Math.max(20, +(ag?.bankCurrent || 100));
-  const rawBase = +(ag?.strategy?.stakePct || (isCombo ? 0.055 : 0.07));
-  const basePct = rawBase >= 0.035 ? rawBase : (isCombo ? 0.055 : 0.07);
-  const edgeMult = evVal >= 0.05 ? 1.25 : evVal >= 0.025 ? 1.12 : evVal >= 0 ? 1.0 : 0.85;
-  const fs = +(fundScore ?? 55);
-  const fundMult = fs >= 68 ? 1.2 : fs >= 58 ? 1.08 : fs < 48 ? 0.82 : 1.0;
-  const peak = Math.max(+(ag?.bankStart || 100), b, ...((ag?.bankHistory || []).map(h => +h.bank || 0)));
-  const dd = peak > 0 ? (peak - b) / peak : 0;
-  const ddMult = dd > 0.2 ? 0.65 : dd > 0.12 ? 0.8 : 1.0;
-  const minPct = isCombo ? 0.04 : 0.05, maxPct = isCombo ? 0.08 : 0.10;
-  const effPct = clamp(basePct * edgeMult * fundMult * Math.sqrt(clamp(w, 0.55, 1.35)) * ddMult, minPct, maxPct);
-  const minEur = Math.min(b * 0.10, b >= 50 ? (isCombo ? 4 : 5) : 2);
-  const maxEur = Math.min(b * 0.12, Math.max(isCombo ? 8 : 10, b * maxPct));
-  const stake = +clamp(Math.round(b * effPct * 2) / 2, minEur, Math.max(minEur, maxEur)).toFixed(2);
-  const tier = effPct >= (isCombo ? 0.068 : 0.085) ? 'alta' : effPct >= (isCombo ? 0.052 : 0.065) ? 'media' : 'moderada';
-  return { stake, tier, stakeReason: `Convicção ${tier} (${(effPct * 100).toFixed(1)}% banca · Fund. ${fs})` };
-}
 
   const now = Date.now();
   const rnd = Math.random().toString(36).slice(2, 6);
@@ -751,15 +789,19 @@ function learnAgentFromSettlement(ag, settledItems, allItems) {
   const peak = Math.max(ag.bankStart || 100, ...ag.bankHistory.map(h => +h.bank || 100));
   const dd = peak > 0 ? (peak - ag.bankCurrent) / peak : 0;
   const isCombo = s.mode === 'combos';
-  const minSp = isCombo ? 0.035 : 0.045, maxSp = isCombo ? 0.08 : 0.10;
+  const sc = computeBankrollScaleClient(ag, ag.bankCurrent, isCombo);
+  const minSp = sc.minPct, maxSp = sc.maxPct;
   const rawSt = +(s.stakePct || (isCombo ? 0.055 : 0.07));
-  const oldStake = rawSt >= 0.035 ? rawSt : (isCombo ? 0.055 : 0.07);
+  const oldStake = rawSt >= 0.025 ? rawSt : (isCombo ? 0.055 : 0.07);
   if (dd >= 0.10) {
-    s.stakePct = +Math.max(minSp, oldStake * 0.85).toFixed(4);
-    if (s.stakePct < oldStake) changes.push(`Proteção de drawdown (${(dd * 100).toFixed(1)}%): stake reduzida ${(oldStake * 100).toFixed(1)}% → ${(s.stakePct * 100).toFixed(1)}%.`);
-  } else if (ag.stats.roi > 0.04 && ag.bankCurrent >= peak * 0.99 && oldStake < maxSp) {
-    s.stakePct = +Math.min(maxSp, oldStake * 1.06).toFixed(4);
-    if (s.stakePct > oldStake) changes.push(`Renda positiva (+${(ag.stats.roi * 100).toFixed(1)}% ROI): stake ajustada ${(oldStake * 100).toFixed(1)}% → ${(s.stakePct * 100).toFixed(1)}%.`);
+    s.stakePct = +clamp(oldStake * 0.85, minSp, maxSp).toFixed(4);
+    if (s.stakePct !== oldStake) changes.push(`Proteção de drawdown (${(dd * 100).toFixed(1)}%): stake ${(oldStake * 100).toFixed(1)}% → ${(s.stakePct * 100).toFixed(1)}% (${sc.tierLabel}).`);
+  } else if (ag.stats.roi > 0.04 && ag.bankCurrent >= peak * 0.99) {
+    s.stakePct = +clamp(oldStake * 1.06, minSp, maxSp).toFixed(4);
+    if (s.stakePct !== oldStake) changes.push(`Renda positiva (+${(ag.stats.roi * 100).toFixed(1)}% ROI): stake ${(oldStake * 100).toFixed(1)}% → ${(s.stakePct * 100).toFixed(1)}% (${sc.tierLabel}).`);
+  }
+  if (sc.tierCode !== 'base') {
+    changes.push(`Escala de banca ${sc.tierLabel}: ${fmtEurShort(sc.minEur)}–${fmtEurShort(sc.maxEur)} · até ${sc.picksTarget} ${isCombo ? 'comb.' : 'apostas'}/dia.`);
   }
 
   if (rCnt > gCnt) {
@@ -861,12 +903,18 @@ function runAgentCycleInternal(ag, sim) {
     settledNow.push(x);
   }
   const learned = learnAgentFromSettlement(ag, settledNow, allArr());
-  // Gerar automaticamente a próxima aposta usando a estratégia acabada de atualizar
-  const nextPick = pickDailyBetForAgent(ag, allArr());
-  if (nextPick) {
+  // Gerar próximas apostas proporcionais à banca atual (mais banca = mais volume de valor)
+  const scNext = computeBankrollScaleClient(ag, ag.bankCurrent, isCombo);
+  const curPend = targetArr.filter(x => (x.agentId || (x.legs ? 'combinadas' : 'valor')) === ag.id && x.status === 'PENDING').length;
+  const toOpen = curPend < scNext.picksTarget
+    ? Math.max(1, Math.min(1 + Math.max(0, scNext.extraPicks), scNext.picksTarget - curPend))
+    : 0;
+  for (let i = 0; i < toOpen; i++) {
+    const nextPick = pickDailyBetForAgent(ag, allArr());
+    if (!nextPick) break;
     (Array.isArray(nextPick.legs) ? sim.tickets : sim.picks).unshift(nextPick);
-    recalcAgentStats(ag, allArr());
   }
+  recalcAgentStats(ag, allArr());
   return { agent: ag, settled: settledNow, ...learned };
 }
 function simulateAgentCycle(agentId) {
@@ -935,10 +983,12 @@ function generateNewPickForAgent(agentId) {
 }
 function buildSpotlightQuote(ag, item, isPreview) {
   const s = ag.strategy || {};
+  const sc = computeBankrollScaleClient(ag, ag.bankCurrent, Array.isArray(item.legs));
+  const stakePctOfBank = ((+item.stake / sc.bank) * 100).toFixed(1);
   const verb = isPreview ? 'Para hoje escolho' : 'A minha aposta do dia é';
   if (Array.isArray(item.legs)) {
     const legDesc = item.legs.map(l => `${l.label} (${l.home} - ${l.away} @${(+l.odd).toFixed(2)})`).join(' + ');
-    return `"${verb} a dupla <b>${clean(legDesc)}</b> com odd combinada <b>@${(+item.odd).toFixed(2)}</b> (prob. conjunta ${pc(item.pModel || 0)}). Avaliei remates/eficiência, defesa, fator casa e boletim médico em cada jogo sem correlação. Stake: <b>${(+item.stake).toFixed(2)}€</b> (${((s.stakePct || 0.01) * 100).toFixed(2)}% da banca)."`;
+    return `"${verb} a dupla <b>${clean(legDesc)}</b> com odd combinada <b>@${(+item.odd).toFixed(2)}</b> (prob. conjunta ${pc(item.pModel || 0)}). Avaliei remates/eficiência, defesa, fator casa e boletim médico em cada jogo sem correlação. Stake: <b>${(+item.stake).toFixed(2)}€</b> (${stakePctOfBank}% da banca · ${sc.tierLabel})."`;
   }
   const liveL = findMatchingLiveLeg(item);
   const lc = liveL ? evalLegContext(liveL) : null;
@@ -965,7 +1015,7 @@ function buildSpotlightQuote(ag, item, isPreview) {
   const wNote = w && Math.abs(w - 1) > 0.005 ? ` Aprendizagem ativa: peso <b>${(+w).toFixed(2)}</b> ${w > 1 ? '↑' : '↓'}.` : '';
   const fundTxt = fScore != null ? ` Fundamento <b>${fScore}/100</b>.` : '';
   const whyTxt = bullets.length ? ` Baseei a decisão nos dados reais (não só na odd): ${clean(bullets.join(' | '))}.${clean(stLine)}` : '';
-  return `"${verb} <b>${clean(item.label)}</b> no jogo <b>${clean(item.home)} - ${clean(item.away)}</b> a <b>@${(+item.odd).toFixed(2)}</b>. Prob. ajustada <b>${pc(pUse)}</b> (EV <b>${sgn(evUse)}</b>).${fundTxt} Stake: <b>${(+item.stake).toFixed(2)}€</b>.${whyTxt}${wNote}"`;
+  return `"${verb} <b>${clean(item.label)}</b> no jogo <b>${clean(item.home)} - ${clean(item.away)}</b> a <b>@${(+item.odd).toFixed(2)}</b>. Prob. ajustada <b>${pc(pUse)}</b> (EV <b>${sgn(evUse)}</b>).${fundTxt} Stake: <b>${(+item.stake).toFixed(2)}€</b> (${stakePctOfBank}% da banca · ${sc.tierLabel}).${whyTxt}${wNote}"`;
 }
 
 function teamFormStr(t){
@@ -3681,14 +3731,15 @@ function renderAgentes(){
     const st = ag.stats || {};
     const pl = +((ag.bankCurrent||100)-(ag.bankStart||100)).toFixed(2);
     const active = activeAgentId === ag.id;
-    const rngTxt = ag.strategy?.mode==='combos' ? '4€–8€' : '5€–10€';
+    const sc = computeBankrollScaleClient(ag);
+    const rngTxt = `${fmtEurShort(sc.minEur)}–${fmtEurShort(sc.maxEur)}`;
     const lrnCnt = (ag.journal||[]).length;
     const clvTxt = st.clvCount ? ` · <span style="white-space:nowrap">CLV ${sgn(st.clvAvg||0)}</span>` : '';
     return`<button type="button" class="ag-card ${active?'active':''}" style="--ac:${ag.color||'#6366f1'}" data-ag="${ag.id}">
       <div class="ag-head"><span class="ag-name">${ag.icon} ${clean(ag.name)}</span><span class="m" style="color:${pl>=0?'var(--g)':'var(--red)'};font-weight:700">${pl>=0?'+':''}${pl.toFixed(2)}€</span></div>
       <div class="ag-bank num">${(+ag.bankCurrent||100).toFixed(2)}€</div>
       <div class="ag-stats"><span>${st.greens||0}G / ${st.reds||0}R</span><span>${st.pending||0} em jogo</span><span>ROI ${st.staked?sgn(st.roi||0):'—'}</span></div>
-      <div class="m" style="font-size:11px">💶 Gestão: <b>${rngTxt}</b>${lrnCnt?` · 🧠 ${lrnCnt}d`:''}${clvTxt}</div>
+      <div class="m" style="font-size:11px">💶 Gestão: <b>${rngTxt}</b> · ${sc.picksTarget}/dia · ${sc.tierLabel}${lrnCnt?` · 🧠 ${lrnCnt}d`:''}${clvTxt}</div>
       <div class="m" style="font-size:11.5px;line-height:1.3">${clean(ag.role)}</div>
     </button>`;
   }).join('')}</div>`;
@@ -3790,7 +3841,9 @@ function renderAgentes(){
       ${memList.length?`<div style="margin-top:8px"><div class="m"><b>Memória episódica (post-mortem):</b></div>${memList.map(m=>`<div class="mem-item ${m.status}">${m.status==='GREEN'?'🟢':'🔴'} <b>${clean(m.match||m.league)}</b> <span class="m">(${clean(m.date)} · @${(+m.odd||0).toFixed(2)})</span> — ${clean(m.lesson)}</div>`).join('')}</div>`:''}
     </div>`;
     const isC = s.mode === 'combos';
-    const stakeBaseEur = Math.max(isC?4:5, Math.min(isC?8:10, (+selAgent.bankCurrent||100) * (+s.stakePct || (isC?0.055:0.07))));
+    const sc = computeBankrollScaleClient(selAgent, selAgent.bankCurrent, isC);
+    const effBasePct = clamp((+s.stakePct || (isC?0.055:0.07)) * sc.growthMult, sc.minPct, sc.maxPct);
+    const stakeBaseEur = +clamp(Math.round(sc.bank * effBasePct * 2) / 2, sc.minEur, sc.maxEur).toFixed(2);
     detailHtml = `<div class="card" style="border-left-color:${selAgent.color||'var(--acc)'};margin-bottom:14px">
       <div class="row" style="margin-top:0"><b>📊 Estratégia &amp; Aprendizagem — ${selAgent.icon} ${clean(selAgent.name)}</b><span class="ai-chip">${last?(last.simulated?'Simulação: ':'Revisão: ')+whenShort(last.at):'Revisão automática às 23:55 UTC'}</span></div>
       <div class="m">${clean(selAgent.role)}</div>
@@ -3798,7 +3851,8 @@ function renderAgentes(){
         <div class="kpi"><small>Prob. mínima</small><b>${pc(s.minProb||0)}</b></div>
         <div class="kpi"><small>EV mínimo</small><b>${sgn(s.minEdge||0)}</b></div>
         <div class="kpi"><small>Odds aceites</small><b>${(+s.minOdd||1).toFixed(2)}–${(+s.maxOdd||3).toFixed(2)}</b></div>
-        <div class="kpi"><small>Stake dinâmica</small><b>${((s.stakePct||(isC?0.055:0.07))*100).toFixed(1)}%</b><small>~${stakeBaseEur.toFixed(1)}€ (${isC?'4€–8€':'5€–10€'})</small></div>
+        <div class="kpi"><small>Stake dinâmica</small><b>${(effBasePct*100).toFixed(1)}%</b><small>~${fmtEurShort(stakeBaseEur)} (${fmtEurShort(sc.minEur)}–${fmtEurShort(sc.maxEur)} · ${sc.tierLabel})</small></div>
+        <div class="kpi"><small>Volume / dia</small><b>${sc.picksTarget} ${isC?'comb.':'apostas'}</b><small>${sc.extraPicks>0?`+${sc.extraPicks} extra valor`:sc.extraPicks<0?'Modo cautela':'Nível base'}</small></div>
       </div>
       ${brainHtml}
       ${(hf?.n||lf?.n)?`<div class="m" style="margin:6px 0">🎯 <b>Aprendizagem por Fundamento:</b> Fund. ≥60: <b>${hf.w||0}/${hf.n||0}</b> (${(hf.pnl||0)>=0?'+':''}${(hf.pnl||0).toFixed(2)}€) · Fund. &lt;60: <b>${lf.w||0}/${lf.n||0}</b> (${(lf.pnl||0)>=0?'+':''}${(lf.pnl||0).toFixed(2)}€) · Atualizações: <b>${lrn.totalUpdates||0}</b></div>`:''}

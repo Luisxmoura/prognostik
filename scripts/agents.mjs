@@ -687,13 +687,100 @@ export function computeContextAdjustment(candidate, ctx, agent = null) {
 }
 
 /**
- * Gestão dinâmica de banca (5€–10€ em simples / 4€–8€ em combinadas para banca de 100€):
- * aumenta a stake quando há forte valor (+EV), fundamento alto e peso positivo no segmento,
+ * Escala proporcional da banca para stakes e volume diário de apostas de maior valor:
+ * quanto maior a banca face à inicial, maiores as stakes (sem teto fixo de 10€)
+ * e mais slots de alto valor são desbloqueados; em drawdown abaixo de 90%,
+ * encolhe automaticamente para proteger o capital.
+ */
+export function computeBankrollScale(agent, bank, isCombo = false) {
+  const bankStart = Math.max(20, Number(agent?.bankStart) || 100);
+  const b = Math.max(10, Number(bank ?? agent?.bankCurrent) || bankStart);
+  const ratio = b / bankStart;
+  const basePicks = Math.max(1, Number(agent?.strategy?.picksPerDay) || (isCombo ? 2 : 3));
+
+  let tierCode = 'base';
+  let tierLabel = '⚖️ Base';
+  let growthMult = 1.00;
+  let minPct = isCombo ? 0.04 : 0.05;
+  let maxPct = isCombo ? 0.08 : 0.10;
+  let extraPicks = 0;
+  let exposureCapPct = 0.55;
+
+  if (ratio < 0.90) {
+    tierCode = 'defensivo';
+    tierLabel = '🛡️ Defensivo';
+    growthMult = clamp(0.70 + (ratio - 0.50) * 0.75, 0.55, 0.92);
+    minPct = isCombo ? 0.025 : 0.03;
+    maxPct = isCombo ? 0.055 : 0.07;
+    extraPicks = -1;
+    exposureCapPct = 0.42;
+  } else if (ratio < 1.12) {
+    tierCode = 'base';
+    tierLabel = '⚖️ Base';
+    growthMult = 1.00;
+    minPct = isCombo ? 0.04 : 0.05;
+    maxPct = isCombo ? 0.08 : 0.10;
+    extraPicks = 0;
+    exposureCapPct = 0.55;
+  } else if (ratio < 1.35) {
+    tierCode = 'expansao';
+    tierLabel = '📈 Expansão';
+    growthMult = 1.14;
+    minPct = isCombo ? 0.045 : 0.055;
+    maxPct = isCombo ? 0.095 : 0.12;
+    extraPicks = 1;
+    exposureCapPct = 0.65;
+  } else if (ratio < 1.75) {
+    tierCode = 'aceleracao';
+    tierLabel = '🚀 Aceleração';
+    growthMult = 1.28;
+    minPct = isCombo ? 0.05 : 0.06;
+    maxPct = isCombo ? 0.11 : 0.14;
+    extraPicks = 2;
+    exposureCapPct = 0.72;
+  } else {
+    tierCode = 'alta';
+    tierLabel = '👑 Alta Banca';
+    growthMult = 1.42;
+    minPct = isCombo ? 0.055 : 0.065;
+    maxPct = isCombo ? 0.125 : 0.16;
+    extraPicks = 3;
+    exposureCapPct = 0.75;
+  }
+
+  const minEur = +Math.max(1, Math.round(b * minPct * 2) / 2).toFixed(2);
+  const maxEur = +Math.max(minEur, Math.round(b * maxPct * 2) / 2).toFixed(2);
+  const picksTarget = clamp(basePicks + extraPicks, 1, isCombo ? 4 : 9);
+  const maxDailyExposure = +(b * exposureCapPct).toFixed(2);
+
+  return {
+    bank: b,
+    bankStart,
+    ratio: +ratio.toFixed(3),
+    tierCode,
+    tierLabel,
+    growthMult: +growthMult.toFixed(3),
+    minPct,
+    maxPct,
+    minEur,
+    maxEur,
+    basePicks,
+    extraPicks,
+    picksTarget,
+    maxDailyExposure,
+  };
+}
+
+/**
+ * Gestão dinâmica proporcional à banca atual (sem teto fixo de 10€):
+ * aumenta a stake e o volume quando a banca cresce e há +EV/fundamento forte,
  * e protege a banca automaticamente em drawdown.
  */
 export function computeDynamicStake(agent, candidate, bank = 100, isCombo = false) {
-  const b = Math.max(20, Number(bank) || 100);
-  const basePct = Number(agent?.strategy?.stakePct) || (isCombo ? 0.055 : 0.07);
+  const scale = computeBankrollScale(agent, bank, isCombo);
+  const b = scale.bank;
+  const rawBase = Number(agent?.strategy?.stakePct) || (isCombo ? 0.055 : 0.07);
+  const basePct = rawBase >= 0.025 ? rawBase : (isCombo ? 0.055 : 0.07);
   const ev = Number(candidate?.ev) || 0;
   const edgeMult = ev >= 0.05 ? 1.25 : ev >= 0.025 ? 1.12 : ev >= 0 ? 1.0 : 0.85;
   const fs = Number(candidate?.fundScore ?? 55);
@@ -705,19 +792,15 @@ export function computeDynamicStake(agent, candidate, bank = 100, isCombo = fals
     ...(agent?.bankHistory || []).map((h) => Number(h.bank) || 0)
   );
   const dd = peak > 0 ? (peak - b) / peak : 0;
-  const ddMult = dd > 0.2 ? 0.65 : dd > 0.12 ? 0.8 : 1.0;
+  const ddMult = dd > 0.2 ? 0.72 : dd > 0.12 ? 0.85 : 1.0;
 
-  const minPct = isCombo ? 0.04 : 0.05;
-  const maxPct = isCombo ? 0.08 : 0.10;
-  const effPct = clamp(basePct * edgeMult * fundMult * Math.sqrt(w) * ddMult, minPct, maxPct);
-
-  const minEur = Math.min(b * 0.10, b >= 50 ? (isCombo ? 4 : 5) : 2);
-  const maxEur = Math.min(b * 0.12, Math.max(isCombo ? 8 : 10, b * maxPct));
+  const effPct = clamp(basePct * scale.growthMult * edgeMult * fundMult * Math.sqrt(w) * ddMult, scale.minPct, scale.maxPct);
   const rawEur = Math.round(b * effPct * 2) / 2;
-  const stake = +clamp(rawEur, minEur, Math.max(minEur, maxEur)).toFixed(2);
-  const tier = effPct >= (isCombo ? 0.068 : 0.085) ? 'alta' : effPct >= (isCombo ? 0.052 : 0.065) ? 'media' : 'moderada';
-  const stakeReason = `Convicção ${tier} (${(effPct * 100).toFixed(1)}% banca · Fund. ${fs})`;
-  return { stake, stakePctEff: +effPct.toFixed(4), tier, stakeReason };
+  const stake = +clamp(rawEur, scale.minEur, scale.maxEur).toFixed(2);
+  const pos = (effPct - scale.minPct) / Math.max(0.001, scale.maxPct - scale.minPct);
+  const tier = pos >= 0.70 ? 'alta' : pos >= 0.35 ? 'media' : 'moderada';
+  const stakeReason = `Convicção ${tier} (${(effPct * 100).toFixed(1)}% de ${b.toFixed(0)}€ · ${scale.tierLabel} · Fund. ${fs})`;
+  return { stake, stakePctEff: +effPct.toFixed(4), tier, stakeReason, scale };
 }
 
 export function computeAgentMerit(agent) {
@@ -742,8 +825,10 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
   const s = agent.strategy;
   const max72 = now + 72 * 36e5;
   const max96 = now + 96 * 36e5;
+  const bank = Math.max(10, Number(agent.bankCurrent) || Number(agent.bankStart) || 100);
+  const bankScale = computeBankrollScale(agent, bank, s.mode === 'combos');
   const onlySpecial = Boolean(options?.onlySpecialMarkets);
-  const maxPicksCap = Number.isFinite(Number(options?.maxPicks)) && Number(options.maxPicks) > 0 ? Number(options.maxPicks) : s.picksPerDay;
+  const maxPicksCap = Number.isFinite(Number(options?.maxPicks)) && Number(options.maxPicks) > 0 ? Number(options.maxPicks) : bankScale.picksTarget;
 
   const enriched = candidates.map((c) => {
     const ctx = contextMatches?.[c.eventId];
@@ -822,7 +907,6 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
     .filter((c) => c._w >= 0.35)
     .sort((a, b) => b._score - a._score);
 
-  const bank = Math.max(20, Number(agent.bankCurrent) || 100);
   const strip = ({ _w, _score, _steamDrop, _backedForm, _backedInjScore, _hasCtx, ...rest }) => rest;
 
   if (s.mode === 'combos') {
@@ -832,21 +916,30 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
       if (seenEv.has(c.eventId)) continue;
       seenEv.add(c.eventId);
       uniqueLegs.push(c);
-      if (uniqueLegs.length >= 6) break;
+      if (uniqueLegs.length >= 9) break;
     }
     const tickets = [];
-    if (uniqueLegs.length >= 2 && s.picksPerDay >= 1) {
-      const legs = uniqueLegs.slice(0, 2);
+    let usedExposure = 0;
+    const pushCombo = (idx, title, legs, bankFactor, minEv = -Infinity, minFund = 0) => {
+      if (tickets.length >= maxPicksCap) return;
       const comboEv = legs.reduce((a, l) => a * l.pModel, 1) * legs.reduce((a, l) => a * l.odd, 1) - 1;
       const comboFund = Math.round(legs.reduce((a, l) => a + (l.fundScore ?? 55), 0) / legs.length);
-      const stk = computeDynamicStake(agent, { ev: comboEv, fundScore: comboFund, _w: (legs[0]._w + legs[1]._w) / 2 }, bank, true);
+      if (comboEv < minEv || comboFund < minFund) return;
+      const stk = computeDynamicStake(agent, { ev: comboEv, fundScore: comboFund, _w: legs.reduce((a, l) => a + l._w, 0) / legs.length }, bank * bankFactor, true);
+      const remaining = bankScale.maxDailyExposure - usedExposure;
+      let finalStake = stk.stake;
+      if (tickets.length >= 1 && remaining < bankScale.minEur) return;
+      if (finalStake > remaining) {
+        finalStake = +Math.max(tickets.length === 0 ? bankScale.minEur : bankScale.minEur, Math.floor(remaining * 2) / 2).toFixed(2);
+      }
+      usedExposure = +(usedExposure + finalStake).toFixed(2);
       tickets.push({
-        id: `tk_${agent.id}_${now}_1`,
+        id: `tk_${agent.id}_${now}_${idx}`,
         agentId: agent.id,
-        title: `Dupla ${agent.name}`,
+        title,
         odd: +legs.reduce((a, l) => a * l.odd, 1).toFixed(2),
         pModel: +legs.reduce((a, l) => a * l.pModel, 1).toFixed(4),
-        stake: stk.stake,
+        stake: finalStake,
         stakeTier: stk.tier,
         stakeReason: stk.stakeReason,
         fundScore: comboFund,
@@ -856,28 +949,18 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
         pnl: 0,
         legs: legs.map((l) => ({ ...strip(l), status: 'PENDING', score: null })),
       });
+    };
+    if (uniqueLegs.length >= 2 && maxPicksCap >= 1) {
+      pushCombo(1, `Dupla ${agent.name}`, uniqueLegs.slice(0, 2), 1.0);
     }
-    if (uniqueLegs.length >= 5 && s.picksPerDay >= 2) {
-      const legs = [uniqueLegs[2], uniqueLegs[3], uniqueLegs[4]];
-      const comboEv = legs.reduce((a, l) => a * l.pModel, 1) * legs.reduce((a, l) => a * l.odd, 1) - 1;
-      const comboFund = Math.round(legs.reduce((a, l) => a + (l.fundScore ?? 55), 0) / legs.length);
-      const stk = computeDynamicStake(agent, { ev: comboEv, fundScore: comboFund, _w: legs.reduce((a, l) => a + l._w, 0) / legs.length }, bank * 0.85, true);
-      tickets.push({
-        id: `tk_${agent.id}_${now}_2`,
-        agentId: agent.id,
-        title: `Tripla ${agent.name}`,
-        odd: +legs.reduce((a, l) => a * l.odd, 1).toFixed(2),
-        pModel: +legs.reduce((a, l) => a * l.pModel, 1).toFixed(4),
-        stake: stk.stake,
-        stakeTier: stk.tier,
-        stakeReason: stk.stakeReason,
-        fundScore: comboFund,
-        createdAt: now,
-        status: 'PENDING',
-        settledAt: null,
-        pnl: 0,
-        legs: legs.map((l) => ({ ...strip(l), status: 'PENDING', score: null })),
-      });
+    if (uniqueLegs.length >= 5 && maxPicksCap >= 2) {
+      pushCombo(2, `Tripla ${agent.name}`, [uniqueLegs[2], uniqueLegs[3], uniqueLegs[4]], 0.88);
+    }
+    if (uniqueLegs.length >= 7 && maxPicksCap >= 3) {
+      pushCombo(3, `Dupla Expansão ${agent.name}`, [uniqueLegs[5], uniqueLegs[6]], 0.90, 0, 54);
+    }
+    if (uniqueLegs.length >= 9 && maxPicksCap >= 4) {
+      pushCombo(4, `Dupla Alta Banca ${agent.name}`, [uniqueLegs[7], uniqueLegs[8]], 0.92, 0.01, 56);
     }
     return { picks: [], tickets };
   }
@@ -886,19 +969,31 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
   const usedEvents = new Set();
   const mktCounts = {};
   const maxPerMkt = onlySpecial ? 1 : 2;
+  let usedStake = 0;
   const pickLoop = (enforceMktCap) => {
     for (const c of ranked) {
       if (picks.length >= maxPicksCap) break;
       if (usedEvents.has(c.eventId)) continue;
       if (enforceMktCap && (mktCounts[c.market] || 0) >= maxPerMkt) continue;
+      // Slots extra desbloqueados pela banca exigem valor + fundamento sólidos
+      if (!onlySpecial && picks.length >= bankScale.basePicks) {
+        if (c.ev < Math.max(0.005, s.minEdge) || c.fundScore < 52) continue;
+      }
+      const stk = computeDynamicStake(agent, c, bank, false);
+      let finalStake = stk.stake;
+      if (usedStake + finalStake > bankScale.maxDailyExposure) {
+        const rem = bankScale.maxDailyExposure - usedStake;
+        if (picks.length >= 1 && rem < bankScale.minEur) break;
+        finalStake = +Math.max(bankScale.minEur, Math.floor(rem * 2) / 2).toFixed(2);
+      }
       usedEvents.add(c.eventId);
       mktCounts[c.market] = (mktCounts[c.market] || 0) + 1;
-      const stk = computeDynamicStake(agent, c, bank, false);
+      usedStake = +(usedStake + finalStake).toFixed(2);
       picks.push({
         id: `sim_${agent.id}_${now}_${Math.random().toString(36).slice(2, 6)}`,
         agentId: agent.id,
         ...strip(c),
-        stake: stk.stake,
+        stake: finalStake,
         stakeTier: stk.tier,
         stakeReason: stk.stakeReason,
         createdAt: now,
@@ -1144,15 +1239,16 @@ export function reviewAllAgents(agentsState, sim, settledNow = [], now = Date.no
       lessons.push(`CLV médio: ${clvAvg >= 0 ? '+' : ''}${(clvAvg * 100).toFixed(1)}% em ${clvCount} apostas (${Math.round(clvBeatRate * 100)}% acima do fecho).`);
     }
 
-    // 5) Gestão dinâmica 5%–10%: protege em drawdown (>12%) e acelera em lucro consistente
+    // 5) Gestão dinâmica proporcional à banca: protege em drawdown (>12%) e escala em lucro consistente
+    const scale = computeBankrollScale(agent, agent.bankCurrent, isCombo);
     const peak = Math.max(
       agent.bankStart,
       agent.bankCurrent,
       ...agent.bankHistory.map((h) => Number(h.bank) || 0)
     );
     const dd = peak > 0 ? (peak - agent.bankCurrent) / peak : 0;
-    const minSp = isCombo ? 0.035 : 0.045;
-    const maxSp = isCombo ? 0.08 : 0.10;
+    const minSp = scale.minPct;
+    const maxSp = scale.maxPct;
     const oldStake = s.stakePct;
     if (dd > 0.12) {
       s.stakePct = +clamp(s.stakePct * 0.85, minSp, maxSp).toFixed(4);
@@ -1161,8 +1257,11 @@ export function reviewAllAgents(agentsState, sim, settledNow = [], now = Date.no
       s.stakePct = +clamp(s.stakePct * 1.06, minSp, maxSp).toFixed(4);
       if (s.stakePct > oldStake) lessons.push(`Banca em lucro (+${(roi * 100).toFixed(1)}% ROI): stake aumentada para maximizar retorno.`);
     }
+    if (scale.tierCode !== 'base') {
+      lessons.push(`Gestão de banca ${scale.tierLabel} (${agent.bankCurrent.toFixed(2)}€): stakes ${scale.minEur.toFixed(2)}€–${scale.maxEur.toFixed(2)}€ · até ${scale.picksTarget} apostas/dia.`);
+    }
     if (Math.abs(s.stakePct - oldStake) > 1e-6) {
-      changes.push(`Stake base ${(oldStake * 100).toFixed(1)}% → ${(s.stakePct * 100).toFixed(1)}%`);
+      changes.push(`Stake base ${(oldStake * 100).toFixed(1)}% → ${(s.stakePct * 100).toFixed(1)}% (${scale.tierLabel})`);
     }
 
     // 6) Memória de aprendizagem por Fundamento (alto vs baixo)
@@ -1213,7 +1312,7 @@ export function reviewAllAgents(agentsState, sim, settledNow = [], now = Date.no
       entry.voids += prev.voids;
       entry.pnl = +(entry.pnl + prev.pnl).toFixed(2);
       const isQuietLesson = (l) => /Sem apostas liquidadas/i.test(l);
-      const isDynamicSnapshot = (l) => /^(Calibração:|\d+\/\d+ apostas resolvidas|Brier IA |CLV médio:)/i.test(l);
+      const isDynamicSnapshot = (l) => /^(Calibração:|\d+\/\d+ apostas resolvidas|Brier IA |CLV médio:|Gestão de banca )/i.test(l);
       const isQuietChange = (c) => /^Estratégia mantida\.$/i.test(c);
       const prevReal = (prev.lessons || []).filter((l) => !isQuietLesson(l) && !isDynamicSnapshot(l));
       const mergedLessons = [...new Set([...lessons.filter((l) => !isQuietLesson(l)), ...prevReal])];
