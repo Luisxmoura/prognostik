@@ -987,6 +987,68 @@ html[data-theme="light"] .gold-pick-card.gold-combo{
   background:#ffffff;
 }
 .gold-n-btn.on{background:var(--acc2)!important;color:#050a14!important}
+
+/* 🎰 Euromilhões Prognostik (Jackpot inteligente) */
+.euro-card{
+  background:linear-gradient(135deg,#0d1b30 0%,#12132b 60%,#1c1228 100%);
+  border:2px solid var(--warn);
+  border-radius:var(--r);
+  padding:15px 16px;
+  margin-bottom:14px;
+  box-shadow:0 0 22px rgba(255,209,102,.18),0 0 12px rgba(255,79,121,.12);
+}
+html[data-theme="light"] .euro-card{
+  background:linear-gradient(135deg,#fffbeb 0%,#fff1f2 100%);
+  border-color:#d97706;
+  box-shadow:0 8px 24px rgba(217,119,6,.14);
+}
+.euro-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.euro-title-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.euro-title{font-size:16px;font-weight:800;letter-spacing:.03em}
+.euro-tag{
+  display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;
+  font-size:10px;font-weight:800;letter-spacing:.08em;
+  background:rgba(255,79,121,.18);color:#ff7b9b;border:1px solid rgba(255,79,121,.5);
+}
+html[data-theme="light"] .euro-tag{background:#ffe4e6;color:#be123c;border-color:#fda4af}
+.euro-odd-big{
+  display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;
+  font-size:18px;font-weight:800;color:#050a14;
+  background:linear-gradient(135deg,#ffd166,#ff8c42);
+  box-shadow:0 0 14px rgba(255,209,102,.35);white-space:nowrap;
+}
+.euro-n-btn.on,.euro-stk-btn.on{background:linear-gradient(135deg,#ffd166,#ff4f79)!important;color:#050a14!important}
+.euro-payout-bar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:8px 11px;margin-bottom:11px;border-radius:10px;
+  background:rgba(255,209,102,.08);border:1px dashed rgba(255,209,102,.42);
+}
+html[data-theme="light"] .euro-payout-bar{background:rgba(217,119,6,.07);border-color:rgba(217,119,6,.4)}
+.euro-stk-group{display:flex;align-items:center;gap:6px}
+.euro-win-box{font-size:14px;font-weight:700;display:flex;align-items:center;gap:5px}
+.euro-win-val{font-size:17px;font-weight:800;color:var(--g)}
+.euro-meta{margin-left:auto}
+.euro-legs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.euro-leg-row{
+  display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;
+  background:rgba(148,163,184,.08);border:1px solid var(--line);border-left:3px solid var(--warn);min-width:0;
+}
+.euro-leg-row.F{border-left-color:var(--F)}
+.euro-leg-row.B{border-left-color:var(--B)}
+.euro-leg-row.T{border-left-color:var(--T)}
+html[data-theme="light"] .euro-leg-row{background:rgba(255,255,255,.85)}
+.euro-leg-num{
+  flex-shrink:0;width:22px;height:22px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;color:#050a14;background:var(--warn);
+}
+.euro-leg-mkt{font-size:13px;font-weight:700;line-height:1.25}
+.euro-leg-mkt a{color:var(--ink);text-decoration:none}
+.euro-leg-mkt a:hover{color:var(--acc2);text-decoration:underline}
+@media (max-width:860px){
+  .euro-legs-grid{grid-template-columns:minmax(0,1fr)}
+  .euro-meta{margin-left:0;width:100%}
+}
 .sport-tab.on{
   background:#0d1c34!important;color:#4ce8ff!important;
   border:2px solid #4ce8ff!important;box-shadow:0 0 12px rgba(76,232,255,.22)!important;
@@ -1042,7 +1104,7 @@ html[data-theme="light"] .leg.leg-RED,html[data-theme="light"] .card.bank-bet .l
   .dash-grid,.games-grid,.combos-grid,.live-grid,.bt-grid,.calc-grid,.gold-trio,.agents-grid,.ctx-grid,.kpi-grid,.bkt-grid,.mc-sum-grid,.mc-roster-grid{
     min-width:0;max-width:100%;
   }
-  .dash-card,.gcard,.lcard,.card,.ag-card,.gold-pick-card,.kpi,.ctx-box,.bkt,.gold-leg-row,.spot-pick,.agent-spotlight,.chart-box,.alerts-strip,.risk-box,.poisson-box{
+  .dash-card,.gcard,.lcard,.card,.ag-card,.gold-pick-card,.euro-card,.kpi,.ctx-box,.bkt,.gold-leg-row,.euro-leg-row,.spot-pick,.agent-spotlight,.chart-box,.alerts-strip,.risk-box,.poisson-box{
     min-width:0;max-width:100%;
   }
   .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}

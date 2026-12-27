@@ -331,11 +331,11 @@ async function handleTelegramUpdate(request, env) {
         `✅ <b>Grupo ativado: ${escTg(title)}</b>`,
         '',
         'Este grupo passa a receber automaticamente:',
-        '• 👑 Aposta de Ouro &amp; ⚡ Dobradinha',
+        '• 👑 Aposta de Ouro, ⚡ Dobradinha &amp; 🎰 Euromilhões',
         '• 🩺 Previsões pré-jogo de cada agente',
         '• 🟢 GREEN / 🔴 RED assim que terminam',
         '',
-        'Comandos: /apostas · /ouro · /resumo · /hoje · /jogo · /agentes · /aovivo',
+        'Comandos: /apostas · /ouro · /euromilhoes · /resumo · /hoje · /jogo · /agentes · /aovivo',
         '💬 Para perguntar à IA no grupo, escreve <code>@PrognostikBot &lt;pergunta&gt;</code> ou responde a uma mensagem do bot.',
       ].join('\n'),
       token
@@ -401,6 +401,7 @@ async function handleTelegramUpdate(request, env) {
         '/apostas — Apostas de hoje por convicção e confiança',
         '/hoje — Jogos das próximas 24h e picks dos agentes',
         '/ouro — Aposta Ouro, Dobradinha (~2x) e histórico',
+        '/euromilhoes — Combinada jackpot (alta prob. + odd alta)',
         '/jogo &lt;equipa&gt; — Ficha rápida (odds, 11, lesões e H2H)',
         '/agentes — Banca combinada, ranking, ROI e CLV',
         '/combinadas — As 5 combinadas guardadas mais recentes',
@@ -740,6 +741,10 @@ async function handleTelegramUpdate(request, env) {
           }
           blocks.push([`📜 <b>HISTÓRICO</b> (${oG}G/${oR}R · ${dG}G/${dR}R)`, '', ...hLines].join('\n'));
         }
+        if (latestGoldDay.gold?.euromilhoes) {
+          const eu = latestGoldDay.gold.euromilhoes;
+          blocks.push(`🎰 Euromilhões hoje: <b>@${(+eu.odd).toFixed(2)}</b> (${(eu.legs || []).length}J) — usa /euromilhoes`);
+        }
         await replyTg(chatId, blocks.join('\n\n━━━━━━━━━━━━━━\n\n'), token);
         return json({ ok: true }, 200, '');
       }
@@ -809,6 +814,66 @@ async function handleTelegramUpdate(request, env) {
         for (const x of combo) lines.push(`• ${escTg(x.p.label)} (${escTg(x.p.home)} - ${escTg(x.p.away)}) <b>@${(+x.p.odd).toFixed(2)}</b>`);
       }
       await replyTg(chatId, lines.join('\n'), token);
+      return json({ ok: true }, 200, '');
+    }
+
+    if (cmd === '/euromilhoes' || cmd === '/jackpot') {
+      const combosHist = await fetchSiteJson('combos_history.json');
+      const euroDays = (combosHist?.days || []).filter((d) => d?.gold?.euromilhoes);
+      const latest = euroDays[0] || null;
+      const latestAgeMs = latest ? Date.now() - (Date.parse(`${latest.date}T00:00:00Z`) || 0) : Infinity;
+      if (!latest || latestAgeMs > 72 * 36e5) {
+        await replyTg(
+          chatId,
+          '🎰 O <b>Euromilhões Prognostik</b> do dia é gerado automaticamente no próximo ciclo (0 €).\n\nEnquanto isso, já podes gerar e personalizar (5J / 6J / 7J) no separador <b>🎯 Combinadas</b>:\nhttps://luisxmoura.github.io/prognostik/',
+          token
+        );
+        return json({ ok: true }, 200, '');
+      }
+      const eu = latest.gold.euromilhoes;
+      const oddNum = +eu.odd || 0;
+      const stBadge = (st) => (st === 'GREEN' ? '🟢 GREEN' : st === 'RED' ? '🔴 RED' : st === 'VOID' ? '⚪ VOID' : '⏳ Em jogo');
+      const cleanLbl = (lbl) => String(lbl ?? '').replace(/^Dupla Hipótese\s+/i, '').replace(/\s*\(Empate Anula\)\s*$/i, '').replace(/\s*\(BTTS\)\s*$/i, '').trim();
+      const fmtShortTg = (iso) => {
+        if (!iso) return '';
+        try {
+          const ms = Date.parse(iso);
+          const hh = new Date(ms).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' });
+          const key = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t));
+          if (key(ms) === key(Date.now())) return `Hoje ${hh}`;
+          if (key(ms) === key(Date.now() + 864e5)) return `Amanhã ${hh}`;
+          const wd = new Date(ms).toLocaleDateString('pt-PT', { weekday: 'short', timeZone: 'Europe/Lisbon' }).replace('.', '');
+          return `${wd ? wd[0].toUpperCase() + wd.slice(1) : ''} ${hh}`;
+        } catch {
+          return '';
+        }
+      };
+      const nums = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣'];
+      const legBlocks = (eu.legs || []).map((l, i) => {
+        const lic = l.status === 'GREEN' ? '🟢' : l.status === 'RED' ? '🔴' : l.status === 'VOID' ? '⚪' : (nums[i] || `<b>${i + 1}.</b>`);
+        const dt = fmtShortTg(l.commenceTime);
+        return `${lic} ${escTg(l.home)} vs ${escTg(l.away)}\n👉 <b>${escTg(cleanLbl(l.label))}</b> (@${(+l.odd).toFixed(2)}${dt ? ` · ${escTg(dt)}` : ''})${l.score ? ` · 🏁 ${escTg(l.score)}` : ''}`;
+      });
+      const blocks = [
+        [
+          `🎰 <b>EUROMILHÕES PROGNOSTIK</b> · <b>@${oddNum.toFixed(2)}</b> — ${stBadge(eu.status)}`,
+          `💶 1€ → <b>${oddNum.toFixed(2)}€</b>  |  2€ → <b>${(oddNum * 2).toFixed(2)}€</b>  |  5€ → <b>${(oddNum * 5).toFixed(2)}€</b>`,
+          `📊 Prob. <b>${((+eu.pModel || 0) * 100).toFixed(2)}%</b>  |  Fund. <b>${eu.avgFund ?? '—'}/100</b>`,
+          '',
+          legBlocks.join('\n\n'),
+        ].join('\n'),
+      ];
+      if (euroDays.length > 1) {
+        let eG = 0, eR = 0;
+        const hLines = euroDays.slice(0, 5).map((gd) => {
+          const ex = gd.gold.euromilhoes;
+          if (ex.status === 'GREEN') eG++; else if (ex.status === 'RED') eR++;
+          const ic = ex.status === 'GREEN' ? '🟢' : ex.status === 'RED' ? '🔴' : ex.status === 'VOID' ? '⚪' : '⏳';
+          return `${escTg(gd.date.slice(8, 10))}/${escTg(gd.date.slice(5, 7))} · ${ic} @${(+ex.odd || 0).toFixed(2)} (${(ex.legs || []).length}J)`;
+        });
+        blocks.push([`📜 <b>HISTÓRICO EUROMILHÕES</b> (${eG}G/${eR}R)`, '', ...hLines].join('\n'));
+      }
+      await replyTg(chatId, blocks.join('\n\n━━━━━━━━━━━━━━\n\n'), token);
       return json({ ok: true }, 200, '');
     }
 

@@ -166,7 +166,7 @@ export function buildAlertMessages({
       '',
       `📊 <b>${r.greens}G / ${r.reds}R</b> · <b>${pnlTxt}</b> · Banca <b>${Number(r.totalBank).toFixed(2)}€</b>`,
       ...(r.bestAgent ? [`🏆 Destaque: ${r.bestAgent.icon} <b>${esc(r.bestAgent.name)}</b> (${r.bestAgent.pnl >= 0 ? '+' : ''}${Number(r.bestAgent.pnl).toFixed(2)}€)`] : []),
-      ...(r.gold ? [`👑 Ouro: ${gIc(r.gold.ouroStatus)} ${r.gold.ouroStatus || '⏳'}  |  ⚡ Dobr.: ${gIc(r.gold.dobStatus)} ${r.gold.dobStatus || '⏳'}`] : []),
+      ...(r.gold ? [`👑 Ouro: ${gIc(r.gold.ouroStatus)} ${r.gold.ouroStatus || '⏳'}  |  ⚡ Dobr.: ${gIc(r.gold.dobStatus)} ${r.gold.dobStatus || '⏳'}${r.gold.euroStatus ? `  |  🎰 Euro: ${gIc(r.gold.euroStatus)} ${r.gold.euroStatus}` : ''}`] : []),
       '',
       ...agLines,
       ...(lessons.length ? ['', `🧠 <i>${esc(lessons[0].replace(/^🧠\s*/, ''))}</i>`] : []),
@@ -238,11 +238,57 @@ export function buildAlertMessages({
     alerts.push({ id: `gold_new_${d.id}`, type: 'gold', at: now, title, body, badge: '⚡ Dobradinha', tgHtml });
   }
 
-  // 0b) Resultados da Aposta de Ouro & Dobradinha de Ouro (GREEN / RED / VOID)
+  if (goldNew?.euromilhoes) {
+    const eu = goldNew.euromilhoes;
+    const oddNum = Number(eu.odd || 0);
+    const stk = Number(eu.stake || 2);
+    const ret = Number(eu.potentialReturn || (stk * oddNum));
+    const legsJoined = (eu.legs || [])
+      .map((l) => `• ${l.label} (${l.home} - ${l.away}) @${Number(l.odd).toFixed(2)}`)
+      .join(' | ');
+    const title = `🎰 Euromilhões Prognostik @${oddNum.toFixed(2)} (${eu.date || ''})`;
+    const body = `${legsJoined} · ${stk}€ → ${ret.toFixed(2)}€ · Prob. ${(Number(eu.pModel || 0) * 100).toFixed(2)}% · Fund. ${eu.avgFund ?? '—'}/100`;
+    const legBlocks = (eu.legs || []).map((l, i) => {
+      const dt = l.commenceTime ? fmtDt(l.commenceTime) : '';
+      return `${NUM_ICO[i] || `<b>${i + 1}.</b>`} ${esc(l.home)} vs ${esc(l.away)}\n👉 <b>${esc(cleanBetLabel(l.label))}</b> (@${Number(l.odd).toFixed(2)}${dt ? ` · ${esc(dt)}` : ''})`;
+    });
+    const tgHtml = [
+      `🎰 <b>EUROMILHÕES PROGNOSTIK</b> · <b>@${oddNum.toFixed(2)}</b>`,
+      `💶 ${stk}€ → <b>${ret.toFixed(2)}€</b>  |  📊 ${(Number(eu.pModel || 0) * 100).toFixed(2)}%  |  Fund. ${eu.avgFund ?? '—'}/100`,
+      '',
+      legBlocks.join('\n\n'),
+    ].join('\n');
+    alerts.push({ id: `gold_new_${eu.id}`, type: 'gold', at: now, title, body, badge: '🎰 Euromilhões', tgHtml });
+  }
+
+  // 0b) Resultados da Aposta de Ouro, Dobradinha de Ouro & Euromilhões (GREEN / RED / VOID)
   for (const x of (goldSettled || [])) {
     const ic = x.status === 'GREEN' ? '🟢' : x.status === 'RED' ? '🔴' : '⚪';
-    const isDob = x.kind === 'dobradinha' || Array.isArray(x.legs);
-    if (isDob) {
+    const isEuro = x.kind === 'euromilhoes';
+    const isDob = x.kind === 'dobradinha' || (!isEuro && Array.isArray(x.legs));
+    if (isEuro) {
+      const oddNum = Number(x.odd || 0);
+      const stk = Number(x.stake || 2);
+      const legSummary = (x.legs || [])
+        .map((l) => {
+          const lic = l.status === 'GREEN' ? '🟢' : l.status === 'RED' ? '🔴' : l.status === 'VOID' ? '⚪' : '⏳';
+          return `${lic} ${l.label} (${l.home} - ${l.away}${l.score ? ` · 🏁 ${l.score}` : ''})`;
+        })
+        .join(' | ');
+      const title = `${ic} Euromilhões Prognostik: ${x.status} (${x.date || ''})`;
+      const body = `@${oddNum.toFixed(2)} · ${legSummary}`;
+      const legLines = (x.legs || []).map((l) => {
+        const lic = l.status === 'GREEN' ? '🟢' : l.status === 'RED' ? '🔴' : l.status === 'VOID' ? '⚪' : '⏳';
+        return `${lic} <b>${esc(cleanBetLabel(l.label))}</b>\n   ${esc(l.home)} vs ${esc(l.away)}${l.score ? ` · 🏁 ${esc(l.score)}` : ''}`;
+      });
+      const winLine = x.status === 'GREEN' ? ` · 💶 ${stk}€ → <b>+${(stk * (oddNum - 1)).toFixed(2)}€!</b>` : '';
+      const tgHtml = [
+        `${ic} <b>EUROMILHÕES PROGNOSTIK — ${esc(x.status)}</b> (@${oddNum.toFixed(2)}${winLine})`,
+        '',
+        legLines.join('\n\n'),
+      ].join('\n');
+      alerts.push({ id: `gold_set_${x.id}_${x.status}`, type: 'gold_settled', at: now, title, body, badge: `${ic} Euromilhões ${x.status}`, tgHtml });
+    } else if (isDob) {
       const legSummary = (x.legs || [])
         .map((l) => {
           const lic = l.status === 'GREEN' ? '🟢' : l.status === 'RED' ? '🔴' : l.status === 'VOID' ? '⚪' : '⏳';

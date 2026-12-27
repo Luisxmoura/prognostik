@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gradeOutcome as g, namesMatch as n, buildDailyFiveCombos, buildDailyGoldPicks, getAgentLaunchStatus, addDailySimulations, pruneCombosHistory, updateAgentClosingLines, extractCandidateLegs, sgTeamMatch, sortLastFiveNewest, normalizeMatchScore, classifySoccerInjury, summarizeInjuryImpact, computeSeasonSplitsFromSchedule, extractStandingsEntries, ESPN_MAP } from './fetch_odds.mjs';
+import { gradeOutcome as g, namesMatch as n, buildDailyFiveCombos, buildDailyGoldPicks, buildDailyEuromilhoes, getAgentLaunchStatus, addDailySimulations, pruneCombosHistory, updateAgentClosingLines, extractCandidateLegs, sgTeamMatch, sortLastFiveNewest, normalizeMatchScore, classifySoccerInjury, summarizeInjuryImpact, computeSeasonSplitsFromSchedule, extractStandingsEntries, ESPN_MAP } from './fetch_odds.mjs';
 import { createEmptyAgentsState, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeBankrollScale, computeDynamicStake, computeAgentMerit, isMatchForTodaySlate, recheckUpcomingAgentBets, buildDailyRetrospective } from './agents.mjs';
 import { buildAlertMessages, buildTelegramMessages, sendTelegramAlert } from './notify_telegram.mjs';
 
@@ -785,4 +785,45 @@ test('retrospetiva fim do dia e revisão pré-jogo (confirma, ajusta stake/onze 
   const { alerts: rcOnlyAlerts } = buildAlertMessages({ recheckSummary: rc, agentsState: st, now });
   const rcMsg = buildTelegramMessages(rcOnlyAlerts)[0];
   assert.ok(rcMsg.includes('REVISÃO PRÉ-JOGO') && rcMsg.includes('Vencedor C') && rcMsg.includes('Vencedor E'));
+});
+
+test('euromilhoes prognostik: sweet-spot prob/odd sem lotarias e alertas Telegram (nova + GREEN/RED)', () => {
+  const now = Date.now();
+  const soon = (h) => new Date(now + h * 36e5).toISOString();
+  const st = createEmptyAgentsState();
+  const cands = [
+    // Rejeitáveis: odd baixa demais (@1.18) e lotaria (@12.0)
+    { key: 'low:h2h:home:', eventId: 'ev_low', sport: 'F', sportKey: 'soccer_epl', league: 'EPL', home: 'Fav', away: 'Weak', commenceTime: soon(5), threeWay: true, market: 'h2h', side: 'home', odd: 1.18, pBase: 0.82, pModel: 0.83, ev: -0.02, conf: 88, refSource: 'Pinnacle', label: 'Vencedor Fav' },
+    { key: 'lot:h2h:away:', eventId: 'ev_lot', sport: 'F', sportKey: 'soccer_epl', league: 'EPL', home: 'Big', away: 'Dog', commenceTime: soon(6), threeWay: true, market: 'h2h', side: 'away', odd: 12.0, pBase: 0.08, pModel: 0.10, ev: 0.20, conf: 35, refSource: 'Pinnacle', label: 'Vencedor Dog' },
+    // 6 sweet-spot jogos distintos (@1.78 - @3.10, prob >= 0.36)
+    { key: 'e1:h2h:home:', eventId: 'e1', sport: 'F', sportKey: 'soccer_epl', league: 'EPL', home: 'Chelsea', away: 'Fulham', commenceTime: soon(4), threeWay: true, market: 'h2h', side: 'home', odd: 1.85, pBase: 0.54, pModel: 0.56, ev: 0.036, conf: 74, refSource: 'Pinnacle', label: 'Vencedor Chelsea' },
+    { key: 'e1:totals:over:', eventId: 'e1', sport: 'F', sportKey: 'soccer_epl', league: 'EPL', home: 'Chelsea', away: 'Fulham', commenceTime: soon(4), threeWay: false, market: 'totals', side: 'over', line: 2.5, odd: 1.92, pBase: 0.51, pModel: 0.53, ev: 0.017, conf: 70, refSource: 'Pinnacle', label: 'Mais de 2.5 golos' },
+    { key: 'e2:h2h:away:', eventId: 'e2', sport: 'F', sportKey: 'soccer_spain_la_liga', league: 'La Liga', home: 'Betis', away: 'Atletico', commenceTime: soon(7), threeWay: true, market: 'h2h', side: 'away', odd: 2.15, pBase: 0.46, pModel: 0.49, ev: 0.053, conf: 71, refSource: 'Pinnacle', label: 'Vencedor Atletico' },
+    { key: 'e3:h2h:home:', eventId: 'e3', sport: 'B', sportKey: 'basketball_nba', league: 'NBA', home: 'Nuggets', away: 'Suns', commenceTime: soon(10), threeWay: false, market: 'h2h', side: 'home', odd: 1.95, pBase: 0.52, pModel: 0.54, ev: 0.053, conf: 73, refSource: 'Pinnacle', label: 'Vencedor Nuggets' },
+    { key: 'e4:h2h:away:', eventId: 'e4', sport: 'F', sportKey: 'soccer_italy_serie_a', league: 'Serie A', home: 'Roma', away: 'Inter', commenceTime: soon(14), threeWay: true, market: 'h2h', side: 'away', odd: 2.25, pBase: 0.44, pModel: 0.47, ev: 0.057, conf: 69, refSource: 'Pinnacle', label: 'Vencedor Inter' },
+    { key: 'e5:h2h:home:', eventId: 'e5', sport: 'F', sportKey: 'soccer_germany_bundesliga', league: 'Bundesliga', home: 'Leipzig', away: 'Stuttgart', commenceTime: soon(18), threeWay: true, market: 'h2h', side: 'home', odd: 2.05, pBase: 0.48, pModel: 0.50, ev: 0.025, conf: 72, refSource: 'Pinnacle', label: 'Vencedor Leipzig' },
+    { key: 'e6:h2h:home:', eventId: 'e6', sport: 'F', sportKey: 'soccer_portugal_primeira_liga', league: 'Primeira Liga', home: 'Braga', away: 'Guimaraes', commenceTime: soon(22), threeWay: true, market: 'h2h', side: 'home', odd: 2.40, pBase: 0.41, pModel: 0.44, ev: 0.056, conf: 68, refSource: 'Pinnacle', label: 'Vencedor Braga' },
+  ];
+  const euro = buildDailyEuromilhoes(cands, st, {}, now, 6);
+  assert.ok(euro, 'deve gerar Euromilhões');
+  assert.equal(euro.kind, 'euromilhoes');
+  assert.equal(euro.stake, 2);
+  assert.equal(euro.legs.length, 6);
+  assert.equal(new Set(euro.legs.map((l) => l.eventId)).size, 6, 'sem eventos duplicados');
+  assert.ok(euro.legs.every((l) => l.odd >= 1.65 && l.odd <= 3.80), 'deve rejeitar odds muito baixas ou lotarias');
+  assert.ok(!euro.legs.some((l) => l.eventId === 'ev_low' || l.eventId === 'ev_lot'));
+  assert.ok(euro.odd > 20, `odd total deve ser jackpot (>20), obteve ${euro.odd}`);
+  assert.equal(euro.potentialReturn, +(2 * euro.odd).toFixed(2));
+
+  const { alerts: newAlerts } = buildAlertMessages({ goldNew: { euromilhoes: euro }, agentsState: st, now });
+  const newMsg = buildTelegramMessages(newAlerts)[0];
+  assert.ok(newMsg.includes('EUROMILHÕES PROGNOSTIK'), 'mensagem nova deve conter título Euromilhões');
+  assert.ok(newMsg.includes(`2€ → <b>${euro.potentialReturn.toFixed(2)}€</b>`));
+
+  const winEuro = { ...euro, status: 'GREEN', legs: euro.legs.map((l) => ({ ...l, status: 'GREEN', score: '2 - 1' })) };
+  const loseEuro = { ...euro, id: 'gold_euro_lose', status: 'RED', legs: [{ ...euro.legs[0], status: 'RED', score: '0 - 2' }, ...euro.legs.slice(1)] };
+  const { alerts: setAlerts } = buildAlertMessages({ goldSettled: [winEuro, loseEuro], agentsState: st, now });
+  assert.equal(setAlerts.length, 2);
+  assert.ok(setAlerts[0].tgHtml.includes('EUROMILHÕES PROGNOSTIK — GREEN'));
+  assert.ok(setAlerts[1].tgHtml.includes('EUROMILHÕES PROGNOSTIK — RED'));
 });

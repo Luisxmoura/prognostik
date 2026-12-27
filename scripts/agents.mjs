@@ -1669,6 +1669,8 @@ export function buildDailyRetrospective(agentsState, sim, combosHistory = null, 
       ouroLabel: goldDay.ouro?.label || null,
       dobStatus: goldDay.dobradinha?.status || null,
       dobOdd: goldDay.dobradinha?.odd || null,
+      euroStatus: goldDay.euromilhoes?.status || null,
+      euroOdd: goldDay.euromilhoes?.odd || null,
     } : null,
     agents: byAgent,
     recheck: recheck ? {

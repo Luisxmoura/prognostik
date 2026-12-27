@@ -62,6 +62,10 @@ try { const rc = JSON.parse(localStorage.getItem('prog_risk_cfg_v1') || 'null');
 let btCfg = { bank: 200, target: 'ALL', mode: 'agent' };
 let gFav = false, lvFav = false, resFav = false;
 let goldComboN = 3;
+let euroN = 6;
+let euroStake = 2;
+let euroGen = 0;
+let _euroCache = { key: '', data: null };
 function isFavTeam(name) {
   const k = normMatchName(name || '');
   return Boolean(k && favTeams.includes(k));
@@ -2982,6 +2986,106 @@ function computeGoldTrio(comboN = goldComboN){
   return res;
 }
 
+function computeEuromilhoes(targetN = euroN, genIdx = euroGen){
+  const n = clamp(+targetN || 6, 5, 7);
+  const gKey = `${LEGS.length}|${n}|${genIdx}|${agentsState.updatedAt||0}|${localAgentSim?.updatedAt||0}|${IN_PLAY_EVS.size}|${Object.keys(matchContext).length}|${live?.at||0}`;
+  if (_euroCache.key === gKey && _euroCache.data) return _euroCache.data;
+  const nowMs = Date.now();
+  const isRealMkt = l => l.g === 'h2h' || l.g === 'totals' || l.g === 'spreads';
+  const buildPool = (maxHours, relaxed = false) => {
+    const maxMs = nowMs + maxHours * 36e5;
+    const minP = relaxed ? 0.32 : 0.36;
+    const minO = relaxed ? 1.45 : 1.65;
+    const maxO = relaxed ? 4.10 : 3.80;
+    const minEv = relaxed ? -0.06 : -0.04;
+    const minFund = relaxed ? 44 : 50;
+    const scored = agentEligibleLegs()
+      .filter(l => {
+        if (IN_PLAY_EVS.has(l.e)) return false;
+        if (TM[l.e]) {
+          const tm = Date.parse(TM[l.e]);
+          if (!Number.isFinite(tm) || tm < nowMs + 10 * 60 * 1000 || tm > maxMs) return false;
+        }
+        return l.o >= minO && l.o <= maxO && l.p >= 0.25;
+      })
+      .map(l => {
+        const hasCtx = Boolean(matchContext[l.e]);
+        const c = evalLegContext(l);
+        const votes = agentVotesForLeg(l);
+        const meritSum = +votes.reduce((s, ag) => s + agentMerit(ag), 0).toFixed(2);
+        const pAdj = clamp(c.pAdj || l.p, 0.05, 0.98);
+        const evAdj = Number(c.evAdj ?? ev(pAdj, l.o));
+        const fundScore = Number(c.fundScore || 55);
+        const score = (pAdj ** 1.15) * (l.o ** 0.95) * (1 + Math.max(-0.08, evAdj) * 2.5) * (0.75 + (fundScore / 100) * 0.5) * (1 + meritSum * 0.08);
+        return { l, c: { ...c, pAdj, evAdj, fundScore }, hasCtx, votes, meritSum, score };
+      })
+      .filter(x => x.c.pAdj >= minP && x.c.evAdj >= minEv && (!x.hasCtx || x.c.fundScore >= minFund))
+      .sort((a, b) => b.score - a.score);
+    const byEv = new Map();
+    for (const x of scored) if (!byEv.has(x.l.e)) byEv.set(x.l.e, x);
+    return [...byEv.values()];
+  };
+
+  let pool = buildPool(48, false);
+  if (pool.length < n) {
+    const ext = buildPool(72, false);
+    if (ext.length > pool.length) pool = ext;
+  }
+  if (pool.length < n) {
+    const rel = buildPool(72, true);
+    if (rel.length > pool.length) pool = rel;
+  }
+  const topPool = pool.slice(0, 18);
+  if (topPool.length < 4) {
+    _euroCache = { key: gKey, data: null };
+    return null;
+  }
+
+  let ordered = topPool;
+  if (genIdx > 0 && topPool.length > n) {
+    const span = topPool.length - n + 1;
+    const anchors = topPool.slice(0, 2);
+    const rest = topPool.slice(2);
+    if (rest.length > 0) {
+      const shift = (genIdx * 2) % rest.length;
+      const rot = [...rest.slice(shift), ...rest.slice(0, shift)];
+      ordered = genIdx % 3 === 2
+        ? [...topPool.slice(genIdx % span), ...topPool.slice(0, genIdx % span)]
+        : [...anchors, ...rot];
+    }
+  }
+
+  const chosen = [];
+  let specCnt = 0;
+  for (const x of ordered) {
+    if (chosen.length >= n) break;
+    const isSpec = !isRealMkt(x.l);
+    if (isSpec && specCnt >= 2) continue;
+    chosen.push(x);
+    if (isSpec) specCnt++;
+  }
+  if (chosen.length < 4) {
+    _euroCache = { key: gKey, data: null };
+    return null;
+  }
+  const ls = chosen.map(x => x.l);
+  const odd = +O(ls).toFixed(2);
+  const prob = chosen.reduce((pr, x) => pr * clamp(x.c.pAdj || x.l.p, 0.05, 0.98), 1);
+  const avgFund = Math.round(chosen.reduce((s, x) => s + (x.c.fundScore || 55), 0) / chosen.length);
+  const res = {
+    items: chosen,
+    ids: ls.map(l => l.id).join(','),
+    odd,
+    prob,
+    evVal: ev(prob, odd),
+    avgFund,
+    poolSize: pool.length,
+    targetN: n,
+  };
+  _euroCache = { key: gKey, data: res };
+  return res;
+}
+
 function renderJogos(){
   const groups={};
   for(const l of LEGS)(groups[l.e]||=[]).push(l);
@@ -3456,7 +3560,8 @@ function getLiveSettledCombosDays() {
   }
   let any = false;
   outer: for (const d of daysRaw) {
-    for (const c of (d.combos || [])) {
+    const ticketsToCheck = [...(d.combos || []), ...(d.gold?.euromilhoes ? [d.gold.euromilhoes] : [])];
+    for (const c of ticketsToCheck) {
       if (c.status !== 'PENDING') continue;
       for (const l of (c.legs || [])) {
         if (l.status === 'PENDING' && findFinishedResultForPick(l)) { any = true; break outer; }
@@ -3469,7 +3574,8 @@ function getLiveSettledCombosDays() {
   }
   const cloned = JSON.parse(JSON.stringify(daysRaw));
   for (const d of cloned) {
-    for (const c of (d.combos || [])) {
+    const ticketsToCheck = [...(d.combos || []), ...(d.gold?.euromilhoes ? [d.gold.euromilhoes] : [])];
+    for (const c of ticketsToCheck) {
       if (c.status !== 'PENDING') continue;
       const legs = c.legs || [];
       for (const l of legs) {
@@ -3537,10 +3643,63 @@ function renderCombinadas(){
           }).join('')}
         </div>`;
       }).join('');
-      return `<div class="sec-title"><span>📅 ${clean(dLabel)} (${clean(d.date)})</span><span class="lg-tag">${dg}G / ${dr}R${dp?` · ${dp} em jogo`:''}</span></div><div class="combos-grid">${cards}</div>`;
+      const eu = d.gold?.euromilhoes;
+      const euroHistCard = eu ? (() => {
+        const stB = eu.status==='GREEN'?`<span class="badge b-ok">🟢 GREEN</span>`:eu.status==='RED'?`<span class="badge b-bad">🔴 RED</span>`:eu.status==='VOID'?`<span class="badge b-pend">⚪ Anulada</span>`:`<span class="badge b-pend">⏳ Em jogo</span>`;
+        const rtPill = eu.liveSettled ? `<span class="badge b-ok" style="padding:1px 6px;font-size:10px">⚡ Tempo real</span>` : '';
+        const stk = +eu.stake || 2;
+        const eOdd = +eu.odd || 1;
+        return `<div class="card euro-card bank-bet res-${eu.status}" style="margin-bottom:10px">
+          <div class="row" style="margin-top:0"><b>🎰 ${clean(eu.title || 'Euromilhões Prognostik')} ${rtPill}</b><span style="display:flex;gap:6px;align-items:center">${stB}<span class="euro-odd-big">@${eOdd.toFixed(2)}</span></span></div>
+          <div class="m" style="margin-bottom:8px">💶 ${stk}€ → <b>${(stk*eOdd).toFixed(2)}€</b> · Prob. conjunta <b>${((+eu.pModel||0)*100).toFixed(2)}%</b> · Fund. <b>${eu.avgFund??'—'}/100</b></div>
+          <div class="euro-legs-grid">${(eu.legs||[]).map((l, li) => {
+            const ic = l.status==='GREEN'?'🟢':l.status==='RED'?'🔴':l.status==='VOID'?'⚪':'⏳';
+            return `<div class="leg ${l.sport}${l.status?` leg-${l.status}`:''}"><div><b>${ic} ${li+1}. ${clean(l.label)}</b><div class="m" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">${teamLogoHtml(l.home,l.sport,'',16)}${clean(l.home)} - ${teamLogoHtml(l.away,l.sport,'',16)}${clean(l.away)} · ${whenShort(l.commenceTime)}${l.score?` · 🏁 <b>${clean(l.score)}</b>`:''}</div></div><span class="odd-chip">@${(+l.odd).toFixed(2)}</span></div>`;
+          }).join('')}</div>
+        </div>`;
+      })() : '';
+      return `<div class="sec-title"><span>📅 ${clean(dLabel)} (${clean(d.date)})</span><span class="lg-tag">${dg}G / ${dr}R${dp?` · ${dp} em jogo`:''}</span></div>${euroHistCard}<div class="combos-grid">${cards}</div>`;
     }).join('');
     return switcher + dash + `<div class="m" style="margin-bottom:10px">As 5 sugestões ficam guardadas automaticamente todos os dias (no máximo até <b>7 dias atrás</b>) e fecham a GREEN/RED em tempo real mal os jogos acabam.</div>` + body;
   }
+
+  const euro = computeEuromilhoes(euroN, euroGen);
+  const euroCard = euro ? `<div class="euro-card">
+    <div class="euro-hd">
+      <div class="euro-title-wrap">
+        <span class="euro-title">🎰 Euromilhões Prognostik</span>
+        <span class="euro-tag">JACKPOT INTELIGENTE</span>
+        <div class="gold-n-pills">${[5,6,7].map(n => `<button type="button" class="gold-n-btn euro-n-btn ${euroN===n?'on':''}" data-euron="${n}" ${euro.poolSize<n?'disabled':''}>${n}J</button>`).join('')}</div>
+      </div>
+      <span class="euro-odd-big num">@${euro.odd.toFixed(2)}</span>
+    </div>
+    <div class="euro-payout-bar">
+      <div class="euro-stk-group">
+        <span class="m">Aposta:</span>
+        <div class="gold-n-pills">${[1,2,5].map(s => `<button type="button" class="gold-n-btn euro-stk-btn ${euroStake===s?'on':''}" data-eurostk="${s}">${s}€</button>`).join('')}</div>
+      </div>
+      <div class="euro-win-box">💶 <b>${euroStake}€</b> → <span class="euro-win-val num">${(euroStake*euro.odd).toFixed(2)}€</span></div>
+      <div class="euro-meta m">Prob. <b>${(euro.prob*100).toFixed(2)}%</b> · Fund. <b>${euro.avgFund}/100</b> · EV <b style="color:${euro.evVal>=0?'var(--g)':'var(--warn)'}">${sgn(euro.evVal)}</b></div>
+    </div>
+    <div class="euro-legs-grid">
+      ${euro.items.map((x, idx) => `<div class="euro-leg-row ${EV[x.l.e][0]}">
+        <span class="euro-leg-num">${idx+1}</span>
+        <div style="min-width:0;flex:1">
+          <div class="euro-leg-mkt"><a data-x="${x.l.id}" href="#">${clean(x.l.mkt)}</a> ${aiChip(x.l)}</div>
+          <div class="m" style="font-size:11px;display:flex;align-items:center;gap:4px;flex-wrap:wrap">${teamLogoHtml(EV[x.l.e][1],EV[x.l.e][0],matchContext[x.l.e]?.home?.logo,15)}${clean(EV[x.l.e][1])} - ${teamLogoHtml(EV[x.l.e][2],EV[x.l.e][0],matchContext[x.l.e]?.away?.logo,15)}${clean(EV[x.l.e][2])} <span class="lg-tag" style="font-size:10px;padding:0 5px">${leagueLogoHtml(LG[x.l.e],EVENT_RAW[x.l.e]?.sport_key,12)}${clean(LG[x.l.e]||'')}</span>${TM[x.l.e]?` · 🕒 ${whenShort(TM[x.l.e])}`:''}</div>
+          <div class="m" style="font-size:10.5px">Prob. <b>${pc(x.c.pAdj)}</b> · Fund. <b>${x.c.fundScore}/100</b>${x.votes.length?` · ${x.votes.map(v=>v.icon).join('')}`:''}</div>
+        </div>
+        <span class="odd-chip">@${x.l.o.toFixed(2)}</span>
+      </div>`).join('')}
+    </div>
+    <div class="act-row" style="margin-top:10px">
+      <button type="button" class="btn-pri" data-addcombo="${euro.ids}">+ Boletim</button>
+      <button type="button" data-simleg="${euro.ids}">🧪 10 000×</button>
+      <button type="button" class="btn-ai-mini" data-ask="Analisa o Euromilhões Prognostik de hoje e diz qual a perna mais arriscada">✨ IA</button>
+      <button type="button" data-r="${euro.ids}">+ Banca</button>
+      <button type="button" class="chip" data-a="eurogen">🎲 Nova combinação</button>
+    </div>
+  </div>` : `<div class="euro-card"><div class="euro-hd"><span class="euro-title">🎰 Euromilhões Prognostik</span><span class="euro-tag">AGUARDA JOGOS</span></div><p class="m" style="margin:0">Ainda não existem jogos suficientes no intervalo de odd @1.65–@3.80 com boa probabilidade para montar o jackpot.</p></div>`;
 
   const items = five();
   const cards = items.map(({n,c,i})=>{
@@ -3554,7 +3713,7 @@ function renderCombinadas(){
       <div class="act-row"><button type="button" class="btn-pri" data-addcombo="${c.map(l=>l.id)}">+ Boletim</button><button type="button" data-r="${c.map(l=>l.id)}">+ Banca</button></div>
     </div>`;
   }).join('');
-  return switcher + `<div class="toolbar"><button type="button" class="btn-pri" data-a="gen">🎲 Gerar novas 5</button><button type="button" class="chip ${onlyEV?'on':''}" data-a="ev">Só +EV</button><button type="button" class="chip ${noRisk?'on':''}" data-a="risk">Excluir risco</button><button type="button" class="chip ${sgm?'on':''}" data-a="sgm">Mesmo jogo</button></div><div class="combos-grid">${cards}</div>`;
+  return switcher + euroCard + `<div class="toolbar"><button type="button" class="btn-pri" data-a="gen">🎲 Gerar novas 5</button><button type="button" class="chip ${onlyEV?'on':''}" data-a="ev">Só +EV</button><button type="button" class="chip ${noRisk?'on':''}" data-a="risk">Excluir risco</button><button type="button" class="chip ${sgm?'on':''}" data-a="sgm">Mesmo jogo</button></div><div class="combos-grid">${cards}</div>`;
 }
 
 function renderAgentsCompareChart(list) {
@@ -4589,12 +4748,15 @@ function xray(id){
 
 // ---------- Eventos Globais ----------
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-t],[data-a],[data-x],[data-r],[data-f],[data-w],[data-s],[data-resetodd],[data-clrsearch],[data-expbet],[data-gs],[data-ag],[data-sf],[data-o],[data-slip],[data-addcombo],[data-ask],[data-expand],[data-remleg],[data-swap],[data-simask],[data-simag],[data-genag],[data-followag],[data-delbet],[data-jumpag],[data-jumpbankbet],[data-simleg],[data-lvsp],[data-ressp],[data-loadodd],[data-livematch],[data-livetab],[data-refreshdetail],[data-favteam],[data-goldn],[data-jumpres],[data-cview]');
+  const el = e.target.closest('[data-t],[data-a],[data-x],[data-r],[data-f],[data-w],[data-s],[data-resetodd],[data-clrsearch],[data-expbet],[data-gs],[data-ag],[data-sf],[data-o],[data-slip],[data-addcombo],[data-ask],[data-expand],[data-remleg],[data-swap],[data-simask],[data-simag],[data-genag],[data-followag],[data-delbet],[data-jumpag],[data-jumpbankbet],[data-simleg],[data-lvsp],[data-ressp],[data-loadodd],[data-livematch],[data-livetab],[data-refreshdetail],[data-favteam],[data-goldn],[data-euron],[data-eurostk],[data-jumpres],[data-cview]');
   if(!el)return;
   if(el.tagName==='A')e.preventDefault();
   const d=el.dataset,a=d.a;
   if(d.jumpbankbet!=null){const idx=+d.jumpbankbet;if($('dlg')?.open)$('dlg').close();expandedBankBets.add(idx);tab='Banca';runBankAutoSettle(false);render();return}
   if(d.goldn){goldComboN=clamp(+d.goldn||3,2,4);render();return}
+  if(d.euron){euroN=clamp(+d.euron||6,5,7);euroGen=0;_euroCache={key:'',data:null};render();return}
+  if(d.eurostk){euroStake=+d.eurostk||2;render();return}
+  if(a==='eurogen'){euroGen++;_euroCache={key:'',data:null};render();return}
   if(d.favteam){e.stopPropagation();toggleFavTeam(d.favteam);render();return}
   if(d.livetab){activeMatchTab=d.livetab;renderLiveMatchModal();return}
   if(d.refreshdetail){openLiveMatchModal(d.refreshdetail,true);return}
@@ -5806,10 +5968,12 @@ async function askGemini(userText){
       : []);
 
   const { goldPick, goldDouble, goldCombo } = computeGoldTrio(goldComboN);
+  const euroPick = computeEuromilhoes(euroN, 0);
   const ouro={
     apostaOuro:goldPick?{jogo:game(goldPick.l.e),mkt:goldPick.l.mkt,odd:+goldPick.l.o.toFixed(2),prob:+(goldPick.c.pAdj*100).toFixed(1),ev:+(goldPick.c.evAdj*100).toFixed(1),fund:goldPick.c.fundScore,consenso:`${goldPick.votes.length}/5`}:null,
     dobradinhaOuro:goldDouble?{odd:goldDouble.odd,prob:+(goldDouble.prob*100).toFixed(1),ev:+(goldDouble.evVal*100).toFixed(1),fund:goldDouble.avgFund,pernas:goldDouble.items.map(x=>`${game(x.l.e)}: ${x.l.mkt} @${x.l.o.toFixed(2)}`)}:null,
     combinadaOuro:goldCombo?{jogos:goldCombo.items.length,odd:goldCombo.odd,prob:+(goldCombo.prob*100).toFixed(1),ev:+(goldCombo.evVal*100).toFixed(1),fund:goldCombo.avgFund,pernas:goldCombo.items.map(x=>`${game(x.l.e)}: ${x.l.mkt} @${x.l.o.toFixed(2)}`)}:null,
+    euromilhoesPrognostik:euroPick?{jogos:euroPick.items.length,odd:euroPick.odd,retorno2Eur:+(euroPick.odd*2).toFixed(2),prob:+(euroPick.prob*100).toFixed(2),ev:+(euroPick.evVal*100).toFixed(1),fund:euroPick.avgFund,pernas:euroPick.items.map(x=>`${game(x.l.e)}: ${x.l.mkt} @${x.l.o.toFixed(2)}`)}:null,
   };
 
   const minhaBanca={
@@ -5894,10 +6058,12 @@ DADOS ATUAIS: ${JSON.stringify(dataPack)}`;
 
   // Construir botões de ação rápidos (Boletim / Raio-X / Ouro) abaixo da resposta IA
   const actionBtns=[];
-  if(/\b(ouro|dobradinha|combinada de ouro|duplicar)\b/.test(qNorm)){
+  if(/\b(ouro|dobradinha|combinada de ouro|duplicar|euromilhoes|jackpot)\b/.test(qNorm)){
+    if(euroPick&&/\b(euromilhoes|jackpot)\b/.test(qNorm))actionBtns.push(`<button type="button" class="btn-pri" data-addcombo="${euroPick.ids}">+ Euromilhões @${euroPick.odd.toFixed(2)}</button>`);
     if(goldPick)actionBtns.push(`<button type="button" data-o="${goldPick.l.id}">+ Ouro @${goldPick.l.o.toFixed(2)}</button>`);
     if(goldDouble)actionBtns.push(`<button type="button" class="btn-pri" data-addcombo="${goldDouble.ids}">+ Dobradinha @${goldDouble.odd.toFixed(2)}</button>`);
     if(goldCombo)actionBtns.push(`<button type="button" data-addcombo="${goldCombo.ids}">+ Combinada @${goldCombo.odd.toFixed(2)}</button>`);
+    if(euroPick&&!/\b(euromilhoes|jackpot)\b/.test(qNorm))actionBtns.push(`<button type="button" data-addcombo="${euroPick.ids}">+ Euromilhões @${euroPick.odd.toFixed(2)}</button>`);
   }else if(hits.length){
     const mainHits=hits[0].score>=3.5?[hits[0]]:hits.slice(0,2);
     const seenLeg=new Set();

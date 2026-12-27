@@ -2750,7 +2750,124 @@ export function buildDailyGoldPicks(candidates, agentsState = { agents: [] }, co
     };
   }
 
-  return { ouro, dobradinha };
+  const euromilhoes = buildDailyEuromilhoes(candidates, agentsState, contextMatches, now, 6);
+  return { ouro, dobradinha, euromilhoes };
+}
+
+export function buildDailyEuromilhoes(candidates, agentsState = { agents: [] }, contextMatches = {}, now = Date.now(), targetLegs = 6) {
+  const today = new Date(now).toISOString().slice(0, 10);
+  const minStartMs = now + 15 * 60 * 1000;
+  const max48 = now + 48 * 36e5;
+  const max72 = now + 72 * 36e5;
+  const agents = Array.isArray(agentsState?.agents) ? agentsState.agents : [];
+  const isRealMkt = (mk) => mk === 'h2h' || mk === 'totals' || mk === 'spreads';
+  const clampProb = (v) => Math.max(0.05, Math.min(0.98, Number(v) || 0.5));
+
+  const buildPool = (maxMs, relaxed = false) => {
+    const minP = relaxed ? 0.32 : 0.36;
+    const minO = relaxed ? 1.45 : 1.65;
+    const maxO = relaxed ? 4.10 : 3.80;
+    const minEv = relaxed ? -0.06 : -0.04;
+    const minFund = relaxed ? 44 : 50;
+    const enriched = (candidates || [])
+      .filter((c) => {
+        const tm = Date.parse(c.commenceTime || '');
+        if (!Number.isFinite(tm) || tm < minStartMs || tm > maxMs) return false;
+        if (!tennisVerifiable(c) || (c.sport === 'T' && c.market === 'totals')) return false;
+        const o = Number(c.odd);
+        return Number.isFinite(o) && o >= minO && o <= maxO && Number(c.pModel) >= 0.25;
+      })
+      .map((c) => {
+        const hasCtx = Boolean(contextMatches?.[String(c.eventId)]);
+        const adj = computeContextAdjustment(c, contextMatches?.[String(c.eventId)], null);
+        const votes = agents.filter((ag) => {
+          const s = ag.strategy || {};
+          if (!(s.sports || ['B', 'F', 'T']).includes(c.sport)) return false;
+          if (c.odd < (s.minOdd ?? 1.2) || c.odd > (s.maxOdd ?? 4.5)) return false;
+          if (adj.pAdj < (s.minProb ?? 0.32)) return false;
+          if (adj.evAdj < (s.minEdge ?? -0.02)) return false;
+          return true;
+        });
+        const meritSum = +votes.reduce((s, ag) => s + computeAgentMerit(ag), 0).toFixed(2);
+        const o = Number(c.odd);
+        const pAdj = clampProb(adj.pAdj);
+        const evAdj = Number(adj.evAdj ?? (pAdj * o - 1));
+        const fundScore = Number(adj.fundScore || 55);
+        const score = (pAdj ** 1.15) * (o ** 0.95) * (1 + Math.max(-0.08, evAdj) * 2.5) * (0.75 + (fundScore / 100) * 0.5) * (1 + meritSum * 0.08);
+        return { c, adj: { ...adj, pAdj, evAdj, fundScore }, hasCtx, votes, meritSum, score };
+      })
+      .filter((x) => x.adj.pAdj >= minP && x.adj.evAdj >= minEv && (!x.hasCtx || x.adj.fundScore >= minFund))
+      .sort((a, b) => b.score - a.score);
+
+    const byEv = new Map();
+    for (const x of enriched) {
+      const eid = String(x.c.eventId);
+      if (!byEv.has(eid)) byEv.set(eid, x);
+    }
+    return [...byEv.values()];
+  };
+
+  let pool = buildPool(max48, false);
+  if (pool.length < targetLegs) {
+    const ext = buildPool(max72, false);
+    if (ext.length > pool.length) pool = ext;
+  }
+  if (pool.length < targetLegs) {
+    const rel = buildPool(max72, true);
+    if (rel.length > pool.length) pool = rel;
+  }
+
+  const chosen = [];
+  let specialCount = 0;
+  for (const x of pool) {
+    if (chosen.length >= targetLegs) break;
+    const isSpec = !isRealMkt(x.c.market);
+    if (isSpec && specialCount >= 2) continue;
+    chosen.push(x);
+    if (isSpec) specialCount++;
+  }
+  if (chosen.length < 4) return null;
+
+  const odd = +chosen.reduce((pr, x) => pr * Number(x.c.odd), 1).toFixed(2);
+  const prob = +chosen.reduce((pr, x) => pr * clampProb(x.adj.pAdj), 1).toFixed(5);
+  const avgFund = Math.round(chosen.reduce((s, x) => s + (x.adj.fundScore || 55), 0) / chosen.length);
+  const stake = 2;
+
+  return {
+    id: `gold_euro_${today}`,
+    kind: 'euromilhoes',
+    date: today,
+    title: `Euromilhões Prognostik (${chosen.length}J)`,
+    odd,
+    pModel: prob,
+    ev: +(prob * odd - 1).toFixed(4),
+    avgFund,
+    stake,
+    potentialReturn: +(stake * odd).toFixed(2),
+    pnl: 0,
+    status: 'PENDING',
+    settledAt: null,
+    legs: chosen.map((x) => ({
+      key: x.c.key,
+      eventId: String(x.c.eventId),
+      sport: x.c.sport,
+      sportKey: x.c.sportKey,
+      league: x.c.league,
+      home: x.c.home,
+      away: x.c.away,
+      commenceTime: x.c.commenceTime,
+      threeWay: Boolean(x.c.threeWay),
+      market: x.c.market,
+      side: x.c.side,
+      line: x.c.line ?? null,
+      label: x.c.label,
+      odd: +Number(x.c.odd).toFixed(2),
+      pModel: +x.adj.pAdj.toFixed(4),
+      fundScore: x.adj.fundScore,
+      status: 'PENDING',
+      score: null,
+    })),
+  };
 }
 
 function ensureDailyCombosSnapshot(hist, events, model, now = Date.now(), agentsState = null, contextMatches = {}) {
@@ -2769,17 +2886,24 @@ function ensureDailyCombosSnapshot(hist, events, model, now = Date.now(), agents
     }
     if (day && !day.gold) {
       const g = buildDailyGoldPicks(candidates, agentsState, contextMatches, now);
-      if (g.ouro || g.dobradinha) {
+      if (g.ouro || g.dobradinha || g.euromilhoes) {
         day.gold = g;
         createdGold = g;
-        console.log(`[OURO] Guardado para ${today}: ouro=${g.ouro ? `${g.ouro.label} @${g.ouro.odd}` : 'n/d'} | dobradinha=${g.dobradinha ? `@${g.dobradinha.odd} (${g.dobradinha.legs.length}j)` : 'n/d'}.`);
+        console.log(`[OURO] Guardado para ${today}: ouro=${g.ouro ? `${g.ouro.label} @${g.ouro.odd}` : 'n/d'} | dobradinha=${g.dobradinha ? `@${g.dobradinha.odd} (${g.dobradinha.legs.length}j)` : 'n/d'} | euromilhoes=${g.euromilhoes ? `@${g.euromilhoes.odd} (${g.euromilhoes.legs.length}j)` : 'n/d'}.`);
+      }
+    } else if (day && day.gold && !day.gold.euromilhoes) {
+      const euro = buildDailyEuromilhoes(candidates, agentsState, contextMatches, now, 6);
+      if (euro) {
+        day.gold.euromilhoes = euro;
+        createdGold = { ...(createdGold || {}), euromilhoes: euro };
+        console.log(`[EUROMILHÕES] Guardado (backfill) para ${today}: @${euro.odd} (${euro.legs.length}j, 2€ → ${euro.potentialReturn.toFixed(2)}€).`);
       }
     } else if (!day) {
       const g = buildDailyGoldPicks(candidates, agentsState, contextMatches, now);
-      if (g.ouro || g.dobradinha) {
+      if (g.ouro || g.dobradinha || g.euromilhoes) {
         hist.days.unshift({ date: today, createdAt: now, combos: [], gold: g });
         createdGold = g;
-        console.log(`[OURO] Guardado para ${today}: ouro=${g.ouro ? `${g.ouro.label} @${g.ouro.odd}` : 'n/d'} | dobradinha=${g.dobradinha ? `@${g.dobradinha.odd} (${g.dobradinha.legs.length}j)` : 'n/d'}.`);
+        console.log(`[OURO] Guardado para ${today}: ouro=${g.ouro ? `${g.ouro.label} @${g.ouro.odd}` : 'n/d'} | dobradinha=${g.dobradinha ? `@${g.dobradinha.odd} (${g.dobradinha.legs.length}j)` : 'n/d'} | euromilhoes=${g.euromilhoes ? `@${g.euromilhoes.odd} (${g.euromilhoes.legs.length}j)` : 'n/d'}.`);
       }
     }
   }
@@ -2887,10 +3011,11 @@ async function main() {
   if (combosSettled.length) console.log(`Histórico Combinadas: ${combosSettled.length} combinadas liquidadas.`);
   const goldOuroFlat = combosHistory.days.map((d) => d.gold?.ouro).filter((x) => x && x.status === 'PENDING');
   const goldDobFlat = combosHistory.days.map((d) => d.gold?.dobradinha).filter((x) => x && x.status === 'PENDING');
-  const goldSettled = (goldOuroFlat.length || goldDobFlat.length)
-    ? await settlePendingSimulations({ picks: goldOuroFlat, tickets: goldDobFlat, bankCurrent: 0, model: { buckets: {} } })
+  const goldEuroFlat = combosHistory.days.map((d) => d.gold?.euromilhoes).filter((x) => x && x.status === 'PENDING');
+  const goldSettled = (goldOuroFlat.length || goldDobFlat.length || goldEuroFlat.length)
+    ? await settlePendingSimulations({ picks: goldOuroFlat, tickets: [...goldDobFlat, ...goldEuroFlat], bankCurrent: 0, model: { buckets: {} } })
     : [];
-  if (goldSettled.length) console.log(`Ouro/Dobradinha: ${goldSettled.length} liquidadas (${goldSettled.map((g) => `${g.kind}:${g.status}`).join(', ')}).`);
+  if (goldSettled.length) console.log(`Ouro/Dobradinha/Euromilhões: ${goldSettled.length} liquidadas (${goldSettled.map((g) => `${g.kind}:${g.status}`).join(', ')}).`);
   console.log(`Resultados: ${settled.length} apostas resolvidas. Banca global simulada: ${sim.bankCurrent.toFixed(2)}€`);
   for (const x of settled) console.log(`  [${x.agentId || 'legacy'}] ${x.status.padEnd(5)} ${(x.label || x.title || '').slice(0, 55)} (${x.pnl >= 0 ? '+' : ''}${(+x.pnl).toFixed(2)}€)`);
 
