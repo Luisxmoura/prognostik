@@ -999,7 +999,15 @@ export function addDailySimulations(sim, agentsState, events, contextMatches = {
         .flatMap((t) => (t.legs || []).map((l) => l.eventId)),
     ]);
 
-    const { picks, tickets } = selectAgentPicks(agent, candidates, pendingForAgent, now, contextMatches, shadowOpenMap);
+    const { picks, tickets } = selectAgentPicks(
+      agent,
+      candidates,
+      pendingForAgent,
+      now,
+      contextMatches,
+      shadowOpenMap,
+      jitOnly ? { todayOnly: true } : {}
+    );
     if (picks.length) { sim.picks.unshift(...picks); newPicks.push(...picks); }
     if (tickets.length) { sim.tickets.unshift(...tickets); newTickets.push(...tickets); }
     totalPicks += picks.length;

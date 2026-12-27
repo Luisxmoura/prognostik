@@ -397,7 +397,7 @@ async function handleTelegramUpdate(request, env) {
       const help = [
         '🤖 <b>Prognostik Bot — Comandos</b>',
         '',
-        '/apostas — Apostas ativas dos agentes (ou /apostas futebol)',
+        '/apostas — Apostas de hoje por convicção e confiança',
         '/hoje — Jogos das próximas 24h e picks dos agentes',
         '/ouro — Aposta Ouro, Dobradinha (~2x) e histórico',
         '/jogo &lt;equipa&gt; — Ficha rápida (odds, 11, lesões e H2H)',
@@ -417,6 +417,8 @@ async function handleTelegramUpdate(request, env) {
 
     if (cmd === '/apostas' || cmd === '/picks') {
       const arg = normTg(rawText.replace(/^\/(?:apostas|picks)(?:@[a-z0-9_]+)?\s*/i, '').trim());
+      const tokens = arg ? arg.split(/\s+/) : [];
+      const showAll = tokens.includes('todos') || tokens.includes('semana') || tokens.includes('tudo');
       const aliasMap = {
         conservador: 'conservador', cons: 'conservador',
         valor: 'valor', ev: 'valor', cacador: 'valor',
@@ -424,13 +426,41 @@ async function handleTelegramUpdate(request, env) {
         basket: 'basket', nba: 'basket', basquetebol: 'basket',
         combinadas: 'combinadas', comb: 'combinadas', dupla: 'combinadas', tripla: 'combinadas',
       };
-      const filterId = arg ? (aliasMap[arg.split(/\s+/)[0]] || arg.split(/\s+/)[0]) : '';
+      const agTok = tokens.find((t) => t !== 'todos' && t !== 'semana' && t !== 'tudo' && t !== 'hoje') || '';
+      const filterId = agTok ? (aliasMap[agTok] || agTok) : '';
       const [sim, agData] = await Promise.all([fetchSiteJson('sim.json'), fetchSiteJson('agents.json')]);
       const agentsList = agData?.agents || [];
       const agById = new Map(agentsList.map((a) => [a.id, a]));
       const order = ['conservador', 'valor', 'futebol', 'basket', 'combinadas'];
-      const cutoff = Date.now() - 3 * 36e5;
+      const nowMs = Date.now();
+      const cutoff = nowMs - 3 * 36e5;
       const cleanLbl = (lbl) => String(lbl ?? '').replace(/^Dupla Hipótese\s+/i, '').replace(/\s*\(Empate Anula\)\s*$/i, '').replace(/\s*\(BTTS\)\s*$/i, '').trim();
+      const isTodayTg = (iso) => {
+        const ms = Date.parse(iso || '');
+        if (!Number.isFinite(ms)) return false;
+        try {
+          const dayFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' });
+          const timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', hour: '2-digit', minute: '2-digit', hour12: false });
+          const mDay = dayFmt.format(new Date(ms));
+          if (mDay === dayFmt.format(new Date(nowMs))) return true;
+          if (mDay === dayFmt.format(new Date(nowMs + 864e5))) {
+            const [hh, mm] = timeFmt.format(new Date(ms)).split(':').map(Number);
+            return hh < 5 || (hh === 5 && mm <= 30);
+          }
+          return false;
+        } catch {
+          return ms >= cutoff && ms <= nowMs + 24 * 36e5;
+        }
+      };
+      const convInfo = (x) => {
+        const confPct = Math.round(Number(x?.fundScore ?? x?.conf ?? ((Number(x?.pModel) || 0.5) * 100)));
+        const rawT = String(x?.stakeTier || '').toLowerCase();
+        const tier = (rawT === 'alta' || rawT === 'media' || rawT === 'moderada') ? rawT : (confPct >= 68 ? 'alta' : confPct >= 55 ? 'media' : 'moderada');
+        const rank = tier === 'alta' ? 3 : tier === 'media' ? 2 : 1;
+        const icon = tier === 'alta' ? '🔥' : tier === 'media' ? '⚡' : '🛡️';
+        const label = tier === 'alta' ? 'Alta' : tier === 'media' ? 'Média' : 'Moderada';
+        return { rank, icon, label, confPct };
+      };
       const fmtShortTg = (iso) => {
         if (!iso) return '';
         try {
@@ -438,8 +468,8 @@ async function handleTelegramUpdate(request, env) {
           if (!Number.isFinite(ms)) return '';
           const hh = new Date(ms).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' });
           const key = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t));
-          if (key(ms) === key(Date.now())) return `Hoje ${hh}`;
-          if (key(ms) === key(Date.now() + 864e5)) return `Amanhã ${hh}`;
+          if (key(ms) === key(nowMs)) return `Hoje ${hh}`;
+          if (key(ms) === key(nowMs + 864e5)) return `Amanhã ${hh}`;
           const wd = new Date(ms).toLocaleDateString('pt-PT', { weekday: 'short', timeZone: 'Europe/Lisbon' }).replace('.', '');
           return `${wd ? wd[0].toUpperCase() + wd.slice(1) : ''} ${hh}`;
         } catch {
@@ -449,12 +479,14 @@ async function handleTelegramUpdate(request, env) {
       const nums = ['1️⃣', '2️⃣', '3️⃣', '4️⃣'];
 
       const byAg = new Map();
+      let futureCount = 0;
       for (const p of sim?.picks || []) {
         if (p.legacy || p.status !== 'PENDING') continue;
         const tm = Date.parse(p.commenceTime || '');
         if (Number.isFinite(tm) && tm < cutoff) continue;
         const aid = p.agentId || 'valor';
         if (filterId && aid !== filterId) continue;
+        if (!showAll && !isTodayTg(p.commenceTime)) { futureCount++; continue; }
         if (!byAg.has(aid)) byAg.set(aid, []);
         byAg.get(aid).push(p);
       }
@@ -462,6 +494,7 @@ async function handleTelegramUpdate(request, env) {
         if (tk.legacy || tk.status !== 'PENDING') continue;
         const aid = tk.agentId || 'combinadas';
         if (filterId && aid !== filterId) continue;
+        if (!showAll && (tk.legs || []).some((l) => l.commenceTime && !isTodayTg(l.commenceTime))) { futureCount++; continue; }
         if (!byAg.has(aid)) byAg.set(aid, []);
         byAg.get(aid).push(tk);
       }
@@ -469,31 +502,38 @@ async function handleTelegramUpdate(request, env) {
       const targetIds = order.filter((id) => byAg.get(id)?.length);
       if (!targetIds.length) {
         const hint = filterId ? ` para <b>${escTg(filterId)}</b>` : '';
-        await replyTg(chatId, `🤖 Sem apostas ativas neste momento${hint}.\nUsa <code>/ouro</code> ou <code>/hoje</code> para ver as sugestões do dia.`, token);
+        const futHint = futureCount > 0 ? `\nHá <b>${futureCount}</b> aposta(s) agendada(s) para os próximos dias — usa <code>/apostas todos</code>.` : '';
+        await replyTg(chatId, `🤖 Sem apostas de <b>hoje</b>${hint}.${futHint}\nUsa <code>/ouro</code> ou <code>/hoje</code> para ver as sugestões do dia.`, token);
         return json({ ok: true }, 200, '');
       }
 
       for (let ai = 0; ai < targetIds.length; ai++) {
         const aid = targetIds[ai];
         const ag = agById.get(aid);
-        const items = byAg.get(aid).sort((a, b) => (Date.parse(a.commenceTime || a.createdAt || 0) || 0) - (Date.parse(b.commenceTime || b.createdAt || 0) || 0));
+        const items = byAg.get(aid).sort((a, b) => {
+          const ca = convInfo(a), cb = convInfo(b);
+          return (cb.rank - ca.rank) || (cb.confPct - ca.confPct) || ((Number(b.ev) || 0) - (Number(a.ev) || 0));
+        });
         const isCombos = items.every((x) => Array.isArray(x.legs));
         const cap = isCombos ? 4 : 8;
         const shown = items.slice(0, cap);
         const countTxt = isCombos
           ? `${items.length} ${items.length === 1 ? 'combinada' : 'combinadas'}`
           : `${items.length} ${items.length === 1 ? 'aposta' : 'apostas'}`;
-        const header = `${ag?.icon || '🤖'} <b>${escTg((ag?.name || aid).toUpperCase())}</b> · ${countTxt}${ag ? ` · ${(+ag.bankCurrent || 100).toFixed(2)}€` : ''}`;
+        const scopeLbl = showAll ? 'Todas' : 'Hoje';
+        const header = `${ag?.icon || '🤖'} <b>${escTg((ag?.name || aid).toUpperCase())}</b> · ${countTxt} (${scopeLbl})${ag ? ` · ${(+ag.bankCurrent || 100).toFixed(2)}€` : ''}\n🩺 <i>Ordenado por convicção e confiança</i>`;
         const blocks = shown.map((x, idx) => {
+          const ci = convInfo(x);
+          const convLine = `${ci.icon} <b>${ci.label}</b> · Conf. <b>${ci.confPct}%</b>`;
           if (Array.isArray(x.legs)) {
             const legLines = x.legs.map((l, li) => {
               const dt = fmtShortTg(l.commenceTime);
               return `${nums[li] || `<b>${li + 1}.</b>`} ${escTg(l.home)} vs ${escTg(l.away)}\n👉 <b>${escTg(cleanLbl(l.label))}</b> (@${(+l.odd).toFixed(2)}${dt ? ` · ${escTg(dt)}` : ''})`;
             });
-            return `${legLines.join('\n\n')}\n\n💰 Odd total <b>@${(+x.odd).toFixed(2)}</b>  |  💶 ${(+x.stake).toFixed(2)}€`;
+            return `${legLines.join('\n\n')}\n\n💰 Odd total <b>@${(+x.odd).toFixed(2)}</b>  |  💶 ${(+x.stake).toFixed(2)}€\n${convLine}`;
           }
           const dt = fmtShortTg(x.commenceTime);
-          return `<b>${idx + 1}.</b> ${escTg(x.home)} vs ${escTg(x.away)}\n👉 <b>${escTg(cleanLbl(x.label))}</b>\n💰 <b>@${(+x.odd).toFixed(2)}</b>  |  💶 ${(+x.stake).toFixed(2)}€${dt ? `  |  🕒 ${escTg(dt)}` : ''}`;
+          return `<b>${idx + 1}.</b> ${escTg(x.home)} vs ${escTg(x.away)}\n👉 <b>${escTg(cleanLbl(x.label))}</b>\n💰 <b>@${(+x.odd).toFixed(2)}</b>  |  💶 ${(+x.stake).toFixed(2)}€${dt ? `  |  🕒 ${escTg(dt)}` : ''}\n${convLine}`;
         });
         await replyTg(chatId, `${header}\n\n${blocks.join('\n\n')}`.slice(0, 3900), token);
         if (ai < targetIds.length - 1) await new Promise((r) => setTimeout(r, 150));

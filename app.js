@@ -3800,8 +3800,17 @@ function renderAgentes(){
   let spotlightHtml = '';
   let detailHtml = '';
   if(selAgent){
+    const convRank = x => {
+      const t = String(x?.stakeTier || '').toLowerCase();
+      if (t === 'alta') return 3;
+      if (t === 'media') return 2;
+      if (t === 'moderada') return 1;
+      const fs = +(x?.fundScore ?? 55);
+      return fs >= 68 ? 3 : fs >= 55 ? 2 : 1;
+    };
+    const convSort = (a, b) => (convRank(b) - convRank(a)) || ((+(b.fundScore ?? 55)) - (+(a.fundScore ?? 55))) || ((+b.ev || 0) - (+a.ev || 0));
     const allCombined = [...tickets,...picks];
-    const myPending = allCombined.filter(x=>itemAgentId(x)===selAgent.id && x.status==='PENDING');
+    const myPending = allCombined.filter(x=>itemAgentId(x)===selAgent.id && x.status==='PENDING').sort(convSort);
     let spotItem = myPending[0] || null, isPreview = false;
     if(!spotItem){ spotItem = pickDailyBetForAgent(selAgent, allCombined); isPreview = true; }
 
@@ -3848,12 +3857,36 @@ function renderAgentes(){
       </div>`;
     }
 
+    const extraPendingHtml = (!isPreview && myPending.length > 1)
+      ? `<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
+          <div class="m" style="font-weight:700;margin-bottom:6px">📋 Outras apostas ativas de ${clean(selAgent.name)} (${myPending.length - 1}) — por convicção &amp; confiança:</div>
+          <div style="display:flex;flex-direction:column;gap:6px">${myPending.slice(1).map((x, idx)=>{
+            const fScore = Math.round(+(x.fundScore ?? ((+x.pModel || 0.5) * 100)));
+            const tRaw = String(x.stakeTier || '').toLowerCase();
+            const tier = (tRaw==='alta'||tRaw==='media'||tRaw==='moderada') ? tRaw : (fScore>=68?'alta':fScore>=55?'media':'moderada');
+            const cTxt = tier==='alta' ? `🔥 Alta · Conf. ${fScore}%` : tier==='media' ? `⚡ Média · Conf. ${fScore}%` : `🛡️ Moderada · Conf. ${fScore}%`;
+            const isTk = Array.isArray(x.legs);
+            const ml = isTk ? x.legs.map(sl=>findMatchingLiveLeg(sl)).filter(Boolean) : [findMatchingLiveLeg(x)].filter(Boolean);
+            const btn = ml.length===1
+              ? `<button type="button" class="icon-btn" data-o="${ml[0].id}" style="white-space:nowrap">${slipSel.has(ml[0].id)?'✓ Boletim':'+ Boletim'}</button>`
+              : (ml.length>=2 ? `<button type="button" class="icon-btn" data-addcombo="${ml.map(l=>l.id).join(',')}" style="white-space:nowrap">+ Boletim</button>` : '');
+            return `<div class="sim-flash-item" style="align-items:center;gap:8px;flex-wrap:wrap">
+              <div style="min-width:0;flex:1">
+                <b>${idx+2}. ${isTk?'🎟️ '+clean(x.title):clean(x.label)}</b>
+                <div class="m" style="font-size:11.5px">${isTk?x.legs.map(sl=>`${clean(sl.home)} - ${clean(sl.away)}`).join(' · '):`${clean(x.home)} - ${clean(x.away)} · ${whenShort(x.commenceTime)}`} · Stake <b>${(+x.stake).toFixed(2)}€</b> · ${cTxt}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px"><span class="odd-chip">@${(+x.odd).toFixed(2)}</span>${btn}</div>
+            </div>`;
+          }).join('')}</div>
+        </div>`
+      : '';
+
     spotlightHtml = `<div class="agent-spotlight" style="--ac:${selAgent.color||'var(--acc)'}">
       <div class="row" style="margin-top:0">
-        <b>📣 Aposta do Dia — ${selAgent.icon} ${clean(selAgent.name)}</b>
+        <b>📣 ${myPending.length > 1 ? `Apostas Ativas (${myPending.length})` : 'Aposta do Dia'} — ${selAgent.icon} ${clean(selAgent.name)}</b>
         <span class="odd-chip">Banca ${(+selAgent.bankCurrent||100).toFixed(2)}€</span>
       </div>
-      ${spotPickHtml}${flashHtml}
+      ${spotPickHtml}${extraPendingHtml}${flashHtml}
     </div>`;
 
     const s = selAgent.strategy || {};
@@ -3923,12 +3956,25 @@ function renderAgentes(){
   }
 
   const agMap = Object.fromEntries(list.map(a=>[a.id,a]));
+  const agConvRank = x => {
+    const t = String(x?.stakeTier || '').toLowerCase();
+    if (t === 'alta') return 3;
+    if (t === 'media') return 2;
+    if (t === 'moderada') return 1;
+    const fs = +(x?.fundScore ?? 55);
+    return fs >= 68 ? 3 : fs >= 55 ? 2 : 1;
+  };
   const allItems = [...tickets,...picks].filter(x=>{
     const aid = itemAgentId(x);
     if(activeAgentId!=='ALL' && aid!==activeAgentId)return false;
     if(simFlt!=='ALL' && x.status!==simFlt)return false;
     return true;
-  }).sort((a,b)=>(a.status==='PENDING')-(b.status==='PENDING')||(b.settledAt||b.createdAt||0)-(a.settledAt||a.createdAt||0));
+  }).sort((a,b)=>{
+    const pd = (b.status==='PENDING')-(a.status==='PENDING');
+    if (pd !== 0) return pd;
+    if (a.status === 'PENDING') return (agConvRank(b)-agConvRank(a)) || ((+(b.fundScore??55))-(+(a.fundScore??55))) || ((+b.ev||0)-(+a.ev||0));
+    return (b.settledAt||b.createdAt||0)-(a.settledAt||a.createdAt||0);
+  });
 
   const badge = x => x.status==='GREEN'?`<span class="badge b-ok">🟢 GREEN +${(+x.pnl).toFixed(2)}€</span>`:x.status==='RED'?`<span class="badge b-bad">🔴 RED ${(+x.pnl).toFixed(2)}€</span>`:x.status==='VOID'?`<span class="badge b-pend">⚪ Anulada</span>`:`<span class="badge b-pend">${x.simulated?'🧪':'⏳'} Em jogo</span>`;
   const itemCards = allItems.slice(0,60).map(x=>{

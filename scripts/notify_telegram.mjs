@@ -1,6 +1,7 @@
 // Alertas automáticos do Prognostik (Telegram + feed local alerts.json, 0 €).
 // Nunca imprime tokens ou chat IDs em logs.
 import { createHash } from 'node:crypto';
+import { isMatchForTodaySlate } from './agents.mjs';
 
 const DEFAULT_BROADCAST_URL = 'https://prognostik-gemini-proxy.nuvio-iptv-worker.workers.dev/telegram-broadcast';
 
@@ -22,6 +23,32 @@ const SPORT_ICO = { F: '⚽', B: '🏀', T: '🎾' };
 const NUM_ICO = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣'];
 const TG_DIV = '\n\n━━━━━━━━━━━━━━\n\n';
 
+const CONV_RANK = { alta: 3, media: 2, moderada: 1 };
+export function getConvictionInfo(x) {
+  const confPct = Math.round(Number(x?.fundScore ?? x?.conf ?? ((Number(x?.pModel) || 0.5) * 100)));
+  const rawTier = String(x?.stakeTier || '').toLowerCase();
+  const tier = (rawTier === 'alta' || rawTier === 'media' || rawTier === 'moderada')
+    ? rawTier
+    : (confPct >= 68 ? 'alta' : confPct >= 55 ? 'media' : 'moderada');
+  const icon = tier === 'alta' ? '🔥' : tier === 'media' ? '⚡' : '🛡️';
+  const label = tier === 'alta' ? 'Alta' : tier === 'media' ? 'Média' : 'Moderada';
+  return { rank: CONV_RANK[tier], tier, icon, label, confPct, badgeText: `${icon} ${label} · Conf. ${confPct}%` };
+}
+
+function sortByConviction(list) {
+  return [...list].sort((a, b) => {
+    const ca = getConvictionInfo(a);
+    const cb = getConvictionInfo(b);
+    return (cb.rank - ca.rank) || (cb.confPct - ca.confPct) || ((Number(b.ev) || 0) - (Number(a.ev) || 0));
+  });
+}
+
+function isItemForTodaySlate(x, now) {
+  if (Array.isArray(x?.legs)) {
+    return x.legs.length > 0 && !x.legs.some((l) => l.commenceTime && !isMatchForTodaySlate(l.commenceTime, now));
+  }
+  return !x?.commenceTime || isMatchForTodaySlate(x.commenceTime, now);
+}
 function cleanBetLabel(label) {
   return String(label ?? '')
     .replace(/^Dupla Hipótese\s+/i, '')
@@ -180,31 +207,35 @@ export function buildAlertMessages({
     }
   }
 
-  // 1) Previsões pré-jogo dos agentes (1 mensagem limpa por agente)
+  // 1) Previsões pré-jogo dos agentes (APENAS jogos de hoje, ordenadas por convicção e confiança)
   const byAgentNew = new Map();
   for (const x of [...newPicks, ...newTickets]) {
     if (!x || x.legacy) continue;
+    if (!isItemForTodaySlate(x, now)) continue;
     const aid = x.agentId || (Array.isArray(x.legs) ? 'combinadas' : 'valor');
     if (!byAgentNew.has(aid)) byAgentNew.set(aid, []);
     byAgentNew.get(aid).push(x);
   }
   const dayKey = new Date(now).toISOString().slice(0, 10);
-  for (const [aid, items] of byAgentNew.entries()) {
+  for (const [aid, rawItems] of byAgentNew.entries()) {
+    const items = sortByConviction(rawItems);
     const agName = AGENT_NAMES[aid] || agById.get(aid)?.name || aid;
-    const hasHigh = items.some((x) => Number(x.fundScore ?? 0) >= 68 || x.stakeTier === 'alta' || Number(x.ev ?? 0) >= 0.045);
+    const hasHigh = items.some((x) => getConvictionInfo(x).tier === 'alta');
     const badge = hasHigh ? '🔥 Alta convicção' : '🩺 Pré-jogo';
 
     const formatTgPick = (x, idx) => {
+      const ci = getConvictionInfo(x);
+      const convLine = `${ci.icon} <b>${ci.label}</b> · Conf. <b>${ci.confPct}%</b>`;
       if (Array.isArray(x.legs)) {
         const legBlocks = (x.legs || []).map((l, li) => {
           const dt = l.commenceTime ? fmtDt(l.commenceTime) : '';
           return `${NUM_ICO[li] || `<b>${li + 1}.</b>`} ${esc(l.home)} vs ${esc(l.away)}\n👉 <b>${esc(cleanBetLabel(l.label))}</b> (@${Number(l.odd).toFixed(2)}${dt ? ` · ${esc(dt)}` : ''})`;
         });
-        return `${legBlocks.join('\n\n')}\n\n💰 Odd total <b>@${Number(x.odd).toFixed(2)}</b>  |  💶 ${Number(x.stake).toFixed(2)}€`;
+        return `${legBlocks.join('\n\n')}\n\n💰 Odd total <b>@${Number(x.odd).toFixed(2)}</b>  |  💶 ${Number(x.stake).toFixed(2)}€\n${convLine}`;
       }
       const dt = x.commenceTime ? fmtDt(x.commenceTime) : '';
       const prefix = items.length > 1 ? `<b>${idx + 1}.</b> ` : '';
-      return `${prefix}${esc(x.home)} vs ${esc(x.away)}\n👉 <b>${esc(cleanBetLabel(x.label))}</b>\n💰 <b>@${Number(x.odd).toFixed(2)}</b>  |  💶 ${Number(x.stake).toFixed(2)}€${dt ? `  |  🕒 ${esc(dt)}` : ''}`;
+      return `${prefix}${esc(x.home)} vs ${esc(x.away)}\n👉 <b>${esc(cleanBetLabel(x.label))}</b>\n💰 <b>@${Number(x.odd).toFixed(2)}</b>  |  💶 ${Number(x.stake).toFixed(2)}€${dt ? `  |  🕒 ${esc(dt)}` : ''}\n${convLine}`;
     };
 
     const isAllCombos = items.every((x) => Array.isArray(x.legs));
@@ -212,33 +243,34 @@ export function buildAlertMessages({
       ? `${items.length} ${items.length === 1 ? 'combinada' : 'combinadas'}`
       : `${items.length} ${items.length === 1 ? 'aposta' : 'apostas'}`;
     const tgHtml = [
-      `<b>${esc(agName.toUpperCase())}</b> · ${headCount}`,
-      '🩺 <i>Boletim médico atualizado</i>',
+      `<b>${esc(agName.toUpperCase())}</b> · ${headCount} (Hoje)`,
+      '🩺 <i>Ordenado por convicção e confiança</i>',
       '',
       items.slice(0, 8).map((x, i) => formatTgPick(x, i)).join('\n\n'),
     ].join('\n');
 
     if (items.length === 1) {
       const x = items[0];
+      const ci = getConvictionInfo(x);
       const isCombo = Array.isArray(x.legs);
       const title = isCombo ? `${agName}: ${x.title}` : `${agName}: ${x.label}`;
       const matchTxt = isCombo ? `${x.legs.length} jogos` : `${x.home} - ${x.away}`;
       const dt = !isCombo && x.commenceTime ? fmtDt(x.commenceTime) : '';
-      const fundTxt = x.fundScore != null ? ` · Fund. ${x.fundScore}/100` : '';
-      const body = `${matchTxt}${dt ? ` · 🕒 ${dt}` : ''} @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€${fundTxt}`;
+      const body = `${matchTxt}${dt ? ` · 🕒 ${dt}` : ''} @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€ · ${ci.badgeText}`;
       alerts.push({ id: `conv_${x.id}`, type: 'conviction', at: now, title, body, badge, tgHtml });
       continue;
     }
     const itemLines = items.slice(0, 8).map((x) => {
+      const ci = getConvictionInfo(x);
       const isCombo = Array.isArray(x.legs);
       if (isCombo) {
         const legTxt = (x.legs || []).map((l) => `${cleanBetLabel(l.label)} @${Number(l.odd).toFixed(2)}`).join(' + ');
-        return `• ${x.title} (${legTxt}) @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€`;
+        return `• ${x.title} (${legTxt}) @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€ · ${ci.badgeText}`;
       }
       const dt = x.commenceTime ? fmtDt(x.commenceTime) : '';
-      return `• ${cleanBetLabel(x.label)} (${x.home} - ${x.away}${dt ? ` · ${dt}` : ''}) @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€`;
+      return `• ${cleanBetLabel(x.label)} (${x.home} - ${x.away}${dt ? ` · ${dt}` : ''}) @${Number(x.odd).toFixed(2)} · Stake ${Number(x.stake).toFixed(2)}€ · ${ci.badgeText}`;
     });
-    const title = `${agName} — Previsões Pré-Jogo (${items.length} · boletim médico verificado)`;
+    const title = `${agName} — Previsões de Hoje (${items.length} · por convicção & confiança)`;
     const body = itemLines.join('\n');
     alerts.push({ id: `batch_${aid}_${dayKey}_${items[0].id}`, type: 'conviction', at: now, title, body, badge, tgHtml });
   }

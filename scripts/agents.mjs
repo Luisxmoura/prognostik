@@ -822,6 +822,30 @@ export function computeAgentMerit(agent) {
  * avaliando os 7 pilares com pesos próprios aprendidos (brain.pillarWeights),
  * afinidade por liga/mercado e deteção de Steam Moves.
  */
+/**
+ * Indica se um jogo pertence à jornada do dia em hora de Lisboa
+ * (inclui madrugada NBA/US até às 05:30 do dia seguinte).
+ */
+export function isMatchForTodaySlate(iso, now = Date.now()) {
+  const ms = Date.parse(iso || '');
+  if (!Number.isFinite(ms)) return false;
+  try {
+    const dayFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' });
+    const timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', hour: '2-digit', minute: '2-digit', hour12: false });
+    const matchDay = dayFmt.format(new Date(ms));
+    const todayDay = dayFmt.format(new Date(now));
+    if (matchDay === todayDay) return true;
+    const tomorrowDay = dayFmt.format(new Date(now + 864e5));
+    if (matchDay === tomorrowDay) {
+      const [hh, mm] = timeFmt.format(new Date(ms)).split(':').map(Number);
+      return hh < 5 || (hh === 5 && mm <= 30);
+    }
+    return false;
+  } catch {
+    return ms >= now - 3 * 36e5 && ms <= now + 24 * 36e5;
+  }
+}
+
 export function selectAgentPicks(agent, candidates, existingPendingEvents = new Set(), now = Date.now(), contextMatches = {}, shadowOpenMap = {}, options = {}) {
   const s = agent.strategy;
   const max72 = now + 72 * 36e5;
@@ -829,6 +853,7 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
   const bank = Math.max(10, Number(agent.bankCurrent) || Number(agent.bankStart) || 100);
   const bankScale = computeBankrollScale(agent, bank, s.mode === 'combos');
   const onlySpecial = Boolean(options?.onlySpecialMarkets);
+  const todayOnly = Boolean(options?.todayOnly);
   const maxPicksCap = Number.isFinite(Number(options?.maxPicks)) && Number(options.maxPicks) > 0 ? Number(options.maxPicks) : bankScale.picksTarget;
 
   const enriched = candidates.map((c) => {
@@ -883,8 +908,9 @@ export function selectAgentPicks(agent, candidates, existingPendingEvents = new 
     return true;
   };
 
-  let pool = enriched.filter((c) => baseFilter(c, max72));
-  if (pool.length === 0 && s.sports.includes('F') && s.sports.length === 1) {
+  const todayPool = enriched.filter((c) => baseFilter(c, max72) && isMatchForTodaySlate(c.commenceTime, now));
+  let pool = todayOnly ? todayPool : (todayPool.length ? todayPool : enriched.filter((c) => baseFilter(c, max72)));
+  if (!todayOnly && pool.length === 0 && s.sports.includes('F') && s.sports.length === 1) {
     pool = enriched.filter((c) => baseFilter(c, max96));
   }
 

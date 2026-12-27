@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gradeOutcome as g, namesMatch as n, buildDailyFiveCombos, buildDailyGoldPicks, getAgentLaunchStatus, addDailySimulations, pruneCombosHistory, updateAgentClosingLines, extractCandidateLegs, sgTeamMatch, sortLastFiveNewest, normalizeMatchScore, classifySoccerInjury, summarizeInjuryImpact, computeSeasonSplitsFromSchedule, extractStandingsEntries, ESPN_MAP } from './fetch_odds.mjs';
-import { createEmptyAgentsState, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeBankrollScale, computeDynamicStake, computeAgentMerit } from './agents.mjs';
+import { createEmptyAgentsState, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeBankrollScale, computeDynamicStake, computeAgentMerit, isMatchForTodaySlate } from './agents.mjs';
 import { buildAlertMessages, buildTelegramMessages, sendTelegramAlert } from './notify_telegram.mjs';
 
 test('liquidação', () => {
@@ -670,7 +670,7 @@ test('lançamento JIT pré-jogo por agente: espera pela janela ≤3h, cooldown 1
     now: tBasket,
   });
   assert.equal(batchAlerts.length, 1);
-  assert.ok(batchAlerts[0].title.includes('Previsões Pré-Jogo (2'));
+  assert.ok(batchAlerts[0].title.includes('Previsões de Hoje (2'));
   assert.ok(batchAlerts[0].body.includes('Vencedor Celtics') && batchAlerts[0].body.includes('Mais de 218.5 pts'));
 });
 
@@ -683,7 +683,7 @@ test('mensagens Telegram limpas: 1 mensagem por agente, destaque 👉 e sem text
       dobradinha: { id: 'd1', date: '2026-12-27', odd: 2.35, pModel: 0.52, avgFund: 76, legs: [{ home: 'Crystal Palace', away: 'Arsenal', label: 'Vencedor Arsenal', odd: 1.46, commenceTime: '2026-12-27T19:00:00Z' }, { home: 'FC Porto', away: 'Nacional', label: 'Mais de 3.5 cartões', odd: 1.61, commenceTime: '2026-12-28T20:45:00Z' }] },
     },
     newPicks: [
-      { id: 'f1', agentId: 'futebol', home: 'Wrexham', away: 'Blackburn', label: 'Dupla Hipótese Wrexham ou Empate (1X)', odd: 1.26, stake: 9, fundScore: 92, commenceTime: '2026-12-29T18:00:00Z', scouting: { reasons: ['Forma U5: VDVEV vs DDEDV'] } },
+      { id: 'f1', agentId: 'futebol', home: 'Wrexham', away: 'Blackburn', label: 'Dupla Hipótese Wrexham ou Empate (1X)', odd: 1.26, stake: 9, fundScore: 92, commenceTime: '2026-12-27T18:00:00Z', scouting: { reasons: ['Forma U5: VDVEV vs DDEDV'] } },
       { id: 'b1', agentId: 'basket', home: 'Celtics', away: 'Heat', label: 'Vencedor Celtics', odd: 1.50, stake: 6, fundScore: 80, commenceTime: '2026-12-27T23:00:00Z', scouting: { reasons: ['FG%/3P%: 49%'] } },
     ],
     settled: [
@@ -698,4 +698,44 @@ test('mensagens Telegram limpas: 1 mensagem por agente, destaque 👉 e sem text
   assert.ok(msgs[1].includes('👉 <b>') && !msgs[1].includes('Forma U5') && !msgs[1].includes('Fund.'));
   assert.ok(msgs[2].includes('ESPECIALISTA BASKET') && msgs[2].includes('👉 <b>Vencedor Celtics</b>'));
   assert.ok(msgs[3].includes('RESULTADOS DOS AGENTES') && msgs[3].includes('+5.00€'));
+});
+
+test('telegram hoje-only + ordenação por convicção e confiança + selectAgentPicks({ todayOnly })', () => {
+  const now = Date.parse('2026-12-27T12:00:00Z');
+  assert.equal(isMatchForTodaySlate('2026-12-27T18:00:00Z', now), true, 'hoje à tarde deve passar');
+  assert.equal(isMatchForTodaySlate('2026-12-28T02:30:00Z', now), true, 'madrugada NBA até 05:30 deve passar');
+  assert.equal(isMatchForTodaySlate('2026-12-28T18:00:00Z', now), false, 'amanhã à tarde NÃO deve passar');
+  assert.equal(isMatchForTodaySlate('2026-12-29T18:00:00Z', now), false, 'terça NÃO deve passar');
+
+  // selectAgentPicks com todayOnly ignora jogos de terça
+  const st = createEmptyAgentsState();
+  const fut = st.agents.find((a) => a.id === 'futebol');
+  const cands = [
+    { key: 't1:h2h:home:', eventId: 't1', sport: 'F', league: 'EPL', home: 'HojeA', away: 'HojeB', commenceTime: '2026-12-27T17:00:00Z', market: 'h2h', side: 'home', odd: 1.90, pBase: 0.52, pModel: 0.55, ev: 0.045, refSource: 'Pinnacle', label: 'Vencedor HojeA' },
+    { key: 't2:h2h:home:', eventId: 't2', sport: 'F', league: 'EPL', home: 'TercaA', away: 'TercaB', commenceTime: '2026-12-29T18:00:00Z', market: 'h2h', side: 'home', odd: 1.90, pBase: 0.50, pModel: 0.65, ev: 0.235, refSource: 'Pinnacle', label: 'Vencedor TercaA' },
+  ];
+  const { picks } = selectAgentPicks(fut, cands, new Set(), now, {}, {}, { todayOnly: true });
+  assert.equal(picks.length, 1);
+  assert.equal(picks[0].eventId, 't1');
+
+  // Telegram filtra jogos futuros e ordena por Alta -> Média -> Moderada e Conf. decrescente
+  const { alerts } = buildAlertMessages({
+    newPicks: [
+      { id: 'low1', agentId: 'futebol', home: 'A', away: 'B', label: 'Pick Mod', odd: 2.0, stake: 5, stakeTier: 'moderada', fundScore: 52, commenceTime: '2026-12-27T16:00:00Z' },
+      { id: 'hi1', agentId: 'futebol', home: 'C', away: 'D', label: 'Pick Alta', odd: 1.8, stake: 12, stakeTier: 'alta', fundScore: 91, commenceTime: '2026-12-27T19:00:00Z' },
+      { id: 'med1', agentId: 'futebol', home: 'E', away: 'F', label: 'Pick Media', odd: 1.9, stake: 8, stakeTier: 'media', fundScore: 72, commenceTime: '2026-12-27T20:00:00Z' },
+      { id: 'fut1', agentId: 'futebol', home: 'G', away: 'H', label: 'Pick Terca', odd: 1.7, stake: 12, stakeTier: 'alta', fundScore: 99, commenceTime: '2026-12-29T18:00:00Z' },
+    ],
+    agentsState: st,
+    now,
+  });
+  const msg = buildTelegramMessages(alerts)[0];
+  assert.ok(!msg.includes('Pick Terca'), 'NÃO deve incluir jogos de terça no Telegram diário');
+  const iAlta = msg.indexOf('Pick Alta');
+  const iMedia = msg.indexOf('Pick Media');
+  const iMod = msg.indexOf('Pick Mod');
+  assert.ok(iAlta > 0 && iAlta < iMedia && iMedia < iMod, 'deve ordenar Alta > Média > Moderada');
+  assert.ok(msg.includes('🔥 <b>Alta</b> · Conf. <b>91%</b>'));
+  assert.ok(msg.includes('⚡ <b>Média</b> · Conf. <b>72%</b>'));
+  assert.ok(msg.includes('🛡️ <b>Moderada</b> · Conf. <b>52%</b>'));
 });
