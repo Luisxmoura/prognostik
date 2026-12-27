@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gradeOutcome as g, namesMatch as n, buildDailyFiveCombos, buildDailyGoldPicks, getAgentLaunchStatus, addDailySimulations, pruneCombosHistory, updateAgentClosingLines, extractCandidateLegs, sgTeamMatch, sortLastFiveNewest, normalizeMatchScore, classifySoccerInjury, summarizeInjuryImpact, computeSeasonSplitsFromSchedule, extractStandingsEntries, ESPN_MAP } from './fetch_odds.mjs';
-import { createEmptyAgentsState, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeBankrollScale, computeDynamicStake, computeAgentMerit, isMatchForTodaySlate } from './agents.mjs';
+import { createEmptyAgentsState, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeBankrollScale, computeDynamicStake, computeAgentMerit, isMatchForTodaySlate, recheckUpcomingAgentBets, buildDailyRetrospective } from './agents.mjs';
 import { buildAlertMessages, buildTelegramMessages, sendTelegramAlert } from './notify_telegram.mjs';
 
 test('liquidação', () => {
@@ -738,4 +738,51 @@ test('telegram hoje-only + ordenação por convicção e confiança + selectAgen
   assert.ok(msg.includes('🔥 <b>Alta</b> · Conf. <b>91%</b>'));
   assert.ok(msg.includes('⚡ <b>Média</b> · Conf. <b>72%</b>'));
   assert.ok(msg.includes('🛡️ <b>Moderada</b> · Conf. <b>52%</b>'));
+});
+
+test('retrospetiva fim do dia e revisão pré-jogo (confirma, ajusta stake/onze e anula baixa crítica)', () => {
+  const now = Date.parse('2026-12-27T23:55:00Z');
+  const tom = '2026-12-28T19:00:00Z';
+  const st = createEmptyAgentsState();
+  const fut = st.agents.find((a) => a.id === 'futebol');
+  fut.bankCurrent = 130;
+
+  const stableStake = computeDynamicStake(fut, { ev: 0.08, fundScore: 70, _w: 1 }, 130, false).stake;
+  const sim = {
+    picks: [
+      { id: 'rc_ok', agentId: 'futebol', eventId: 'e_ok', sport: 'F', market: 'h2h', side: 'home', home: 'A', away: 'B', label: 'Vencedor A', odd: 1.80, stake: 15.5, fundScore: 76, pModel: 0.60, ev: 0.08, commenceTime: tom, status: 'PENDING', startersSnap: ['P1', 'P2', 'P3', 'P4'] },
+      { id: 'rc_adj', agentId: 'futebol', eventId: 'e_adj', sport: 'F', market: 'h2h', side: 'home', home: 'C', away: 'D', label: 'Vencedor C', odd: 1.90, stake: 6, fundScore: 68, pModel: 0.56, ev: 0.06, commenceTime: tom, status: 'PENDING', startersSnap: ['Q1', 'Q2', 'Q3', 'Q4'] },
+      { id: 'rc_can', agentId: 'futebol', eventId: 'e_can', sport: 'F', market: 'h2h', side: 'home', home: 'E', away: 'F', label: 'Vencedor E', odd: 1.75, stake: 10, fundScore: 70, pModel: 0.60, ev: 0.05, commenceTime: tom, status: 'PENDING' },
+      { id: 'done_g', agentId: 'futebol', eventId: 'e_dg', sport: 'F', market: 'h2h', side: 'home', home: 'G', away: 'H', label: 'Vencedor G', odd: 2.0, stake: 10, pnl: 10, status: 'GREEN', settledAt: now - 3600000 },
+    ],
+    tickets: [],
+  };
+  const ctx = {
+    e_ok: { home: { form: 'WDWWW', avgF: 2.0, avgA: 0.9, injuryImpact: { score: 0 }, starters: ['P1', 'P2', 'P3', 'P4'] }, away: { form: 'LLDLL', avgF: 0.9, avgA: 1.8, injuryImpact: { score: 1.0 } } },
+    e_adj: { home: { form: 'WDWWW', avgF: 2.1, avgA: 0.9, injuryImpact: { score: 0.5 }, starters: ['Q1', 'Q2', 'X9', 'X8'] }, away: { form: 'LDLLL', avgF: 0.8, avgA: 2.0, injuryImpact: { score: 1.2 } } },
+    e_can: { home: { form: 'LLDLL', avgF: 0.7, avgA: 2.1, injuryImpact: { score: 4.8 } }, away: { form: 'WWWWW', avgF: 2.4, avgA: 0.6, injuryImpact: { score: 0 } } },
+  };
+
+  const rc = recheckUpcomingAgentBets(sim, st, [], ctx, [], now, { horizonHours: 48 });
+  assert.equal(rc.confirmed.length, 1);
+  assert.equal(rc.adjusted.length, 1);
+  assert.equal(rc.cancelled.length, 1);
+  assert.equal(sim.picks.find((p) => p.id === 'rc_ok').recheckStatus, 'CONFIRMED');
+  assert.equal(sim.picks.find((p) => p.id === 'rc_adj').recheckStatus, 'ADJUSTED');
+  assert.ok(sim.picks.find((p) => p.id === 'rc_adj').stake > 6, 'stake deve ajustar para banca de 130€');
+  assert.equal(sim.picks.find((p) => p.id === 'rc_can').status, 'VOID');
+  assert.equal(sim.picks.find((p) => p.id === 'rc_can').recheckStatus, 'CANCELLED');
+
+  const retro = buildDailyRetrospective(st, sim, null, rc, now);
+  assert.equal(retro.greens, 1);
+  assert.equal(retro.pnl, 10);
+  assert.equal(st.lastRetrospective.date, '2026-12-27');
+
+  const { alerts: retroAlerts } = buildAlertMessages({ retrospective: retro, agentsState: st, now });
+  const rMsg = buildTelegramMessages(retroAlerts)[0];
+  assert.ok(rMsg.includes('RETROSPETIVA DO DIA') && rMsg.includes('REVISÃO DE AMANHÃ') && rMsg.includes('Vencedor E'));
+
+  const { alerts: rcOnlyAlerts } = buildAlertMessages({ recheckSummary: rc, agentsState: st, now });
+  const rcMsg = buildTelegramMessages(rcOnlyAlerts)[0];
+  assert.ok(rcMsg.includes('REVISÃO PRÉ-JOGO') && rcMsg.includes('Vencedor C') && rcMsg.includes('Vencedor E'));
 });

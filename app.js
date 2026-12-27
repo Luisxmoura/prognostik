@@ -3771,6 +3771,11 @@ function renderAgentes(){
   const btCalibHtml = renderAgentsBacktestAndCalib(picks, tickets);
   const divs = getAgentDivergences();
   const divBanner = divs.length ? `<div class="div-banner"><b>⚡ Divergência entre Agentes (${divs.length})</b>${divs.slice(0,3).map(d=>`<span class="m">• ${clean(d.summary)}</span>`).join('')}</div>` : '';
+  const lastRetro = agentsState?.lastRetrospective || null;
+  const retroHtml = lastRetro ? `<div class="card" style="margin-bottom:14px;--s:var(--acc2)">
+    <div class="row" style="margin:0 0 4px"><b>🌙 Última Retrospetiva Diária (${clean(lastRetro.date || '')})</b><span class="badge ${lastRetro.pnl>=0?'b-ok':'b-bad'}">${lastRetro.greens||0}G / ${lastRetro.reds||0}R · ${(lastRetro.pnl||0)>=0?'+':''}${(+lastRetro.pnl||0).toFixed(2)}€</span></div>
+    <div class="m">Banca total: <b>${(+lastRetro.totalBank||500).toFixed(2)}€</b>${lastRetro.bestAgent?` · Destaque: <b>${lastRetro.bestAgent.icon} ${clean(lastRetro.bestAgent.name)}</b> (${lastRetro.bestAgent.pnl>=0?'+':''}${(+lastRetro.bestAgent.pnl||0).toFixed(2)}€)`:''}${lastRetro.recheck?` · Revisão amanhã: <b>✅ ${lastRetro.recheck.confirmedCount||0}</b> · <b>🔧 ${(lastRetro.recheck.adjusted||[]).length}</b> · <b>🚫 ${(lastRetro.recheck.cancelled||[]).length}</b>`:''}</div>
+  </div>` : '';
   const alertsHtml = serverAlerts.length
     ? `<div class="alerts-strip"><div class="row" style="margin:0 0 4px"><b>🔔 Alertas Recentes (Telegram / Feed)</b><span class="m" style="font-size:11px">Grátis (0 €) · ver <code>⚙️ Definições</code> p/ bot Telegram</span></div>${serverAlerts.slice(0,4).map(a=>`<div class="alert-row"><div><b>${clean(a.title)}</b><div class="m" style="font-size:11px">${clean(a.body)}</div></div><span class="lg-tag" style="white-space:nowrap">${clean(a.badge||'Alerta')}</span></div>`).join('')}</div>`
     : '';
@@ -4006,7 +4011,14 @@ function renderAgentes(){
     const clvPill = clvVal != null && Math.abs(clvVal) >= 0.001
       ? `<span class="clv-pill ${clvVal>=0?'pos':'neg'}" title="Closing Line Value vs odd de fecho">CLV ${sgn(clvVal)}${clvClose?` (@${(+clvClose).toFixed(2)})`:''}</span>`
       : '';
-    return`<div class="card bank-bet ${x.sport} res-${x.status}"><div class="row" style="margin-top:0"><b>${clean(x.label)} ${simBannerPill}</b>${badge(x)}</div><div class="m" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">${agPill} <span class="tag ${x.sport}">${ICO[x.sport]} ${SP[x.sport]}</span> ${teamLogoHtml(x.home,x.sport,'',18)}<b>${clean(x.home)}</b> - ${teamLogoHtml(x.away,x.sport,'',18)}<b>${clean(x.away)}</b> · ${whenShort(x.commenceTime)} ${lsPickHtml} ${fundPillHtml} ${formPillHtml} ${clvPill}</div>${scoutLine?`<div class="m" style="font-size:11.5px">🎯 ${clean(scoutLine)}</div>`:''}<div class="row"><span class="m">Odd <b>@${(+x.odd).toFixed(2)}</b>${x.bookmaker?` (${clean(x.bookmaker)})`:''} · Stake <b>${(+x.stake).toFixed(2)}€</b> · Prob. <b>${pc(x.pModel||0)}</b>${stkPill}</span>${x.score?`<span class="lg-tag">🏁 ${clean(x.score)}</span>`:''}</div></div>`;
+    const rcPill = x.recheckStatus==='CONFIRMED'
+      ? `<span class="lg-tag" title="${clean(x.recheckNote||'Confirmada na revisão pré-jogo')}">✅ Confirmada</span>`
+      : x.recheckStatus==='ADJUSTED'
+        ? `<span class="lg-tag" style="border-color:var(--warn)" title="${clean(x.recheckNote||'Ajustada após revisão')}">🔧 Ajustada</span>`
+        : x.recheckStatus==='CANCELLED'
+          ? `<span class="lg-tag" style="border-color:var(--red)" title="${clean(x.recheckNote||'Anulada na revisão')}">🚫 Anulada</span>`
+          : '';
+    return`<div class="card bank-bet ${x.sport} res-${x.status}"><div class="row" style="margin-top:0"><b>${clean(x.label)} ${simBannerPill}</b>${badge(x)}</div><div class="m" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">${agPill} <span class="tag ${x.sport}">${ICO[x.sport]} ${SP[x.sport]}</span> ${teamLogoHtml(x.home,x.sport,'',18)}<b>${clean(x.home)}</b> - ${teamLogoHtml(x.away,x.sport,'',18)}<b>${clean(x.away)}</b> · ${whenShort(x.commenceTime)} ${lsPickHtml} ${rcPill} ${fundPillHtml} ${formPillHtml} ${clvPill}</div>${scoutLine?`<div class="m" style="font-size:11.5px">🎯 ${clean(scoutLine)}</div>`:''}<div class="row"><span class="m">Odd <b>@${(+x.odd).toFixed(2)}</b>${x.bookmaker?` (${clean(x.bookmaker)})`:''} · Stake <b>${(+x.stake).toFixed(2)}€</b> · Prob. <b>${pc(x.pModel||0)}</b>${stkPill}</span>${x.score?`<span class="lg-tag">🏁 ${clean(x.score)}</span>`:''}</div></div>`;
   }).join('');
 
   return`<div class="row" style="margin:0 0 12px">
@@ -4016,7 +4028,7 @@ function renderAgentes(){
       <button type="button" class="chip ${activeAgentId==='ALL'?'on':''}" data-ag="ALL">Ver todos</button>
     </div>
   </div>
-  ${simBanner}${combDash}${chartHtml}${divBanner}${heatHtml}${btCalibHtml}${alertsHtml}${board}${spotlightHtml}${detailHtml}
+  ${simBanner}${combDash}${chartHtml}${divBanner}${heatHtml}${btCalibHtml}${retroHtml}${alertsHtml}${board}${spotlightHtml}${detailHtml}
   <div class="toolbar">${[['ALL','Todas'],['PENDING','⏳ Em jogo'],['GREEN','🟢 Green'],['RED','🔴 Red']].map(([k,t])=>`<button type="button" class="chip ${simFlt===k?'on':''}" data-sf="${k}">${t}</button>`).join('')}</div>
   ${itemCards||'<div class="card"><p class="m" style="margin:0">Sem apostas neste filtro ainda.</p></div>'}`;
 }

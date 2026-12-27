@@ -83,6 +83,8 @@ export function fmtShortTime(iso, now = Date.now()) {
 }
 
 export function buildTelegramMessages(alerts = []) {
+  const retro = alerts.filter((a) => a.type === 'retrospective' && a.tgHtml);
+  const recheck = alerts.filter((a) => a.type === 'recheck' && a.tgHtml);
   const gold = alerts.filter((a) => a.type === 'gold' && a.tgHtml);
   const goldSet = alerts.filter((a) => a.type === 'gold_settled' && a.tgHtml);
   const conv = alerts.filter((a) => a.type === 'conviction' && a.tgHtml);
@@ -105,6 +107,8 @@ export function buildTelegramMessages(alerts = []) {
     if (cur && cur !== header) msgs.push(cur);
   };
 
+  pushJoined('', retro.map((a) => a.tgHtml), TG_DIV);
+  pushJoined('', recheck.map((a) => a.tgHtml), TG_DIV);
   pushJoined('', gold.map((a) => a.tgHtml), TG_DIV);
   pushJoined('', goldSet.map((a) => a.tgHtml), TG_DIV);
   for (const a of conv) msgs.push(a.tgHtml.slice(0, 3900));
@@ -126,11 +130,76 @@ export function buildAlertMessages({
   events = [],
   goldNew = null,
   goldSettled = [],
+  retrospective = null,
+  recheckSummary = null,
   now = Date.now(),
 }) {
   const alerts = [];
   const agById = new Map((agentsState?.agents || []).map((a) => [a.id, a]));
   const fmtDt = (iso) => fmtShortTime(iso, now);
+
+  // -1) Retrospetiva de fim do dia + Revisão das apostas do dia seguinte
+  if (retrospective) {
+    const r = retrospective;
+    const dShort = r.date ? `${r.date.slice(8, 10)}/${r.date.slice(5, 7)}` : '';
+    const pnlTxt = `${r.pnl >= 0 ? '+' : ''}${Number(r.pnl || 0).toFixed(2)}€`;
+    const gIc = (s) => (s === 'GREEN' ? '🟢' : s === 'RED' ? '🔴' : s === 'VOID' ? '⚪' : '⏳');
+    const agLines = (r.agents || []).map((a) => {
+      const ap = `${a.pnl >= 0 ? '+' : ''}${Number(a.pnl || 0).toFixed(2)}€`;
+      return `${a.icon} <b>${esc(a.name)}</b>: ${a.greens}G/${a.reds}R (${ap}) · ${Number(a.bankCurrent).toFixed(2)}€`;
+    });
+    const lessons = (r.agents || []).map((a) => a.topChange || a.topLesson).filter(Boolean).slice(0, 2);
+    const rc = r.recheck;
+    const rcBlocks = [];
+    if (rc) {
+      rcBlocks.push(`🔎 <b>REVISÃO DE AMANHÃ</b> (onze, lesões &amp; odds)`);
+      rcBlocks.push(`✅ ${rc.confirmedCount || 0} confirmadas  |  🔧 ${(rc.adjusted || []).length} ajustadas  |  🚫 ${(rc.cancelled || []).length} anuladas`);
+      for (const x of (rc.adjusted || []).slice(0, 5)) {
+        rcBlocks.push(`🔧 <b>${esc(cleanBetLabel(x.label))}</b> — ${esc(x.reason)}`);
+      }
+      for (const x of (rc.cancelled || []).slice(0, 5)) {
+        rcBlocks.push(`🚫 <b>${esc(cleanBetLabel(x.label))}</b> — anulada (${esc(x.reason)})`);
+      }
+    }
+    const tgHtml = [
+      `🌙 <b>RETROSPETIVA DO DIA</b>${dShort ? ` · ${esc(dShort)}` : ''}`,
+      '',
+      `📊 <b>${r.greens}G / ${r.reds}R</b> · <b>${pnlTxt}</b> · Banca <b>${Number(r.totalBank).toFixed(2)}€</b>`,
+      ...(r.bestAgent ? [`🏆 Destaque: ${r.bestAgent.icon} <b>${esc(r.bestAgent.name)}</b> (${r.bestAgent.pnl >= 0 ? '+' : ''}${Number(r.bestAgent.pnl).toFixed(2)}€)`] : []),
+      ...(r.gold ? [`👑 Ouro: ${gIc(r.gold.ouroStatus)} ${r.gold.ouroStatus || '⏳'}  |  ⚡ Dobr.: ${gIc(r.gold.dobStatus)} ${r.gold.dobStatus || '⏳'}`] : []),
+      '',
+      ...agLines,
+      ...(lessons.length ? ['', `🧠 <i>${esc(lessons[0].replace(/^🧠\s*/, ''))}</i>`] : []),
+      ...(rcBlocks.length ? ['', '━━━━━━━━━━━━━━', '', ...rcBlocks] : []),
+    ].join('\n');
+    alerts.push({
+      id: `eod_retro_${r.date}`,
+      type: 'retrospective',
+      at: now,
+      title: `🌙 Retrospetiva (${r.date}): ${r.greens}G/${r.reds}R (${pnlTxt})`,
+      body: `Banca combinada ${Number(r.totalBank).toFixed(2)}€${rc ? ` · Revisão: ${rc.confirmedCount}✅ ${rc.adjusted.length}🔧 ${rc.cancelled.length}🚫` : ''}`,
+      badge: '🌙 Retrospetiva',
+      tgHtml,
+    });
+  } else if (recheckSummary && ((recheckSummary.adjusted || []).length || (recheckSummary.cancelled || []).length)) {
+    const adj = recheckSummary.adjusted || [];
+    const can = recheckSummary.cancelled || [];
+    const lines = [
+      '🩺 <b>REVISÃO PRÉ-JOGO</b> (onze, lesões &amp; odds)',
+      '',
+      ...adj.slice(0, 5).map((x) => `🔧 <b>${esc(cleanBetLabel(x.label))}</b>\n   ${esc(x.home ? `${x.home} vs ${x.away} · ` : '')}${esc(x.reason)}`),
+      ...can.slice(0, 5).map((x) => `🚫 <b>${esc(cleanBetLabel(x.label))}</b>\n   ${esc(x.home ? `${x.home} vs ${x.away} · ` : '')}anulada (${esc(x.reason)})`),
+    ];
+    alerts.push({
+      id: `recheck_${now}`,
+      type: 'recheck',
+      at: now,
+      title: `🩺 Revisão pré-jogo: ${adj.length} ajustada(s) · ${can.length} anulada(s)`,
+      body: [...adj.map((x) => `🔧 ${x.label} (${x.reason})`), ...can.map((x) => `🚫 ${x.label} (${x.reason})`)].join(' | '),
+      badge: '🩺 Revisão',
+      tgHtml: lines.join('\n'),
+    });
+  }
 
   // 0) Aposta de Ouro & Dobradinha de Ouro do dia (novas)
   if (goldNew?.ouro) {

@@ -335,7 +335,7 @@ async function handleTelegramUpdate(request, env) {
         '• 🩺 Previsões pré-jogo de cada agente',
         '• 🟢 GREEN / 🔴 RED assim que terminam',
         '',
-        'Comandos: /apostas · /ouro · /hoje · /jogo · /agentes · /aovivo · /combinadas',
+        'Comandos: /apostas · /ouro · /resumo · /hoje · /jogo · /agentes · /aovivo',
         '💬 Para perguntar à IA no grupo, escreve <code>@PrognostikBot &lt;pergunta&gt;</code> ou responde a uma mensagem do bot.',
       ].join('\n'),
       token
@@ -397,6 +397,7 @@ async function handleTelegramUpdate(request, env) {
       const help = [
         '🤖 <b>Prognostik Bot — Comandos</b>',
         '',
+        '/resumo — Retrospetiva do dia e revisão das apostas de amanhã',
         '/apostas — Apostas de hoje por convicção e confiança',
         '/hoje — Jogos das próximas 24h e picks dos agentes',
         '/ouro — Aposta Ouro, Dobradinha (~2x) e histórico',
@@ -412,6 +413,40 @@ async function handleTelegramUpdate(request, env) {
           : '💬 Ou escreve qualquer pergunta livre (ex.: <i>"analisa Arsenal"</i>, <i>"lesões Hawks"</i>, <i>"melhor aposta hoje"</i>) para falar com a IA!',
       ].join('\n');
       await replyTg(chatId, help, token);
+      return json({ ok: true }, 200, '');
+    }
+
+    if (cmd === '/resumo' || cmd === '/retrospetiva') {
+      const agData = await fetchSiteJson('agents.json');
+      const r = agData?.lastRetrospective;
+      if (!r) {
+        await replyTg(chatId, '🌙 A primeira retrospetiva diária corre automaticamente às <b>23:55 UTC</b> (com revisão de onze, lesões e odds para o dia seguinte).', token);
+        return json({ ok: true }, 200, '');
+      }
+      const dShort = r.date ? `${r.date.slice(8, 10)}/${r.date.slice(5, 7)}` : '';
+      const pnlTxt = `${r.pnl >= 0 ? '+' : ''}${Number(r.pnl || 0).toFixed(2)}€`;
+      const gIc = (s) => (s === 'GREEN' ? '🟢' : s === 'RED' ? '🔴' : s === 'VOID' ? '⚪' : '⏳');
+      const agLines = (r.agents || []).map((a) => `${a.icon} <b>${escTg(a.name)}</b>: ${a.greens}G/${a.reds}R (${a.pnl >= 0 ? '+' : ''}${Number(a.pnl || 0).toFixed(2)}€) · ${Number(a.bankCurrent).toFixed(2)}€`);
+      const rc = r.recheck;
+      const rcBlocks = rc ? [
+        '━━━━━━━━━━━━━━',
+        '',
+        '🔎 <b>REVISÃO DE AMANHÃ</b>',
+        `✅ ${rc.confirmedCount || 0} confirmadas  |  🔧 ${(rc.adjusted || []).length} ajustadas  |  🚫 ${(rc.cancelled || []).length} anuladas`,
+        ...(rc.adjusted || []).slice(0, 5).map((x) => `🔧 <b>${escTg(x.label)}</b> — ${escTg(x.reason)}`),
+        ...(rc.cancelled || []).slice(0, 5).map((x) => `🚫 <b>${escTg(x.label)}</b> — anulada (${escTg(x.reason)})`),
+      ] : [];
+      const out = [
+        `🌙 <b>RETROSPETIVA DO DIA</b>${dShort ? ` · ${escTg(dShort)}` : ''}`,
+        '',
+        `📊 <b>${r.greens}G / ${r.reds}R</b> · <b>${pnlTxt}</b> · Banca <b>${Number(r.totalBank).toFixed(2)}€</b>`,
+        ...(r.bestAgent ? [`🏆 Destaque: ${r.bestAgent.icon} <b>${escTg(r.bestAgent.name)}</b> (${r.bestAgent.pnl >= 0 ? '+' : ''}${Number(r.bestAgent.pnl).toFixed(2)}€)`] : []),
+        ...(r.gold ? [`👑 Ouro: ${gIc(r.gold.ouroStatus)} ${escTg(r.gold.ouroStatus || '⏳')}  |  ⚡ Dobr.: ${gIc(r.gold.dobStatus)} ${escTg(r.gold.dobStatus || '⏳')}`] : []),
+        '',
+        ...agLines,
+        ...(rcBlocks.length ? ['', ...rcBlocks] : []),
+      ].join('\n');
+      await replyTg(chatId, out, token);
       return json({ ok: true }, 200, '');
     }
 

@@ -1364,3 +1364,323 @@ export function reviewAllAgents(agentsState, sim, settledNow = [], now = Date.no
   agentsState.updatedAt = now;
   return agentsState;
 }
+
+/**
+ * Re-confirma apostas pendentes (simples e combinadas) antes dos jogos começarem:
+ * verifica alterações no onze inicial, novas baixas médicas e deriva da odd.
+ *  - Baixa crítica / colapso fundamental / deriva grave contra -> ANULA (VOID)
+ *  - Mudança relevante de stake, fundamento, odd ou onze -> AJUSTA
+ *  - Tudo estável -> CONFIRMA
+ */
+export function recheckUpcomingAgentBets(sim, agentsState, events = [], contextMatches = {}, shadow = [], now = Date.now(), opts = {}) {
+  const horizonMs = (Number(opts?.horizonHours) || 48) * 36e5;
+  const minStart = now + 20 * 60 * 1000;
+  const maxStart = now + horizonMs;
+  const agById = new Map((agentsState?.agents || []).map((a) => [a.id, a]));
+
+  // Mapa rápido de odds atuais (events + shadow)
+  const liveOddMap = new Map();
+  const keyFull = (eid, mk, side, line) => `${eid}:${mk}:${side}:${line ?? ''}`;
+  const keyNoLn = (eid, mk, side) => `${eid}:${mk}:${side}`;
+  for (const s of shadow || []) {
+    const o = Number(s?.close ?? s?.odd);
+    if (!(o > 1.01) || !s?.eventId || !s?.market || !s?.side) continue;
+    liveOddMap.set(keyFull(s.eventId, s.market, s.side, s.line), o);
+    if (!liveOddMap.has(keyNoLn(s.eventId, s.market, s.side))) {
+      liveOddMap.set(keyNoLn(s.eventId, s.market, s.side), o);
+    }
+  }
+  for (const ev of events || []) {
+    const eid = String(ev?.id || '');
+    if (!eid) continue;
+    for (const bk of ev?.bookmakers || []) {
+      for (const mk of bk?.markets || []) {
+        const mkKey = mk.key;
+        for (const out of mk?.outcomes || []) {
+          const price = Number(out?.price);
+          if (!(price > 1.01)) continue;
+          const side = mkKey === 'h2h'
+            ? (out.name === 'Draw' ? 'draw' : out.name === ev.away_team ? 'away' : 'home')
+            : mkKey === 'spreads'
+              ? (out.name === ev.away_team ? 'away' : 'home')
+              : (out.name === 'Over' ? 'over' : 'under');
+          const pt = out.point != null ? Number(out.point) : null;
+          const kf = keyFull(eid, mkKey, side, pt);
+          const prev = liveOddMap.get(kf);
+          if (!prev || price > prev) liveOddMap.set(kf, price);
+          const kn = keyNoLn(eid, mkKey, side);
+          if (!liveOddMap.has(kn) || price > liveOddMap.get(kn)) liveOddMap.set(kn, price);
+        }
+      }
+    }
+  }
+
+  const evalItem = (item, agent) => {
+    const ctx = contextMatches?.[String(item.eventId)] || null;
+    const marketOdd = liveOddMap.get(keyFull(item.eventId, item.market, item.side, item.line))
+      ?? (item.line == null ? liveOddMap.get(keyNoLn(item.eventId, item.market, item.side)) : null)
+      ?? null;
+    const oddUse = marketOdd && marketOdd > 1.01 ? marketOdd : Number(item.odd) || 1.5;
+    const adj = computeContextAdjustment({ ...item, odd: oddUse }, ctx, agent);
+    const backedSide = (item.side === 'away' || item.side === 'dcx2') ? 'away' : 'home';
+    const curStarters = Array.isArray(ctx?.[backedSide]?.starters) ? ctx[backedSide].starters : [];
+    const prevSnap = Array.isArray(item.startersSnap) ? item.startersSnap : [];
+    let droppedStarters = 0;
+    if (prevSnap.length >= 3 && curStarters.length >= 3) {
+      const curSet = new Set(curStarters.map((n) => String(n).toLowerCase()));
+      droppedStarters = prevSnap.filter((n) => !curSet.has(String(n).toLowerCase())).length;
+    }
+    const oldOdd = Number(item.odd) || oddUse;
+    const oddDrift = marketOdd && oldOdd > 1.01 ? (marketOdd / oldOdd - 1) : 0;
+    const injLimit = agent?.id === 'conservador' ? 3.2 : agent?.id === 'combinadas' ? 3.5 : 4.2;
+    const fundFloor = agent?.id === 'conservador' ? 50 : agent?.id === 'valor' ? 40 : 46;
+    const hasSevereInj = Boolean(ctx) && adj.backedInjScore >= injLimit;
+    const fundCollapsed = Boolean(ctx) && adj.fundScore < fundFloor;
+    const severeAdverseOdd = Boolean(marketOdd) && oddDrift >= 0.14 && adj.evAdj < -0.04;
+    return { ctx, marketOdd, adj, curStarters, droppedStarters, oddDrift, hasSevereInj, fundCollapsed, severeAdverseOdd };
+  };
+
+  const confirmed = [];
+  const adjusted = [];
+  const cancelled = [];
+
+  for (const p of sim?.picks || []) {
+    if (p.legacy || p.status !== 'PENDING') continue;
+    const startMs = Date.parse(p.commenceTime || '');
+    if (!Number.isFinite(startMs) || startMs < minStart || startMs > maxStart) continue;
+    const agent = agById.get(p.agentId || 'valor');
+    if (!agent) continue;
+
+    const r = evalItem(p, agent);
+    if (r.hasSevereInj || r.fundCollapsed || r.severeAdverseOdd) {
+      const reasons = [];
+      if (r.hasSevereInj) reasons.push('nova baixa crítica no onze');
+      if (r.fundCollapsed) reasons.push(`fundamentos caíram (${r.adj.fundScore}/100)`);
+      if (r.severeAdverseOdd) reasons.push(`odd derivou +${(r.oddDrift * 100).toFixed(0)}% contra`);
+      const note = reasons.join(' · ');
+      p.status = 'VOID';
+      p.pnl = 0;
+      p.settledAt = now;
+      p.recheckAt = now;
+      p.recheckStatus = 'CANCELLED';
+      p.recheckNote = note;
+      p.score = `Anulada na revisão (${note})`;
+      cancelled.push({
+        id: p.id,
+        agentId: agent.id,
+        label: p.label,
+        home: p.home,
+        away: p.away,
+        odd: Number(p.odd),
+        stake: Number(p.stake),
+        reason: note,
+        commenceTime: p.commenceTime,
+      });
+      continue;
+    }
+
+    const oldStake = Number(p.stake) || 0;
+    const oldFund = Number(p.fundScore ?? 55);
+    const stk = computeDynamicStake(agent, { ...p, ev: r.adj.evAdj, fundScore: r.adj.fundScore, _w: segWeight(agent, p) }, agent.bankCurrent, false);
+    const notes = [];
+    if (r.droppedStarters >= 2) notes.push(`${r.droppedStarters} alterações no onze`);
+    if (Math.abs(r.adj.fundScore - oldFund) >= 6) notes.push(`Fund. ${oldFund}→${r.adj.fundScore}`);
+    if (r.marketOdd && Math.abs(r.oddDrift) >= 0.08) notes.push(`odd ${Number(p.odd).toFixed(2)}→${r.marketOdd.toFixed(2)}`);
+    if (Math.abs(stk.stake - oldStake) >= 1.0) notes.push(`stake ${oldStake.toFixed(2)}€→${stk.stake.toFixed(2)}€`);
+
+    if (r.curStarters.length) p.startersSnap = r.curStarters.slice(0, 11);
+    p.recheckAt = now;
+    if (notes.length) {
+      p.pModel = r.adj.pAdj;
+      p.ev = r.adj.evAdj;
+      p.fundScore = r.adj.fundScore;
+      p.scouting = r.adj.scouting;
+      p.stake = stk.stake;
+      p.stakeTier = stk.tier;
+      p.stakeReason = stk.stakeReason;
+      p.recheckStatus = 'ADJUSTED';
+      p.recheckNote = notes.join(' · ');
+      adjusted.push({
+        id: p.id,
+        agentId: agent.id,
+        label: p.label,
+        home: p.home,
+        away: p.away,
+        odd: Number(p.odd),
+        oldStake,
+        newStake: stk.stake,
+        fundScore: r.adj.fundScore,
+        reason: p.recheckNote,
+        commenceTime: p.commenceTime,
+      });
+    } else {
+      p.recheckStatus = 'CONFIRMED';
+      p.recheckNote = 'Confirmada (onze, lesões e odd estáveis)';
+      confirmed.push({ id: p.id, agentId: agent.id, label: p.label, home: p.home, away: p.away });
+    }
+  }
+
+  for (const tk of sim?.tickets || []) {
+    if (tk.legacy || tk.status !== 'PENDING') continue;
+    const legs = tk.legs || [];
+    const upcomingLegs = legs.filter((l) => {
+      if (l.status !== 'PENDING') return false;
+      const startMs = Date.parse(l.commenceTime || '');
+      return Number.isFinite(startMs) && startMs >= minStart && startMs <= maxStart;
+    });
+    if (!upcomingLegs.length) continue;
+    const agent = agById.get(tk.agentId || 'combinadas');
+    if (!agent) continue;
+
+    let voidedAny = 0;
+    const legNotes = [];
+    for (const l of upcomingLegs) {
+      const r = evalItem(l, agent);
+      if (r.curStarters.length) l.startersSnap = r.curStarters.slice(0, 11);
+      if (r.hasSevereInj || r.fundCollapsed || r.severeAdverseOdd) {
+        l.status = 'VOID';
+        const rs = r.hasSevereInj ? 'baixa crítica' : r.fundCollapsed ? `Fund. ${r.adj.fundScore}` : 'odd adversa';
+        l.score = `Anulada (${rs})`;
+        voidedAny++;
+        legNotes.push(`${l.label}: ${rs}`);
+      } else if (r.droppedStarters >= 2) {
+        legNotes.push(`${l.home}: ${r.droppedStarters} trocas no onze`);
+      }
+    }
+
+    tk.recheckAt = now;
+    const activeLegs = legs.filter((l) => l.status !== 'VOID');
+    if (!activeLegs.length) {
+      tk.status = 'VOID';
+      tk.pnl = 0;
+      tk.settledAt = now;
+      tk.recheckStatus = 'CANCELLED';
+      tk.recheckNote = legNotes.join(' · ') || 'Todas as pernas anuladas';
+      cancelled.push({ id: tk.id, agentId: agent.id, label: tk.title, odd: Number(tk.odd), stake: Number(tk.stake), reason: tk.recheckNote });
+      continue;
+    }
+
+    const oldOdd = Number(tk.odd) || 1;
+    const oldStake = Number(tk.stake) || 0;
+    const newOdd = +activeLegs.reduce((pr, l) => pr * (Number(l.odd) || 1), 1).toFixed(2);
+    const newProb = +activeLegs.reduce((pr, l) => pr * (Number(l.pModel) || 0.5), 1).toFixed(4);
+    const avgFund = Math.round(activeLegs.reduce((s, l) => s + (Number(l.fundScore) || 55), 0) / activeLegs.length);
+    const stk = computeDynamicStake(agent, { ev: newProb * newOdd - 1, fundScore: avgFund, _w: 1 }, agent.bankCurrent, true);
+
+    if (voidedAny > 0 || Math.abs(stk.stake - oldStake) >= 1.0 || legNotes.length) {
+      tk.odd = newOdd;
+      tk.pModel = newProb;
+      tk.stake = stk.stake;
+      tk.stakeTier = stk.tier;
+      tk.stakeReason = stk.stakeReason;
+      tk.recheckStatus = 'ADJUSTED';
+      const bits = [...legNotes];
+      if (voidedAny > 0) bits.push(`odd ${oldOdd.toFixed(2)}→${newOdd.toFixed(2)}`);
+      if (Math.abs(stk.stake - oldStake) >= 1.0) bits.push(`stake ${oldStake.toFixed(2)}€→${stk.stake.toFixed(2)}€`);
+      tk.recheckNote = bits.join(' · ');
+      adjusted.push({ id: tk.id, agentId: agent.id, label: tk.title, odd: newOdd, oldStake, newStake: stk.stake, reason: tk.recheckNote });
+    } else {
+      tk.recheckStatus = 'CONFIRMED';
+      tk.recheckNote = 'Confirmada (onzes, lesões e odds estáveis)';
+      confirmed.push({ id: tk.id, agentId: agent.id, label: tk.title });
+    }
+  }
+
+  return {
+    totalChecked: confirmed.length + adjusted.length + cancelled.length,
+    confirmed,
+    adjusted,
+    cancelled,
+    checkedAt: now,
+  };
+}
+
+/**
+ * Constrói a retrospetiva consolidada de fim do dia (resultados, banca, aprendizagens e revisão do dia seguinte).
+ */
+export function buildDailyRetrospective(agentsState, sim, combosHistory = null, recheck = null, now = Date.now()) {
+  let day;
+  try {
+    day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(now));
+  } catch {
+    day = new Date(now).toISOString().slice(0, 10);
+  }
+  const dayOf = (ms) => {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+    } catch {
+      return new Date(ms).toISOString().slice(0, 10);
+    }
+  };
+  const allItems = [
+    ...(sim?.picks || []).filter((p) => !p.legacy),
+    ...(sim?.tickets || []).filter((t) => !t.legacy),
+  ];
+  const dayDone = allItems.filter((x) => {
+    if (x.status !== 'GREEN' && x.status !== 'RED' && x.status !== 'VOID') return false;
+    const ms = Number(x.settledAt) || 0;
+    return ms > 0 && dayOf(ms) === day;
+  });
+
+  const byAgent = [];
+  let totG = 0, totR = 0, totV = 0, totStk = 0, totPnl = 0, totalBank = 0;
+  for (const ag of agentsState?.agents || []) {
+    const mine = dayDone.filter((x) => (x.agentId || (Array.isArray(x.legs) ? 'combinadas' : 'valor')) === ag.id);
+    const g = mine.filter((x) => x.status === 'GREEN').length;
+    const r = mine.filter((x) => x.status === 'RED').length;
+    const v = mine.filter((x) => x.status === 'VOID').length;
+    const st = mine.filter((x) => x.status === 'GREEN' || x.status === 'RED').reduce((a, x) => a + (Number(x.stake) || 0), 0);
+    const pnl = +mine.reduce((a, x) => a + (Number(x.pnl) || 0), 0).toFixed(2);
+    const bank = Number(ag.bankCurrent) || 100;
+    const scale = computeBankrollScale(ag, bank, ag.strategy?.mode === 'combos');
+    const j0 = ag.journal?.[0] || {};
+    const topLesson = (j0.lessons || []).find((l) => !/Sem apostas liquidadas|^\d+\/\d+ apostas resolvidas/i.test(l)) || '';
+    const topChange = (j0.changes || []).find((c) => !/^Estratégia mantida\.$/i.test(c)) || '';
+    totG += g; totR += r; totV += v; totStk += st; totPnl += pnl; totalBank += bank;
+    byAgent.push({
+      id: ag.id,
+      icon: ag.icon,
+      name: ag.name,
+      greens: g,
+      reds: r,
+      voids: v,
+      pnl,
+      bankCurrent: +bank.toFixed(2),
+      tierLabel: scale.tierLabel,
+      topLesson,
+      topChange,
+    });
+  }
+  const bestAgent = [...byAgent].filter((a) => a.greens + a.reds > 0).sort((a, b) => b.pnl - a.pnl)[0] || null;
+  const goldDay = (combosHistory?.days || []).find((d) => d.date === day)?.gold || null;
+  const retro = {
+    date: day,
+    at: now,
+    greens: totG,
+    reds: totR,
+    voids: totV,
+    staked: +totStk.toFixed(2),
+    pnl: +totPnl.toFixed(2),
+    roi: totStk > 0 ? +(totPnl / totStk).toFixed(4) : 0,
+    totalBank: +totalBank.toFixed(2),
+    bestAgent: bestAgent ? { id: bestAgent.id, icon: bestAgent.icon, name: bestAgent.name, pnl: bestAgent.pnl, greens: bestAgent.greens, reds: bestAgent.reds } : null,
+    gold: goldDay ? {
+      ouroStatus: goldDay.ouro?.status || null,
+      ouroLabel: goldDay.ouro?.label || null,
+      dobStatus: goldDay.dobradinha?.status || null,
+      dobOdd: goldDay.dobradinha?.odd || null,
+    } : null,
+    agents: byAgent,
+    recheck: recheck ? {
+      totalChecked: recheck.totalChecked || 0,
+      confirmedCount: (recheck.confirmed || []).length,
+      adjusted: (recheck.adjusted || []).slice(0, 8),
+      cancelled: (recheck.cancelled || []).slice(0, 8),
+    } : null,
+  };
+
+  agentsState.lastRetrospective = retro;
+  const prevList = Array.isArray(agentsState.retrospectives) ? agentsState.retrospectives : [];
+  agentsState.retrospectives = [retro, ...prevList.filter((r) => r.date !== day)].slice(0, 14);
+  return retro;
+}

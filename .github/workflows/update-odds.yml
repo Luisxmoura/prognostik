@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'full = odds + novas apostas | settle = só verificar resultados e banca'
+        description: 'full = odds + novas apostas | settle = verificar resultados (0 cr.) | eod = retrospetiva + revisão amanhã (0 cr.)'
         type: choice
-        options: [full, settle]
+        options: [full, settle, eod]
         default: full
 
 permissions:
@@ -38,7 +38,9 @@ jobs:
       - name: Definir modo
         id: mode
         run: |
-          if [ "${{ github.event.schedule }}" = "55 23 * * *" ] || [ "${{ github.event.schedule }}" = "15 */2 * * *" ] || [ "${{ github.event.inputs.mode }}" = "settle" ]; then
+          if [ "${{ github.event.schedule }}" = "55 23 * * *" ] || [ "${{ github.event.inputs.mode }}" = "eod" ]; then
+            echo "flag=--settle --eod" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "15 */2 * * *" ] || [ "${{ github.event.inputs.mode }}" = "settle" ]; then
             echo "flag=--settle" >> "$GITHUB_OUTPUT"
           else
             echo "flag=" >> "$GITHUB_OUTPUT"

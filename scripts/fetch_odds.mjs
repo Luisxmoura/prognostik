@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { loadAgents, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeAgentMerit } from './agents.mjs';
+import { loadAgents, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeAgentMerit, recheckUpcomingAgentBets, buildDailyRetrospective } from './agents.mjs';
 import { buildAlertMessages, buildTelegramMessages, sendTelegramAlert } from './notify_telegram.mjs';
 
 // Modos:
@@ -9,6 +9,7 @@ import { buildAlertMessages, buildTelegramMessages, sendTelegramAlert } from './
 //   node scripts/fetch_odds.mjs --refresh-context -> atualiza context.json (ESPN + EuroLeague, 0 créditos API)
 //   node scripts/fetch_odds.mjs --refresh-context --topup-specials -> também permite aos agentes adicionar apostas nos novos mercados (0 créditos)
 const SETTLE_ONLY = process.argv.includes('--settle');
+const EOD_MODE = process.argv.includes('--eod');
 const REFRESH_CONTEXT_ONLY = process.argv.includes('--refresh-context');
 const TOPUP_SPECIALS = process.argv.includes('--topup-specials');
 const FORCE_ALL = process.argv.includes('--force-all') || process.env.FORCE_ALL === 'true';
@@ -2975,11 +2976,56 @@ async function main() {
     }
   }
 
+  // Revisão pré-jogo / fim do dia (onzes iniciais, lesões e deriva da odd — 0 créditos API)
+  let recheckSummary = null;
+  if (SETTLE_ONLY && eventsForSnapshot.length) {
+    const nowRc = Date.now();
+    const rcHorizonH = EOD_MODE ? 48 : 3;
+    const rcMax = nowRc + rcHorizonH * 36e5;
+    const pendingEvIds = new Set();
+    for (const p of sim.picks) {
+      if (!p.legacy && p.status === 'PENDING') {
+        const tm = Date.parse(p.commenceTime || '');
+        if (Number.isFinite(tm) && tm >= nowRc + 20 * 60 * 1000 && tm <= rcMax) pendingEvIds.add(String(p.eventId));
+      }
+    }
+    for (const tk of sim.tickets) {
+      if (!tk.legacy && tk.status === 'PENDING') {
+        for (const l of tk.legs || []) {
+          if (l.status === 'PENDING') {
+            const tm = Date.parse(l.commenceTime || '');
+            if (Number.isFinite(tm) && tm >= nowRc + 20 * 60 * 1000 && tm <= rcMax) pendingEvIds.add(String(l.eventId));
+          }
+        }
+      }
+    }
+    if (pendingEvIds.size) {
+      const rcEvents = eventsForSnapshot.filter((ev) => pendingEvIds.has(String(ev.id)));
+      if (rcEvents.length) {
+        const freshRcCtx = await fetchMatchContext(rcEvents);
+        ctxForAlerts = { ...ctxForAlerts, ...(freshRcCtx?.matches || {}) };
+        writeJsonAtomic(root('context.json'), { updatedAt: Date.now(), matches: ctxForAlerts }, 0);
+      }
+    }
+    recheckSummary = recheckUpcomingAgentBets(sim, agentsState, eventsForSnapshot, ctxForAlerts, shadow, nowRc, { horizonHours: rcHorizonH });
+    if (recheckSummary.totalChecked > 0) {
+      console.log(`Revisão ${EOD_MODE ? 'fim do dia (48h)' : 'pré-jogo (3h)'}: ${recheckSummary.confirmed.length} confirmadas · ${recheckSummary.adjusted.length} ajustadas · ${recheckSummary.cancelled.length} anuladas.`);
+    }
+  }
+
   // Atualizar CLV (Closing Line Value) de todas as apostas dos agentes
   updateAgentClosingLines(sim, eventsForSnapshot, shadow);
-  // Recalcular stats (incl. CLV) caso tenha havido novas apostas ou novas odds de fecho
-  if (!SETTLE_ONLY || settled.length || newPicksForAlerts.length || newTicketsForAlerts.length) {
+  // Recalcular stats (incl. CLV) caso tenha havido novas apostas, anulações ou novas odds de fecho
+  if (!SETTLE_ONLY || settled.length || newPicksForAlerts.length || newTicketsForAlerts.length || (recheckSummary?.cancelled?.length || 0) > 0) {
     reviewAllAgents(agentsState, sim, [], Date.now(), { shadow, contextMatches: ctxForAlerts });
+  }
+
+  // Retrospetiva completa de fim do dia (23:55 UTC ou dispatch mode=eod)
+  const retrospective = EOD_MODE
+    ? buildDailyRetrospective(agentsState, sim, combosHistory, recheckSummary, Date.now())
+    : null;
+  if (retrospective) {
+    console.log(`[RETROSPETIVA ${retrospective.date}] ${retrospective.greens}G/${retrospective.reds}R (${retrospective.pnl >= 0 ? '+' : ''}${retrospective.pnl.toFixed(2)}€) · Banca total ${retrospective.totalBank.toFixed(2)}€.`);
   }
 
   // Garantir snapshot diário das 5 combinadas + Aposta de Ouro & Dobradinha antes dos alertas
@@ -2998,6 +3044,8 @@ async function main() {
     events: eventsForSnapshot,
     goldNew: createdGold,
     goldSettled,
+    retrospective,
+    recheckSummary: (EOD_MODE || (recheckSummary?.adjusted?.length || 0) + (recheckSummary?.cancelled?.length || 0) > 0) ? recheckSummary : null,
   });
   const trulyNew = freshAlerts.filter((a) => !prevIds.has(a.id));
   const stripTg = ({ tgHtml, ...rest }) => rest;
