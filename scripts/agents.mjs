@@ -585,15 +585,19 @@ export function computeContextAdjustment(candidate, ctx, agent = null) {
     homeDelta = clamp(homeDelta, -0.025, 0.025);
   }
 
-  // 5) Boletim Médico & Impacto Real de Lesões (Estrela vs Rotação vs Suplente)
+  // 5) Boletim Médico & Impacto Real de Lesões (Estrela vs Rotação vs Suplente + % da equipa em falta)
   const hInj = Number(h.injuryImpact?.score) || (h.injuries || []).filter((x) => /out|suspended/i.test(x?.status || '')).length * 0.8;
   const aInj = Number(a.injuryImpact?.score) || (a.injuries || []).filter((x) => /out|suspended/i.test(x?.status || '')).length * 0.8;
+  const hMiss = Number(h.injuryImpact?.missingSharePct) || 0;
+  const aMiss = Number(a.injuryImpact?.missingSharePct) || 0;
   let injDelta = 0;
   let backedInjScore = 0;
   if (dir) {
     injDelta = clamp((aInj - hInj) * 0.013 * dir, -0.050, 0.050);
     backedInjScore = dir === 1 ? hInj : aInj;
-    if (hInj + aInj >= 1.2) {
+    if (hMiss + aMiss >= 8) {
+      reasons.push(`Médico: casa ${Math.round(hMiss)}% vs fora ${Math.round(aMiss)}% em falta (imp. ${hInj.toFixed(1)} vs ${aInj.toFixed(1)})`);
+    } else if (hInj + aInj >= 1.2) {
       reasons.push(`Médico: casa ${hInj.toFixed(1)} vs fora ${aInj.toFixed(1)} imp.`);
     }
   } else if (candidate.market === 'totals' && (hInj + aInj >= 3.5)) {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gradeOutcome as g, namesMatch as n, buildDailyFiveCombos, buildDailyGoldPicks, buildDailyEuromilhoes, getAgentLaunchStatus, addDailySimulations, pruneCombosHistory, updateAgentClosingLines, extractCandidateLegs, sgTeamMatch, sortLastFiveNewest, normalizeMatchScore, classifySoccerInjury, summarizeInjuryImpact, computeSeasonSplitsFromSchedule, extractStandingsEntries, ESPN_MAP } from './fetch_odds.mjs';
+import { gradeOutcome as g, namesMatch as n, buildDailyFiveCombos, buildDailyGoldPicks, buildDailyEuromilhoes, getAgentLaunchStatus, addDailySimulations, pruneCombosHistory, updateAgentClosingLines, extractCandidateLegs, sgTeamMatch, sortLastFiveNewest, normalizeMatchScore, computeSoccerPlayerShare, classifySoccerInjury, computeNbaPlayerShare, classifyNbaInjury, summarizeInjuryImpact, computeSeasonSplitsFromSchedule, extractStandingsEntries, ESPN_MAP } from './fetch_odds.mjs';
 import { createEmptyAgentsState, collectClaimedEventIds, selectAgentPicks, reviewAllAgents, computeContextAdjustment, computeBankrollScale, computeDynamicStake, computeAgentMerit, isMatchForTodaySlate, recheckUpcomingAgentBets, buildDailyRetrospective } from './agents.mjs';
 import { buildAlertMessages, buildTelegramMessages, sendTelegramAlert } from './notify_telegram.mjs';
 
@@ -396,11 +396,12 @@ test('contexto futebol: sgTeamMatch sem colisões, ordem mais recente, score de 
   assert.deepEqual(normalizeMatchScore({ gameResult: 'L', score: '4-2' }), { myG: 2, opG: 4, score: '2-4', gr: 'L' });
   assert.deepEqual(normalizeMatchScore({ gameResult: 'W', score: '3-2' }), { myG: 3, opG: 2, score: '3-2', gr: 'W' });
 
-  // Estrela lesionada (ex.: Bukayo Saka 7j · 3G / 596 min) deve ser impacto alto!
+  // Estrela lesionada (ex.: Bukayo Saka 7j · 3G / 596 min) deve ser impacto alto e escalado por %!
   const saka = classifySoccerInjury({ gp: 7, goals: 3, assists: 0, minutes: 596, pos: 'F', status: 'Out' });
   assert.equal(saka.impact, 'alto');
   assert.equal(saka.role, 'Estrela / Titular-chave');
-  assert.equal(saka.impactPts, 2.4);
+  assert.ok(saka.impactPts >= 2.4 && saka.impactPts <= 3.8, `impactPts esperado entre 2.4 e 3.8, obteve ${saka.impactPts}`);
+  assert.ok(saka.teamSharePct >= 16, `Saka teamSharePct esperado >= 16%, obteve ${saka.teamSharePct}%`);
   const imp = summarizeInjuryImpact([{ name: 'Bukayo Saka', status: 'Out', statSummary: '596 min · 3G · 0A', ...saka }]);
   assert.equal(imp.level, 'alto', '1 estrela OUT deve ter impacto alto');
 
@@ -646,7 +647,7 @@ test('lançamento JIT pré-jogo por agente: espera pela janela ≤3h, cooldown 1
   assert.equal(getAgentLaunchStatus(bk, sim, events, t0).due, false);
   assert.equal(getAgentLaunchStatus(bk, sim, events, t0).reason, 'waiting_window');
 
-  const r1 = addDailySimulations(sim, st, events, ctx, [], t0, { jitOnly: true });
+  const r1 = addDailySimulations(sim, st, events, ctx, [], t0, { jitOnly: true, onlyAgentIds: new Set(['futebol', 'basket']) });
   assert.ok(r1.newPicks.some((p) => p.agentId === 'futebol'), 'futebol deve lançar pré-jogo');
   assert.ok(!r1.newPicks.some((p) => p.agentId === 'basket'), 'basket NÃO deve lançar 11h antes');
 
@@ -888,4 +889,39 @@ test('deduplicação global entre agentes: 1 jogo = máx. 1 aposta (simples, com
     + sim.tickets.flatMap((t) => t.legs || []).filter((l) => l.eventId === firstPick.eventId).length;
   assert.equal(totalCountFirst, 1, `jogo já fechado (${firstPick.eventId}) não pode voltar a ser apostado`);
   assert.ok(r2.addedPicks >= 0);
+});
+
+test('peso percentual do jogador na equipa (futebol & NBA) + base últimos 5 jogos', () => {
+  // Futebol: estrela com 10 G+A em equipa de 35 golos e 4/5 titularidades
+  const socStarShare = computeSoccerPlayerShare({ gp: 15, goals: 6, assists: 4, minutes: 1200, pos: 'F', teamGoals: 35, teamGp: 18, starts: 4, startsTotal: 5 });
+  assert.ok(socStarShare.teamSharePct >= 20, `estrela futebol deve pesar >=20%, obteve ${socStarShare.teamSharePct}%`);
+  const socStar = classifySoccerInjury({ gp: 15, goals: 6, assists: 4, minutes: 1200, pos: 'F', status: 'Out', teamGoals: 35, teamGp: 18, starts: 4, startsTotal: 5 });
+  assert.equal(socStar.impact, 'alto');
+  assert.equal(socStar.startsRecent, '4/5');
+  assert.ok(socStar.impactPts > 2.4, `estrela deve ter impactPts > 2.4, obteve ${socStar.impactPts}`);
+
+  // Futebol: suplente com 120 min, 0 G+A, 0/5 titularidades
+  const socBench = classifySoccerInjury({ gp: 4, goals: 0, assists: 0, minutes: 120, pos: 'F', status: 'Out', teamGoals: 35, teamGp: 18, starts: 0, startsTotal: 5 });
+  assert.equal(socBench.impact, 'baixo');
+  assert.ok(socBench.teamSharePct <= 5, `suplente futebol deve pesar <=5%, obteve ${socBench.teamSharePct}%`);
+  assert.ok(socBench.impactPts <= 0.5);
+
+  // NBA: estrela 28 PPG / 6 AST / 6 REB / 35 MPG / 5/5 titular
+  const nbaStarShare = computeNbaPlayerShare({ ppg: 28, mpg: 35, ast: 6, reb: 6, teamPpg: 115, teamAst: 26, teamReb: 44, starts: 5, startsTotal: 5 });
+  assert.ok(nbaStarShare.teamSharePct >= 20, `estrela NBA deve pesar >=20%, obteve ${nbaStarShare.teamSharePct}%`);
+  const nbaStar = classifyNbaInjury({ pStat: { ppg: 28, mpg: 35, ast: 6, reb: 6 }, status: 'Out', teamStats: { ppg: 115, ast: 26, reb: 44 }, starts: 5, startsTotal: 5 });
+  assert.equal(nbaStar.impact, 'alto');
+  assert.equal(nbaStar.startsRecent, '5/5');
+  assert.ok(nbaStar.statSummary.includes('%'));
+
+  // NBA: suplente 4 PPG / 9 MPG / 0/5 titular
+  const nbaBench = classifyNbaInjury({ pStat: { ppg: 4, mpg: 9, ast: 1, reb: 1 }, status: 'Questionable', teamStats: { ppg: 115, ast: 26, reb: 44 }, starts: 0, startsTotal: 5 });
+  assert.equal(nbaBench.impact, 'baixo');
+  assert.ok(nbaBench.teamSharePct <= 6, `suplente NBA deve pesar <=6%, obteve ${nbaBench.teamSharePct}%`);
+
+  // summarizeInjuryImpact pondera Out (100%) vs Questionable (35%) em missingSharePct
+  const sum = summarizeInjuryImpact([{ ...nbaStar, status: 'Out' }, { ...nbaBench, status: 'Questionable' }]);
+  const expected = +(nbaStar.teamSharePct + nbaBench.teamSharePct * 0.35).toFixed(1);
+  assert.equal(sum.missingSharePct, expected);
+  assert.ok(sum.summary.includes('da equipa afetada'));
 });

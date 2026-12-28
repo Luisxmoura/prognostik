@@ -1171,11 +1171,14 @@ function evalLegContext(l, ag = null){
   const hd=(h.injuries||[]).length-hi, ad=(a.injuries||[]).length-ai;
   const hInjScore=Number(h.injuryImpact?.score)||hi*0.8;
   const aInjScore=Number(a.injuryImpact?.score)||ai*0.8;
+  const hMiss=Number(h.injuryImpact?.missingSharePct)||0;
+  const aMiss=Number(a.injuryImpact?.missingSharePct)||0;
   let iAdj=0, backedInjScore=0;
   if(dir){
     iAdj=clamp((aInjScore-hInjScore)*0.013*dir,-0.050,0.050);
     backedInjScore=dir===1?hInjScore:aInjScore;
-    if(hInjScore+aInjScore>=1.2)reasons.push(`Médico: casa ${hInjScore.toFixed(1)} vs fora ${aInjScore.toFixed(1)} imp.`);
+    if(hMiss+aMiss>=8)reasons.push(`Médico: casa ${Math.round(hMiss)}% vs fora ${Math.round(aMiss)}% em falta`);
+    else if(hInjScore+aInjScore>=1.2)reasons.push(`Médico: casa ${hInjScore.toFixed(1)} vs fora ${aInjScore.toFixed(1)} imp.`);
   }else if(l.g==='totals'&&(hInjScore+aInjScore>=3.5)){
     iAdj=l.side==='under'?0.015:-0.015;
     reasons.push(`Baixas críticas reduzem ritmo`);
@@ -3388,8 +3391,15 @@ function renderGameExpanded(e, oBtn){
       if(st.stl!=null)cells.push(['Roubos',`${st.stl}`]);
     }
     const statsGrid = cells.length ? `<div class="stat-mini-grid">${cells.map(([k,v])=>`<div class="stat-mini"><span>${k}</span><b>${clean(v)}</b></div>`).join('')}</div>` : '';
+    const fmtStarters = (t, lim) => {
+      if (Array.isArray(t.startersMeta) && t.startersMeta.length) {
+        return t.startersMeta.slice(0, lim).map(x => `${clean(x.name)}${x.total >= 2 ? ` <span class="m">(${x.starts}/${x.total})</span>` : ''}`).join(', ');
+      }
+      return (t.starters || []).slice(0, lim).map(clean).join(', ');
+    };
+    const stHeading = /Base últimos/i.test(t.startersMatch || '') ? `${sp==='B'?'5':'11'} base` : `Último ${sp==='B'?'cinco':'onze'}`;
     const startersHtml = (t.starters?.length || t.leaders?.length)
-      ? `<div class="starters-box">${t.leaders?.length?`<div><b>⭐ Líderes:</b> ${t.leaders.map(x=>`${clean(x.name)} (${clean(x.value)})`).join(' · ')}</div>`:''}${t.starters?.length?`<div><b>👥 Último ${sp==='B'?'cinco':'onze'}${t.startersMatch?` <span class="m" style="font-weight:500">(${clean(t.startersMatch)})</span>`:''}:</b> ${t.starters.slice(0,sp==='B'?5:11).map(clean).join(', ')}</div>`:''}</div>`
+      ? `<div class="starters-box">${t.leaders?.length?`<div><b>⭐ Líderes:</b> ${t.leaders.map(x=>`${clean(x.name)} (${clean(x.value)})`).join(' · ')}</div>`:''}${t.starters?.length?`<div><b>👥 ${stHeading}${t.startersMatch?` <span class="m" style="font-weight:500">(${clean(t.startersMatch)})</span>`:''}:</b> ${fmtStarters(t,sp==='B'?5:11)}</div>`:''}</div>`
       : '';
     const impLbl = imp.level==='alto'?'🔴 Impacto Alto':imp.level==='medio'?'🟡 Impacto Mod.':imp.level==='baixo'?'🟢 Baixo impacto':'✅ OK';
 
@@ -3402,9 +3412,9 @@ function renderGameExpanded(e, oBtn){
       ${avgTxt?`<div class="m" style="font-size:11.5px;margin-top:4px">${avgTxt}</div>`:''}
       ${startersHtml}
       <div style="margin-top:7px">
-        <span class="m" style="font-weight:700">🚑 Boletim médico:</span><span class="inj-impact ${clean(imp.level||'nenhum')}">${impLbl}</span>
+        <span class="m" style="font-weight:700">🚑 Boletim médico:</span><span class="inj-impact ${clean(imp.level||'nenhum')}">${impLbl}</span>${imp.missingSharePct>=5?`<span class="share-pill ${imp.missingSharePct>=18?'hi':''}">~${Math.round(imp.missingSharePct)}% equipa</span>`:''}
         ${imp.summary?`<div class="m" style="font-size:11px;margin:2px 0 4px">${clean(imp.summary)}</div>`:''}
-        ${injs.length?injs.map(j=>`<div class="inj-item"><div><span><b>${clean(j.name)}</b>${j.pos?` <span class="m">(${clean(j.pos)})</span>`:''}</span><span class="inj-role">${j.impact==='alto'?'⭐ Crítico':j.impact==='medio'?'Rotação':'Suplente'}${j.statSummary?` · ${clean(j.statSummary)}`:''}${j.detail?` · ${clean(j.detail)}`:''}${j.returnDate?` · Reg.: ${clean(j.returnDate)}`:''}</span></div><span class="badge ${j.impact==='alto'?'b-bad':j.impact==='medio'?'b-fair':'b-pend'}" style="padding:1px 6px;font-size:10px">${clean(j.status)}</span></div>`).join(''):`<div class="m" style="font-size:11.5px;color:var(--g)">Sem baixas relevantes reportadas.</div>`}
+        ${injs.length?injs.map(j=>`<div class="inj-item"><div><span><b>${clean(j.name)}</b>${j.pos?` <span class="m">(${clean(j.pos)})</span>`:''}${j.teamSharePct>0?` <span class="share-pill ${j.teamSharePct>=16?'hi':j.teamSharePct>=9?'md':''}">${j.teamSharePct}% equipa</span>`:''}</span><span class="inj-role">${j.impact==='alto'?'⭐ Crítico':j.impact==='medio'?'Rotação':'Suplente'}${j.statSummary?` · ${clean(j.statSummary)}`:''}${j.detail?` · ${clean(j.detail)}`:''}${j.returnDate?` · Reg.: ${clean(j.returnDate)}`:''}</span></div><span class="badge ${j.impact==='alto'?'b-bad':j.impact==='medio'?'b-fair':'b-pend'}" style="padding:1px 6px;font-size:10px">${clean(j.status)}</span></div>`).join(''):`<div class="m" style="font-size:11.5px;color:var(--g)">Sem baixas relevantes reportadas.</div>`}
       </div>
     </div>`;
   };
@@ -5647,9 +5657,9 @@ function answerEventSubIntent(e, q, isFollowUp){
       const list=t?.injuries||[];
       const imp=t?.injuryImpact;
       const hdImp=imp?.summary?`<div class="m" style="font-weight:600;margin-bottom:4px">${clean(imp.summary)}</div>`:'';
-      const stTxt=t?.starters?.length?`<div class="m" style="margin-top:4px"><b>👥 Último ${sp==='B'?'cinco':'onze'}:</b> ${t.starters.map(clean).join(', ')}</div>`:'';
+      const stTxt=t?.starters?.length?`<div class="m" style="margin-top:4px"><b>👥 ${/Base últimos/i.test(t.startersMatch||'')?`${sp==='B'?'5':'11'} base`:`Último ${sp==='B'?'cinco':'onze'}`}${t.startersMatch?` (${clean(t.startersMatch)})`:''}:</b> ${(t.startersMeta?.length?t.startersMeta.map(x=>`${clean(x.name)}${x.total>=2?` (${x.starts}/${x.total})`:''}`):t.starters.map(clean)).join(', ')}</div>`:'';
       if(!list.length)return hdImp+`<div class="m" style="color:var(--g)">Sem baixas relevantes reportadas.</div>`+stTxt;
-      return hdImp+list.map(j=>`<div class="inj-item"><div><b>${clean(j.name)}</b> <span class="inj-role">${j.impact==='alto'?'⭐ Crítico':j.impact==='medio'?'Rotação':'Suplente'}${j.statSummary?` · ${clean(j.statSummary)}`:''}${j.detail?` · ${clean(j.detail)}`:''}</span></div><span class="badge ${j.impact==='alto'?'b-bad':'b-pend'}" style="padding:1px 6px;font-size:10px">${clean(j.status)}</span></div>`).join('')+stTxt;
+      return hdImp+list.map(j=>`<div class="inj-item"><div><b>${clean(j.name)}</b>${j.teamSharePct>0?` <span class="share-pill ${j.teamSharePct>=16?'hi':j.teamSharePct>=9?'md':''}">${j.teamSharePct}% equipa</span>`:''} <span class="inj-role">${j.impact==='alto'?'⭐ Crítico':j.impact==='medio'?'Rotação':'Suplente'}${j.statSummary?` · ${clean(j.statSummary)}`:''}${j.detail?` · ${clean(j.detail)}`:''}</span></div><span class="badge ${j.impact==='alto'?'b-bad':'b-pend'}" style="padding:1px 6px;font-size:10px">${clean(j.status)}</span></div>`).join('')+stTxt;
     };
     const hs=ctx.home?.injuryImpact?.score||0, as=ctx.away?.injuryImpact?.score||0;
     const tip=hs>as+1.5?`⚠️ <b>${clean(EV[e][1])}</b> tem maior impacto médico (${hs.toFixed(1)} vs ${as.toFixed(1)}) — cuidado ao apoiar a casa.`:as>hs+1.5?`⚠️ <b>${clean(EV[e][2])}</b> tem maior impacto médico (${as.toFixed(1)} vs ${hs.toFixed(1)}) — favorece <b>${clean(EV[e][1])}</b>.`:`Sem desequilíbrio grave de baixas críticas reportadas.`;
@@ -5957,9 +5967,10 @@ function summarizeCtxForAi(ctx){
   const side = t => t ? ({
     registo:t.record, rank:t.rank, split:t.splitRec, forma:t.form,
     ultimosJogos:(t.recentGames||[]).slice(0,5).map(g=>`${g.res} ${g.score} ${g.ha} ${g.opp} (${g.date})`),
-    ultimoOnze:t.startersMatch?`${t.startersMatch}: ${(t.starters||[]).join(', ')}`:(t.starters||[]),
+    ultimoOnze:t.startersMatch?`${t.startersMatch}: ${(t.startersMeta?.length?t.startersMeta.map(x=>`${x.name} (${x.starts}/${x.total})`):(t.starters||[])).join(', ')}`:(t.starters||[]),
     impactoMedico:t.injuryImpact?.summary||null,
-    lesoes:(t.injuries||[]).slice(0,6).map(j=>`${j.name} (${j.status}, ${j.impact}${j.statSummary?', '+j.statSummary:''}${j.detail?', '+j.detail:''})`),
+    equipaEmFaltaPct:t.injuryImpact?.missingSharePct||0,
+    lesoes:(t.injuries||[]).slice(0,6).map(j=>`${j.name} (${j.status}, ${j.impact}${j.teamSharePct?', '+j.teamSharePct+'% equipa':''}${j.statSummary?', '+j.statSummary:''}${j.detail?', '+j.detail:''})`),
     stats:t.stats||null,
     descanso:t.restLabel||null,
   }) : null;
