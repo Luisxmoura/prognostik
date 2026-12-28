@@ -24,7 +24,7 @@
     "minEdge": -0.02,
     "minOdd": 1.45,
     "maxOdd": 3.6,
-    "stakePct": 0.0523,
+    "stakePct": 0.05,
     "picksPerDay": 5,
     "sports": [
       "B",
@@ -36,7 +36,7 @@
       "B|h2h|fav": 1.04,
       "B|h2h|dog": 1.04,
       "B|h2h|mid": 0.95,
-      "F|h2h|dog": 1.311,
+      "F|h2h|dog": 1.39,
       "F|h2h|mid": 1.55,
       "B|spreads|mid": 1.08,
       "F|btts|dog": 0.95,
@@ -488,7 +488,7 @@
   "journal": [
     {
       "date": "2026-12-28",
-      "at": 1798439804542,
+      "at": 1798484515280,
       "settled": 0,
       "greens": 0,
       "reds": 0,
@@ -502,14 +502,14 @@
         "Drawdown de 24.7%: stake reduzida para proteger banca."
       ],
       "changes": [
+        "Futebol · Vencedor · underdogs >2.15: ajuste ROI (+14.0% em 4j) → peso 1.39",
+        "Stake base 5.2% → 5.0% (⚖️ Base)",
         "🧠 Gradiente IA: +0 aposta(s) própria(s) e +4 observada(s) (shadow)",
         "Futebol · Vencedor · underdogs >2.15: ajuste ROI (+14.0% em 4j) → peso 1.31",
         "Stake base 6.2% → 5.2% (⚖️ Base)",
         "Futebol · Vencedor · underdogs >2.15: ajuste ROI (+14.0% em 4j) → peso 1.24",
         "Stake base 7.2% → 6.2% (⚖️ Base)",
-        "🧠 Gradiente IA: +0 aposta(s) própria(s) e +16 observada(s) (shadow)",
-        "Futebol · Vencedor · underdogs >2.15: ajuste ROI (+14.0% em 4j) → peso 1.17",
-        "Stake base 8.5% → 7.2% (⚖️ Base)"
+        "🧠 Gradiente IA: +0 aposta(s) própria(s) e +16 observada(s) (shadow)"
       ]
     },
     {

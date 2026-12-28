@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798439805813,
+  "updatedAt": 1798484528980,
   "bankStart": 100,
   "bankCurrent": 23.15,
   "model": {
@@ -1007,8 +1007,8 @@
       "bookmaker": "Mercado EU (Cartões)",
       "refSource": "Modelo ESPN (Cartões)",
       "pBase": 0.3907,
-      "pModel": 0.5944,
-      "ev": 0.4384,
+      "pModel": 0.636,
+      "ev": 0.5391,
       "conf": 64,
       "ctxDelta": 0.0472,
       "fundScore": 67,
@@ -1029,9 +1029,9 @@
         }
       },
       "formNote": "🟨 Cartões U3: Casa 5 + Fora 3.3 (est. 7.3 vs 4.5) · Fund. 70/100 (+4.7%)",
-      "stake": 4,
-      "stakeTier": "media",
-      "stakeReason": "Convicção média (4.4% de 88€ · 🛡️ Defensivo · Fund. 67)",
+      "stake": 2.5,
+      "stakeTier": "moderada",
+      "stakeReason": "Convicção moderada (3.0% de 88€ · 🛡️ Defensivo · Fund. 67)",
       "createdAt": 1798306223277,
       "status": "PENDING",
       "score": null,
@@ -1050,9 +1050,9 @@
         "Samu Aghehowa",
         "Martim Fernandes"
       ],
-      "recheckAt": 1798429043688,
+      "recheckAt": 1798484527009,
       "recheckStatus": "ADJUSTED",
-      "recheckNote": "stake 11.38€→4.00€"
+      "recheckNote": "stake 4.00€→2.50€"
     },
     {
       "id": "sim_futebol_1798306223277_nf4d",

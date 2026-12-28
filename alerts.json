@@ -1,6 +1,14 @@
 {
-  "updatedAt": 1798439804624,
+  "updatedAt": 1798484527820,
   "alerts": [
+    {
+      "id": "recheck_1798484527819",
+      "type": "recheck",
+      "at": 1798484527819,
+      "title": "🩺 Revisão pré-jogo: 1 ajustada(s) · 0 anulada(s)",
+      "body": "🔧 Mais de 4.5 cartões (stake 4.00€→2.50€)",
+      "badge": "🩺 Revisão"
+    },
     {
       "id": "inj_6096ed1bf26268622d4bc6f3da0f0c7d_away_naz_reid",
       "type": "injury",
@@ -192,14 +200,6 @@
       "title": "🔴 RED (-19.50€) — 💎 Caçador de Valor",
       "body": "Ambas Marcam: Sim (BTTS) (Genk - Lommel SK) · 🏁 0 - 1 · Banca 116.72€",
       "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_conservador_1798374877589_428v_GREEN",
-      "type": "settled",
-      "at": 1798397603594,
-      "title": "🟢 GREEN (+2.52€) — 🛡️ O Conservador",
-      "body": "Dupla Hipótese Santa Clara ou Empate (1X) (Santa Clara - CF Estrela) · 🏁 4 - 0 · Banca 88.18€",
-      "badge": "🟢 GREEN"
     }
   ]
 }
