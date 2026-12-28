@@ -1,64 +1,64 @@
 {
-  "updatedAt": 1798429052462,
+  "updatedAt": 1798439805813,
   "bankStart": 100,
   "bankCurrent": 23.15,
   "model": {
     "version": 1,
-    "settledCount": 527,
-    "greens": 259,
-    "reds": 268,
+    "settledCount": 539,
+    "greens": 265,
+    "reds": 274,
     "voids": 57,
-    "brierSum": 128.123426,
-    "brierBaseSum": 128.504061,
-    "slope": 0.8286,
+    "brierSum": 130.963844,
+    "brierBaseSum": 131.425173,
+    "slope": 0.8312,
     "buckets": {
       "sp:B": {
-        "n": 254,
-        "w": 127,
-        "e": 127.0001,
-        "pnl": 3.07,
-        "staked": 254,
+        "n": 266,
+        "w": 133,
+        "e": 133.0001,
+        "pnl": 2.76,
+        "staked": 266,
         "bias": 0
       },
       "sm:B_totals_under": {
-        "n": 60,
-        "w": 33,
-        "e": 29.924,
-        "pnl": 4.48,
-        "staked": 60,
-        "bias": 0.1853
+        "n": 62,
+        "w": 35,
+        "e": 30.9355,
+        "pnl": 6.34,
+        "staked": 62,
+        "bias": 0.2377
       },
       "od:mid": {
-        "n": 301,
-        "w": 152,
-        "e": 157.2707,
-        "pnl": -14.2,
-        "staked": 301,
-        "bias": -0.0687
+        "n": 312,
+        "w": 158,
+        "e": 162.8217,
+        "pnl": -13.51,
+        "staked": 312,
+        "bias": -0.0607
       },
       "sm:B_totals_over": {
-        "n": 60,
+        "n": 62,
         "w": 27,
-        "e": 30.076,
-        "pnl": -7.33,
-        "staked": 60,
-        "bias": -0.1853
+        "e": 31.0645,
+        "pnl": -9.33,
+        "staked": 62,
+        "bias": -0.2377
       },
       "sm:B_h2h": {
-        "n": 84,
-        "w": 42,
-        "e": 42.0001,
-        "pnl": 6.82,
-        "staked": 84,
+        "n": 88,
+        "w": 44,
+        "e": 44.0001,
+        "pnl": 6.72,
+        "staked": 88,
         "bias": 0
       },
       "od:dog": {
-        "n": 167,
+        "n": 168,
         "w": 66,
-        "e": 53.0388,
-        "pnl": 47.57,
-        "staked": 167,
-        "bias": 0.3429
+        "e": 53.4878,
+        "pnl": 46.57,
+        "staked": 168,
+        "bias": 0.3288
       },
       "od:fav": {
         "n": 59,
@@ -69,11 +69,11 @@
         "bias": -0.2226
       },
       "sm:B_spreads": {
-        "n": 50,
-        "w": 25,
-        "e": 25,
-        "pnl": -0.9,
-        "staked": 50,
+        "n": 54,
+        "w": 27,
+        "e": 27,
+        "pnl": -0.97,
+        "staked": 54,
         "bias": 0
       },
       "sp:F": {

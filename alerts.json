@@ -1,6 +1,22 @@
 {
-  "updatedAt": 1798429047183,
+  "updatedAt": 1798439804624,
   "alerts": [
+    {
+      "id": "inj_6096ed1bf26268622d4bc6f3da0f0c7d_away_naz_reid",
+      "type": "injury",
+      "at": 1798439804622,
+      "title": "🚑 Baixa crítica: Charlotte Hornets",
+      "body": "Naz Reid (17.7 pts (17%) · 33 min) — Out para Miami Heat - Charlotte Hornets",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_c5c7e995033853dc33d3f59eec77f0d5_away_kyshawn_george",
+      "type": "injury",
+      "at": 1798439804622,
+      "title": "🚑 Baixa crítica: Washington Wizards",
+      "body": "Kyshawn George (17.6 pts (16%) · 34 min) — Out para Cleveland Cavaliers - Washington Wizards",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "eod_retro_2026-12-28",
       "type": "retrospective",
@@ -184,22 +200,6 @@
       "title": "🟢 GREEN (+2.52€) — 🛡️ O Conservador",
       "body": "Dupla Hipótese Santa Clara ou Empate (1X) (Santa Clara - CF Estrela) · 🏁 4 - 0 · Banca 88.18€",
       "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_conservador_1798306223277_zaml_RED",
-      "type": "settled",
-      "at": 1798397603594,
-      "title": "🔴 RED (-9.50€) — 🛡️ O Conservador",
-      "body": "Mais de 8.5 cantos (Coventry City - Chelsea) · 🏁 6 cantos (5-1) · 1 - 3 · Banca 88.18€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_futebol_1798215113032_q30b_RED",
-      "type": "settled",
-      "at": 1798397603594,
-      "title": "🔴 RED (-16.00€) — ⚽ Especialista Futebol",
-      "body": "DNB Nottingham Forest (Empate Anula) (Manchester United - Nottingham Forest) · 🏁 2 - 0 · Banca 124.18€",
-      "badge": "🔴 RED"
     }
   ]
 }
