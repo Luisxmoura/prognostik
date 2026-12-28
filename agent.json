@@ -10,14 +10,14 @@
     "greens": 9,
     "reds": 7,
     "voids": 0,
-    "pending": 1,
+    "pending": 4,
     "staked": 157.84,
     "pnl": -3.28,
     "roi": -0.0208,
     "winRate": 0.5625,
-    "clvAvg": 0.0002,
-    "clvCount": 17,
-    "clvBeatRate": 0.1765
+    "clvAvg": 0.0037,
+    "clvCount": 20,
+    "clvBeatRate": 0.2
   },
   "strategy": {
     "minProb": 0.34,
@@ -36,7 +36,7 @@
       "B|h2h|fav": 1.04,
       "B|h2h|dog": 1.04,
       "B|h2h|mid": 0.95,
-      "F|h2h|dog": 1.39,
+      "F|h2h|dog": 1.55,
       "F|h2h|mid": 1.55,
       "B|spreads|mid": 1.08,
       "F|btts|dog": 0.95,
@@ -55,29 +55,29 @@
       "w": 2,
       "pnl": 0.77
     },
-    "totalUpdates": 17,
-    "lastLearnedAt": 1798439804542
+    "totalUpdates": 18,
+    "lastLearnedAt": 1798486836281
   },
   "brain": {
     "pillarWeights": {
-      "form": 0.843,
-      "off": 0.922,
-      "def": 1.029,
-      "home": 0.83,
-      "inj": 1.157,
-      "h2hRest": 1.105
+      "form": 0.845,
+      "off": 0.927,
+      "def": 1.03,
+      "home": 0.838,
+      "inj": 1.147,
+      "h2hRest": 1.107
     },
     "leagueWeights": {
       "Basketball Euroleague": 0.976,
-      "NBA": 1.022,
+      "NBA": 1.005,
       "Championship": 1.088,
       "Belgium First Div": 0.91,
       "EPL": 0.979,
       "Primeira Liga - Portugal": 0.982
     },
     "marketWeights": {
-      "B|h2h": 0.99,
-      "B|totals": 0.967,
+      "B|h2h": 0.984,
+      "B|totals": 0.957,
       "F|h2h": 0.926,
       "F|dnb": 0.948,
       "F|dc": 1.052,
@@ -86,13 +86,13 @@
       "F|btts": 0.972,
       "F|team_totals": 1.004
     },
-    "brierModel": 61.793675,
-    "brierMarket": 61.995721,
-    "logLossModel": 173.779643,
-    "logLossMarket": 174.402177,
-    "evalCount": 259,
+    "brierModel": 62.155004,
+    "brierMarket": 62.305396,
+    "logLossModel": 174.867794,
+    "logLossMarket": 175.370842,
+    "evalCount": 261,
     "ownEvalCount": 16,
-    "shadowEvalCount": 243,
+    "shadowEvalCount": 245,
     "episodicMemory": [
       {
         "date": "2026-12-27",
@@ -444,7 +444,9 @@
       "sh:63b6ce78d173fb2b424ca34daf663502:totals:under:221.5",
       "sh:63b6ce78d173fb2b424ca34daf663502:h2h:away:",
       "sh:0c4be7559b2ad55500930c8d4fb66a9f:totals:under:228.5",
-      "sh:0c4be7559b2ad55500930c8d4fb66a9f:h2h:home:"
+      "sh:0c4be7559b2ad55500930c8d4fb66a9f:h2h:home:",
+      "sh:905903cb978f25e3d19378be9f4d166a:totals:under:221.5",
+      "sh:905903cb978f25e3d19378be9f4d166a:h2h:home:"
     ]
   },
   "bankHistory": [
@@ -488,7 +490,7 @@
   "journal": [
     {
       "date": "2026-12-28",
-      "at": 1798484515280,
+      "at": 1798486860203,
       "settled": 0,
       "greens": 0,
       "reds": 0,
@@ -497,19 +499,19 @@
       "bank": 96.72,
       "lessons": [
         "Calibração: 9G vs 9.5 esperados em 16 apostas (equilibrado).",
-        "Brier IA 0.239 vs Mercado 0.239 (16 próprias + 243 observadas).",
-        "CLV médio: +0.0% em 17 apostas (18% acima do fecho).",
+        "Brier IA 0.238 vs Mercado 0.239 (16 próprias + 245 observadas).",
+        "CLV médio: +0.4% em 20 apostas (20% acima do fecho).",
         "Drawdown de 24.7%: stake reduzida para proteger banca."
       ],
       "changes": [
+        "Futebol · Vencedor · underdogs >2.15: ajuste ROI (+14.0% em 4j) → peso 1.55",
+        "🧠 Gradiente IA: +0 aposta(s) própria(s) e +2 observada(s) (shadow)",
+        "Futebol · Vencedor · underdogs >2.15: ajuste ROI (+14.0% em 4j) → peso 1.47",
         "Futebol · Vencedor · underdogs >2.15: ajuste ROI (+14.0% em 4j) → peso 1.39",
         "Stake base 5.2% → 5.0% (⚖️ Base)",
         "🧠 Gradiente IA: +0 aposta(s) própria(s) e +4 observada(s) (shadow)",
         "Futebol · Vencedor · underdogs >2.15: ajuste ROI (+14.0% em 4j) → peso 1.31",
-        "Stake base 6.2% → 5.2% (⚖️ Base)",
-        "Futebol · Vencedor · underdogs >2.15: ajuste ROI (+14.0% em 4j) → peso 1.24",
-        "Stake base 7.2% → 6.2% (⚖️ Base)",
-        "🧠 Gradiente IA: +0 aposta(s) própria(s) e +16 observada(s) (shadow)"
+        "Stake base 6.2% → 5.2% (⚖️ Base)"
       ]
     },
     {

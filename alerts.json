@@ -1,6 +1,46 @@
 {
-  "updatedAt": 1798484527820,
+  "updatedAt": 1798486860230,
   "alerts": [
+    {
+      "id": "conv_sim_conservador_1798486859241_z8iu",
+      "type": "conviction",
+      "at": 1798486860224,
+      "title": "🛡️ O Conservador: Vencedor Boston Celtics",
+      "body": "Boston Celtics - Cleveland Cavaliers · 🕒 Amanhã 01:10 @1.29 · Stake 2.50€ · 🛡️ Moderada · Conf. 80%",
+      "badge": "🩺 Pré-jogo"
+    },
+    {
+      "id": "batch_valor_2026-12-28_sim_valor_1798486859241_p3hk",
+      "type": "conviction",
+      "at": 1798486860224,
+      "title": "💎 Caçador de Valor — Previsões de Hoje (3 · por convicção & confiança)",
+      "body": "• Phoenix Suns -9.5 (Phoenix Suns - Golden State Warriors · Amanhã 02:10) @2.00 · Stake 5.50€ · 🛡️ Moderada · Conf. 72%\n• Vencedor New Orleans Pelicans (Toronto Raptors - New Orleans Pelicans · Amanhã 00:40) @2.60 · Stake 5.00€ · 🛡️ Moderada · Conf. 63%\n• Menos de 230.5 pontos (Denver Nuggets - Minnesota Timberwolves · Amanhã 03:40) @1.94 · Stake 5.00€ · 🛡️ Moderada · Conf. 59%",
+      "badge": "🩺 Pré-jogo"
+    },
+    {
+      "id": "inj_ceaad85f17bd8cb38c3d891b53f18dc7_home_scottie_barnes",
+      "type": "injury",
+      "at": 1798486860224,
+      "title": "🚑 Baixa crítica: Toronto Raptors",
+      "body": "Scottie Barnes (28.1 pts (25%) · 35 min · 0/5 tit.) — Out para Toronto Raptors - New Orleans Pelicans",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_df23cf6e2b3e81783be2f4e3a763b484_home_dillon_brooks",
+      "type": "injury",
+      "at": 1798486860224,
+      "title": "🚑 Baixa crítica: Phoenix Suns",
+      "body": "Dillon Brooks (17.3 pts (15%) · 29 min · 1/5 tit.) — Out para Phoenix Suns - Golden State Warriors",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_df23cf6e2b3e81783be2f4e3a763b484_away_draymond_green",
+      "type": "injury",
+      "at": 1798486860224,
+      "title": "🚑 Baixa crítica: Golden State Warriors",
+      "body": "Draymond Green (4.3 pts (4%) · 26 min · 3/5 tit.) — Out para Phoenix Suns - Golden State Warriors",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "recheck_1798484527819",
       "type": "recheck",
@@ -159,46 +199,6 @@
       "at": 1798415740876,
       "title": "🔴 RED (-10.00€) — 🛡️ O Conservador",
       "body": "Vencedor Arsenal (Crystal Palace - Arsenal) · 🏁 1 - 1 · Banca 68.68€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_tk_combinadas_1798215113032_1_RED",
-      "type": "settled",
-      "at": 1798415740876,
-      "title": "🔴 RED (-8.00€) — 🎯 Estrategista Combinadas",
-      "body": "Dupla Estrategista Combinadas · Banca 73.96€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "gold_set_gold_euro_2026-12-27_RED",
-      "type": "gold_settled",
-      "at": 1798397603594,
-      "title": "🔴 Euromilhões Prognostik: RED (2026-12-27)",
-      "body": "@87.06 · 🔴 Vencedor Nottingham Forest (Manchester United - Nottingham Forest · 🏁 2 - 0) | ⏳ Vencedor SV Zulte-Waregem (KV Mechelen - SV Zulte-Waregem) | ⏳ Mais de 4.5 cartões (FC Porto - Nacional) | ⏳ Mais de 4.5 cartões (Gent - Royal Antwerp) | ⏳ Menos de 2.5 golos (Gil Vicente - Arouca)",
-      "badge": "🔴 Euromilhões RED"
-    },
-    {
-      "id": "batch_basket_2026-12-27_sim_basket_1798397600587_5ops",
-      "type": "conviction",
-      "at": 1798397603594,
-      "title": "🏀 Especialista Basket — Previsões de Hoje (3 · por convicção & confiança)",
-      "body": "• Miami Heat -9.5 (Miami Heat - Charlotte Hornets · Hoje 23:10) @1.95 · Stake 9.50€ · 🔥 Alta · Conf. 92%\n• Cleveland Cavaliers -11.5 (Cleveland Cavaliers - Washington Wizards · Hoje 23:10) @2.00 · Stake 9.50€ · 🔥 Alta · Conf. 92%\n• Menos de 221.5 pontos (San Antonio Spurs - Atlanta Hawks · Amanhã 00:10) @1.94 · Stake 9.50€ · 🔥 Alta · Conf. 71%",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "set_sim_futebol_1798374877589_fk72_RED",
-      "type": "settled",
-      "at": 1798397603594,
-      "title": "🔴 RED (-16.00€) — ⚽ Especialista Futebol",
-      "body": "Ambas Marcam: Sim (BTTS) (Genk - Lommel SK) · 🏁 0 - 1 · Banca 124.18€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_valor_1798374877589_38uo_RED",
-      "type": "settled",
-      "at": 1798397603594,
-      "title": "🔴 RED (-19.50€) — 💎 Caçador de Valor",
-      "body": "Ambas Marcam: Sim (BTTS) (Genk - Lommel SK) · 🏁 0 - 1 · Banca 116.72€",
       "badge": "🔴 RED"
     }
   ]
