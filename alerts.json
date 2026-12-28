@@ -1,6 +1,70 @@
 {
-  "updatedAt": 1798415740878,
+  "updatedAt": 1798429047183,
   "alerts": [
+    {
+      "id": "eod_retro_2026-12-28",
+      "type": "retrospective",
+      "at": 1798429047178,
+      "title": "🌙 Retrospetiva (2026-12-28): 1G/2R (-9.50€)",
+      "body": "Banca combinada 422.91€ · Revisão: 0✅ 8🔧 0🚫",
+      "badge": "🌙 Retrospetiva"
+    },
+    {
+      "id": "gold_new_gold_ouro_2026-12-28",
+      "type": "gold",
+      "at": 1798429047178,
+      "title": "👑 Aposta de Ouro (2026-12-28)",
+      "body": "Vencedor Manchester City (Everton - Manchester City · EPL) @1.72 · 🕒 Amanhã 20:15 · Prob. 65.8% · Fund. 90/100 · 4 agentes",
+      "badge": "👑 Aposta Ouro"
+    },
+    {
+      "id": "gold_new_gold_dob_2026-12-28",
+      "type": "gold",
+      "at": 1798429047178,
+      "title": "⚡ Dobradinha de Ouro @2.35 (2026-12-28)",
+      "body": "• Dupla Hipótese Empate ou Stoke City (X2) (Bristol City - Stoke City) @1.46 | • Mais de 3.5 cartões (FC Porto - Nacional) @1.61 · Prob. 50.2% · Fund. 74/100",
+      "badge": "⚡ Dobradinha"
+    },
+    {
+      "id": "gold_new_gold_euro_2026-12-28",
+      "type": "gold",
+      "at": 1798429047178,
+      "title": "🎰 Euromilhões Prognostik @278.57 (2026-12-28)",
+      "body": "• Vencedor Lincoln City (Burnley - Lincoln City) @3.70 | • Vencedor West Ham United (Southampton - West Ham United) @2.60 | • Mais de 4.5 cartões (FC Porto - Nacional) @2.42 | • Mais de 10.5 cantos (Tottenham Hotspur - Brighton and Hove Albion) @2.48 | • Vencedor Stoke City (Bristol City - Stoke City) @2.50 | • Vencedor Wrexham AFC (Wrexham AFC - Blackburn Rovers) @1.93 · 2€ → 557.14€ · Prob. 2.18% · Fund. 79/100",
+      "badge": "🎰 Euromilhões"
+    },
+    {
+      "id": "set_sim_basket_1798397600587_5ops_RED",
+      "type": "settled",
+      "at": 1798429047178,
+      "title": "🔴 RED (-9.50€) — 🏀 Especialista Basket",
+      "body": "Miami Heat -9.5 (Miami Heat - Charlotte Hornets) · 🏁 123 - 129 · Banca 95.37€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_basket_1798397600587_ecgt_GREEN",
+      "type": "settled",
+      "at": 1798429047178,
+      "title": "🟢 GREEN (+9.50€) — 🏀 Especialista Basket",
+      "body": "Cleveland Cavaliers -11.5 (Cleveland Cavaliers - Washington Wizards) · 🏁 123 - 104 · Banca 95.37€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_basket_1798397600587_tab2_RED",
+      "type": "settled",
+      "at": 1798429047178,
+      "title": "🔴 RED (-9.50€) — 🏀 Especialista Basket",
+      "body": "Menos de 221.5 pontos (San Antonio Spurs - Atlanta Hawks) · 🏁 132 - 96 · Banca 95.37€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "inj_1d08c42d1c7e9e05aa7999caa59e843d_away_ajay_mitchell",
+      "type": "injury",
+      "at": 1798429047178,
+      "title": "🚑 Baixa crítica: Oklahoma City Thunder",
+      "body": "Ajay Mitchell (17.2 pts (15%) · 29 min) — Out para Houston Rockets - Oklahoma City Thunder",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "gold_set_gold_ouro_2026-12-27_RED",
       "type": "gold_settled",
@@ -136,70 +200,6 @@
       "title": "🔴 RED (-16.00€) — ⚽ Especialista Futebol",
       "body": "DNB Nottingham Forest (Empate Anula) (Manchester United - Nottingham Forest) · 🏁 2 - 0 · Banca 124.18€",
       "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_valor_1798215113032_etn1_RED",
-      "type": "settled",
-      "at": 1798397603594,
-      "title": "🔴 RED (-19.50€) — 💎 Caçador de Valor",
-      "body": "DNB Nottingham Forest (Empate Anula) (Manchester United - Nottingham Forest) · 🏁 2 - 0 · Banca 116.72€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_tk_combinadas_1798298943915_2_RED",
-      "type": "settled",
-      "at": 1798397603594,
-      "title": "🔴 RED (-4.00€) — 🎯 Estrategista Combinadas",
-      "body": "Tripla Estrategista Combinadas · Banca 87.46€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "inj_6096ed1bf26268622d4bc6f3da0f0c7d_away_naz_reid",
-      "type": "injury",
-      "at": 1798397603594,
-      "title": "🚑 Baixa crítica: Charlotte Hornets",
-      "body": "Naz Reid (17.7 pts · 33 min) — Out para Miami Heat - Charlotte Hornets",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_c5c7e995033853dc33d3f59eec77f0d5_away_kyshawn_george",
-      "type": "injury",
-      "at": 1798397603594,
-      "title": "🚑 Baixa crítica: Washington Wizards",
-      "body": "Kyshawn George (17.6 pts · 34 min) — Out para Cleveland Cavaliers - Washington Wizards",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "set_sim_basket_1798298943915_4dx9_GREEN",
-      "type": "settled",
-      "at": 1798386624327,
-      "title": "🟢 GREEN (+6.04€) — 🏀 Especialista Basket",
-      "body": "Memphis Grizzlies -8.5 (Los Angeles Clippers - Memphis Grizzlies) · 🏁 100 - 122 · Banca 104.87€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_futebol_1798298943915_x5jo_GREEN",
-      "type": "settled",
-      "at": 1798386624327,
-      "title": "🟢 GREEN (+5.80€) — ⚽ Especialista Futebol",
-      "body": "Vencedor Union Saint-Gilloise (Standard Liege - Union Saint-Gilloise) · 🏁 0 - 3 · Banca 156.18€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_futebol_1798298943915_eh4s_GREEN",
-      "type": "settled",
-      "at": 1798386624327,
-      "title": "🟢 GREEN (+17.07€) — ⚽ Especialista Futebol",
-      "body": "Vencedor SK Beveren (RAAL La Louvière - SK Beveren) · 🏁 0 - 1 · Banca 156.18€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_valor_1798298943915_dhcu_GREEN",
-      "type": "settled",
-      "at": 1798386624327,
-      "title": "🟢 GREEN (+10.66€) — 💎 Caçador de Valor",
-      "body": "Memphis Grizzlies -8.5 (Los Angeles Clippers - Memphis Grizzlies) · 🏁 100 - 122 · Banca 155.72€",
-      "badge": "🟢 GREEN"
     }
   ]
 }
