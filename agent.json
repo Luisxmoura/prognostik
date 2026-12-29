@@ -10,14 +10,14 @@
     "greens": 10,
     "reds": 9,
     "voids": 0,
-    "pending": 1,
+    "pending": 6,
     "staked": 173.34,
     "pnl": -9.08,
     "roi": -0.0524,
     "winRate": 0.5263,
-    "clvAvg": 0.0037,
-    "clvCount": 20,
-    "clvBeatRate": 0.2
+    "clvAvg": 0.0032,
+    "clvCount": 23,
+    "clvBeatRate": 0.1739
   },
   "strategy": {
     "minProb": 0.36,
@@ -523,7 +523,7 @@
   "journal": [
     {
       "date": "2026-12-29",
-      "at": 1798547680634,
+      "at": 1798563322667,
       "settled": 3,
       "greens": 1,
       "reds": 2,
@@ -533,7 +533,7 @@
       "lessons": [
         "Calibração: 10G vs 11.0 esperados em 19 apostas (equilibrado).",
         "Brier IA 0.235 vs Mercado 0.235 (19 próprias + 268 observadas).",
-        "CLV médio: +0.4% em 20 apostas (20% acima do fecho).",
+        "CLV médio: +0.3% em 23 apostas (17% acima do fecho).",
         "Drawdown de 29.2%: stake reduzida para proteger banca.",
         "1 resolvidas agora: 1G / 0R (+4.70€).",
         "Drawdown de 32.9%: stake reduzida para proteger banca.",

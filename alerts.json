@@ -1,6 +1,54 @@
 {
-  "updatedAt": 1798547680660,
+  "updatedAt": 1798563322699,
   "alerts": [
+    {
+      "id": "batch_futebol_2026-12-29_sim_futebol_1798563321350_cqym",
+      "type": "conviction",
+      "at": 1798563322691,
+      "title": "⚽ Especialista Futebol — Previsões de Hoje (3 · por convicção & confiança)",
+      "body": "• Mais de 10.5 cantos (Tottenham Hotspur - Brighton and Hove Albion · Hoje 19:30) @2.46 · Stake 3.00€ · 🛡️ Moderada · Conf. 64%\n• Mais de 8.5 remates à baliza (Benfica - Sporting Lisbon · Hoje 20:45) @2.17 · Stake 3.00€ · 🛡️ Moderada · Conf. 63%\n• Mais de 8.5 remates à baliza (Hull City - Leeds United · Hoje 19:30) @2.17 · Stake 3.00€ · 🛡️ Moderada · Conf. 54%",
+      "badge": "🩺 Pré-jogo"
+    },
+    {
+      "id": "conv_sim_conservador_1798563321350_lys7",
+      "type": "conviction",
+      "at": 1798563322691,
+      "title": "🛡️ O Conservador: Vencedor Indiana Pacers",
+      "body": "Indiana Pacers - Los Angeles Clippers · 🕒 Amanhã 00:10 @1.33 · Stake 4.50€ · 🔥 Alta · Conf. 79%",
+      "badge": "🔥 Alta convicção"
+    },
+    {
+      "id": "batch_valor_2026-12-29_sim_valor_1798563321350_yks7",
+      "type": "conviction",
+      "at": 1798563322691,
+      "title": "💎 Caçador de Valor — Previsões de Hoje (5 · por convicção & confiança)",
+      "body": "• Vencedor Dubai Basketball (Real Madrid - Dubai Basketball · Hoje 20:00) @3.34 · Stake 4.50€ · 🛡️ Moderada · Conf. 65%\n• Mais de 4.5 cartões (Casa Pia - Famalicão · Hoje 18:45) @2.42 · Stake 4.50€ · 🛡️ Moderada · Conf. 59%\n• Menos de 3.5 cartões (Everton - Manchester City · Hoje 20:15) @2.28 · Stake 4.50€ · 🛡️ Moderada · Conf. 54%\n• Menos de 2.5 golos (Norwich City - Charlton Athletic · Hoje 19:45) @2.48 · Stake 4.50€ · 🛡️ Moderada · Conf. 50%\n• Watford ou Empate (1X) (Watford - Wolverhampton Wanderers · Hoje 19:45) @2.54 · Stake 4.50€ · 🛡️ Moderada · Conf. 50%",
+      "badge": "🩺 Pré-jogo"
+    },
+    {
+      "id": "inj_4e44986e2a5932d1265491ca01915564_home_jalen_johnson",
+      "type": "injury",
+      "at": 1798563322691,
+      "title": "🚑 Baixa crítica: Atlanta Hawks",
+      "body": "Jalen Johnson (19.7 pts (17%) · 33 min · 0/5 tit.) — Out para Atlanta Hawks - Chicago Bulls",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_4e44986e2a5932d1265491ca01915564_away_jalen_smith",
+      "type": "injury",
+      "at": 1798563322691,
+      "title": "🚑 Baixa crítica: Chicago Bulls",
+      "body": "Jalen Smith (12.8 pts (11%) · 26 min · 1/5 tit.) — Out para Atlanta Hawks - Chicago Bulls",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_e8c2d04da871e5407475648c46072552_home_moussa_diabate",
+      "type": "injury",
+      "at": 1798563322691,
+      "title": "🚑 Baixa crítica: Charlotte Hornets",
+      "body": "Moussa Diabate (9.8 pts (9%) · 30 min · 2/5 tit.) — Out para Charlotte Hornets - Orlando Magic",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "set_sim_valor_1798486859241_xh6y_GREEN",
       "type": "settled",
@@ -152,54 +200,6 @@
       "title": "🩺 Revisão pré-jogo: 1 ajustada(s) · 0 anulada(s)",
       "body": "🔧 Mais de 4.5 cartões (stake 4.00€→2.50€)",
       "badge": "🩺 Revisão"
-    },
-    {
-      "id": "inj_6096ed1bf26268622d4bc6f3da0f0c7d_away_naz_reid",
-      "type": "injury",
-      "at": 1798439804622,
-      "title": "🚑 Baixa crítica: Charlotte Hornets",
-      "body": "Naz Reid (17.7 pts (17%) · 33 min) — Out para Miami Heat - Charlotte Hornets",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_c5c7e995033853dc33d3f59eec77f0d5_away_kyshawn_george",
-      "type": "injury",
-      "at": 1798439804622,
-      "title": "🚑 Baixa crítica: Washington Wizards",
-      "body": "Kyshawn George (17.6 pts (16%) · 34 min) — Out para Cleveland Cavaliers - Washington Wizards",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "eod_retro_2026-12-28",
-      "type": "retrospective",
-      "at": 1798429047178,
-      "title": "🌙 Retrospetiva (2026-12-28): 1G/2R (-9.50€)",
-      "body": "Banca combinada 422.91€ · Revisão: 0✅ 8🔧 0🚫",
-      "badge": "🌙 Retrospetiva"
-    },
-    {
-      "id": "gold_new_gold_ouro_2026-12-28",
-      "type": "gold",
-      "at": 1798429047178,
-      "title": "👑 Aposta de Ouro (2026-12-28)",
-      "body": "Vencedor Manchester City (Everton - Manchester City · EPL) @1.72 · 🕒 Amanhã 20:15 · Prob. 65.8% · Fund. 90/100 · 4 agentes",
-      "badge": "👑 Aposta Ouro"
-    },
-    {
-      "id": "gold_new_gold_dob_2026-12-28",
-      "type": "gold",
-      "at": 1798429047178,
-      "title": "⚡ Dobradinha de Ouro @2.35 (2026-12-28)",
-      "body": "• Dupla Hipótese Empate ou Stoke City (X2) (Bristol City - Stoke City) @1.46 | • Mais de 3.5 cartões (FC Porto - Nacional) @1.61 · Prob. 50.2% · Fund. 74/100",
-      "badge": "⚡ Dobradinha"
-    },
-    {
-      "id": "gold_new_gold_euro_2026-12-28",
-      "type": "gold",
-      "at": 1798429047178,
-      "title": "🎰 Euromilhões Prognostik @278.57 (2026-12-28)",
-      "body": "• Vencedor Lincoln City (Burnley - Lincoln City) @3.70 | • Vencedor West Ham United (Southampton - West Ham United) @2.60 | • Mais de 4.5 cartões (FC Porto - Nacional) @2.42 | • Mais de 10.5 cantos (Tottenham Hotspur - Brighton and Hove Albion) @2.48 | • Vencedor Stoke City (Bristol City - Stoke City) @2.50 | • Vencedor Wrexham AFC (Wrexham AFC - Blackburn Rovers) @1.93 · 2€ → 557.14€ · Prob. 2.18% · Fund. 79/100",
-      "badge": "🎰 Euromilhões"
     }
   ]
 }

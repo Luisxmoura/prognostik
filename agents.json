@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798547680634,
+  "updatedAt": 1798563322667,
   "agents": [
     {
       "id": "conservador",
@@ -13,21 +13,21 @@
         "greens": 9,
         "reds": 5,
         "voids": 1,
-        "pending": 2,
+        "pending": 3,
         "staked": 104,
         "pnl": -30.59,
         "roi": -0.2941,
         "winRate": 0.6429,
-        "clvAvg": -0.0049,
-        "clvCount": 16,
-        "clvBeatRate": 0.3125
+        "clvAvg": -0.0042,
+        "clvCount": 17,
+        "clvBeatRate": 0.2941
       },
       "strategy": {
         "minProb": 0.72,
-        "minEdge": 0.032,
+        "minEdge": 0.038,
         "minOdd": 1.22,
         "maxOdd": 1.75,
-        "stakePct": 0.0301,
+        "stakePct": 0.0578,
         "picksPerDay": 3,
         "sports": [
           "B",
@@ -408,7 +408,7 @@
       "journal": [
         {
           "date": "2026-12-29",
-          "at": 1798547680634,
+          "at": 1798563322667,
           "settled": 1,
           "greens": 1,
           "reds": 0,
@@ -418,21 +418,21 @@
           "lessons": [
             "Calibração: 9G vs 11.0 esperados em 14 apostas — filtro reforçado.",
             "Brier IA 0.228 vs Mercado 0.226 (14 próprias + 161 observadas).",
-            "CLV médio: -0.5% em 16 apostas (31% acima do fecho).",
+            "CLV médio: -0.4% em 17 apostas (29% acima do fecho).",
             "Drawdown de 31.7%: stake reduzida para proteger banca.",
             "Gestão de banca 🛡️ Defensivo (69.41€): stakes 2.00€–5.00€ · até 2 apostas/dia.",
             "1 resolvidas agora: 1G / 0R (+0.73€).",
             "Drawdown de 32.4%: stake reduzida para proteger banca."
           ],
           "changes": [
+            "EV mín. +3.5% → +3.8% · Prob. mín. +72.0% → +72.0%",
+            "Stake base 6.8% → 5.8% (🛡️ Defensivo)",
+            "EV mín. +3.2% → +3.5% · Prob. mín. +72.0% → +72.0%",
+            "Stake base 8.0% → 6.8% (🛡️ Defensivo)",
             "EV mín. +2.9% → +3.2% · Prob. mín. +72.0% → +72.0%",
             "Stake base 3.5% → 3.0% (🛡️ Defensivo)",
             "🧠 Gradiente IA: +0 aposta(s) própria(s) e +1 observada(s) (shadow)",
-            "EV mín. +2.6% → +2.9% · Prob. mín. +72.0% → +72.0%",
-            "Stake base 4.2% → 3.5% (🛡️ Defensivo)",
-            "EV mín. +2.3% → +2.6% · Prob. mín. +71.0% → +72.0%",
-            "Stake base 4.9% → 4.2% (🛡️ Defensivo)",
-            "🧠 Gradiente IA: +1 aposta(s) própria(s) e +3 observada(s) (shadow)"
+            "EV mín. +2.6% → +2.9% · Prob. mín. +72.0% → +72.0%"
           ]
         },
         {
@@ -601,14 +601,14 @@
         "greens": 10,
         "reds": 9,
         "voids": 0,
-        "pending": 1,
+        "pending": 6,
         "staked": 173.34,
         "pnl": -9.08,
         "roi": -0.0524,
         "winRate": 0.5263,
-        "clvAvg": 0.0037,
-        "clvCount": 20,
-        "clvBeatRate": 0.2
+        "clvAvg": 0.0032,
+        "clvCount": 23,
+        "clvBeatRate": 0.1739
       },
       "strategy": {
         "minProb": 0.36,
@@ -1114,7 +1114,7 @@
       "journal": [
         {
           "date": "2026-12-29",
-          "at": 1798547680634,
+          "at": 1798563322667,
           "settled": 3,
           "greens": 1,
           "reds": 2,
@@ -1124,7 +1124,7 @@
           "lessons": [
             "Calibração: 10G vs 11.0 esperados em 19 apostas (equilibrado).",
             "Brier IA 0.235 vs Mercado 0.235 (19 próprias + 268 observadas).",
-            "CLV médio: +0.4% em 20 apostas (20% acima do fecho).",
+            "CLV médio: +0.3% em 23 apostas (17% acima do fecho).",
             "Drawdown de 29.2%: stake reduzida para proteger banca.",
             "1 resolvidas agora: 1G / 0R (+4.70€).",
             "Drawdown de 32.9%: stake reduzida para proteger banca.",
@@ -1309,7 +1309,7 @@
         "greens": 6,
         "reds": 10,
         "voids": 0,
-        "pending": 3,
+        "pending": 6,
         "staked": 141.64,
         "pnl": -18.32,
         "roi": -0.1293,
@@ -1319,11 +1319,11 @@
         "clvBeatRate": 0.4706
       },
       "strategy": {
-        "minProb": 0.52,
-        "minEdge": 0.022,
+        "minProb": 0.54,
+        "minEdge": 0.028,
         "minOdd": 1.4,
         "maxOdd": 3.2,
-        "stakePct": 0.0506,
+        "stakePct": 0.0365,
         "picksPerDay": 4,
         "sports": [
           "F"
@@ -1844,7 +1844,7 @@
       "journal": [
         {
           "date": "2026-12-29",
-          "at": 1798547680634,
+          "at": 1798563322667,
           "settled": 2,
           "greens": 0,
           "reds": 2,
@@ -1860,14 +1860,14 @@
             "2 resolvidas agora: 0G / 2R (-6.50€)."
           ],
           "changes": [
+            "EV mín. +2.5% → +2.8% · Prob. mín. +53.0% → +54.0%",
+            "Stake base 4.3% → 3.6% (🛡️ Defensivo)",
+            "EV mín. +2.2% → +2.5% · Prob. mín. +52.0% → +53.0%",
+            "Stake base 5.1% → 4.3% (🛡️ Defensivo)",
             "EV mín. +1.9% → +2.2% · Prob. mín. +51.0% → +52.0%",
             "Stake base 5.9% → 5.1% (🛡️ Defensivo)",
             "EV mín. +1.6% → +1.9% · Prob. mín. +50.0% → +51.0%",
-            "Stake base 7.0% → 5.9% (🛡️ Defensivo)",
-            "EV mín. +1.3% → +1.6% · Prob. mín. +49.0% → +50.0%",
-            "Stake base 3.1% → 3.0% (🛡️ Defensivo)",
-            "EV mín. +1.0% → +1.3% · Prob. mín. +48.0% → +49.0%",
-            "Stake base 3.6% → 3.1% (🛡️ Defensivo)"
+            "Stake base 7.0% → 5.9% (🛡️ Defensivo)"
           ]
         },
         {
@@ -2034,7 +2034,7 @@
         "clvBeatRate": 0
       },
       "strategy": {
-        "minProb": 0.69,
+        "minProb": 0.71,
         "minEdge": 0.06,
         "minOdd": 1.35,
         "maxOdd": 2.85,
@@ -2530,7 +2530,7 @@
       "journal": [
         {
           "date": "2026-12-29",
-          "at": 1798547680634,
+          "at": 1798563322667,
           "settled": 0,
           "greens": 0,
           "reds": 0,
@@ -2543,14 +2543,14 @@
             "CLV médio: -0.3% em 11 apostas (0% acima do fecho)."
           ],
           "changes": [
+            "EV mín. +6.0% → +6.0% · Prob. mín. +70.0% → +71.0%",
+            "EV mín. +6.0% → +6.0% · Prob. mín. +69.0% → +70.0%",
             "EV mín. +6.0% → +6.0% · Prob. mín. +68.0% → +69.0%",
             "🧠 Gradiente IA: +0 aposta(s) própria(s) e +6 observada(s) (shadow)",
             "EV mín. +6.0% → +6.0% · Prob. mín. +67.0% → +68.0%",
             "EV mín. +6.0% → +6.0% · Prob. mín. +66.0% → +67.0%",
             "🧠 Gradiente IA: +0 aposta(s) própria(s) e +18 observada(s) (shadow)",
-            "EV mín. +6.0% → +6.0% · Prob. mín. +65.0% → +66.0%",
-            "EV mín. +6.0% → +6.0% · Prob. mín. +64.0% → +65.0%",
-            "EV mín. +6.0% → +6.0% · Prob. mín. +63.0% → +64.0%"
+            "EV mín. +6.0% → +6.0% · Prob. mín. +65.0% → +66.0%"
           ]
         },
         {
@@ -2718,11 +2718,11 @@
         "clvBeatRate": 0.1111
       },
       "strategy": {
-        "minProb": 0.71,
-        "minEdge": 0.052,
+        "minProb": 0.72,
+        "minEdge": 0.058,
         "minOdd": 1.22,
         "maxOdd": 2.15,
-        "stakePct": 0.0397,
+        "stakePct": 0.0286,
         "picksPerDay": 2,
         "sports": [
           "B",
@@ -3444,7 +3444,7 @@
       "journal": [
         {
           "date": "2026-12-29",
-          "at": 1798547680634,
+          "at": 1798563322667,
           "settled": 0,
           "greens": 0,
           "reds": 0,
@@ -3459,14 +3459,14 @@
             "Gestão de banca 🛡️ Defensivo (73.96€): stakes 2.00€–4.00€ · até 1 apostas/dia."
           ],
           "changes": [
+            "EV mín. +5.5% → +5.8% · Prob. mín. +72.0% → +72.0%",
+            "Stake base 3.4% → 2.9% (🛡️ Defensivo)",
+            "EV mín. +5.2% → +5.5% · Prob. mín. +71.0% → +72.0%",
+            "Stake base 4.0% → 3.4% (🛡️ Defensivo)",
             "EV mín. +4.9% → +5.2% · Prob. mín. +70.0% → +71.0%",
             "Stake base 4.7% → 4.0% (🛡️ Defensivo)",
             "🧠 Gradiente IA: +0 aposta(s) própria(s) e +6 observada(s) (shadow)",
-            "EV mín. +4.6% → +4.9% · Prob. mín. +69.0% → +70.0%",
-            "Stake base 5.5% → 4.7% (🛡️ Defensivo)",
-            "EV mín. +4.3% → +4.6% · Prob. mín. +68.0% → +69.0%",
-            "Stake base 3.4% → 2.9% (🛡️ Defensivo)",
-            "🧠 Gradiente IA: +0 aposta(s) própria(s) e +18 observada(s) (shadow)"
+            "EV mín. +4.6% → +4.9% · Prob. mín. +69.0% → +70.0%"
           ]
         },
         {
