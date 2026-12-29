@@ -1,6 +1,70 @@
 {
-  "updatedAt": 1798486860230,
+  "updatedAt": 1798513146830,
   "alerts": [
+    {
+      "id": "gold_new_gold_ouro_2026-12-29",
+      "type": "gold",
+      "at": 1798513146826,
+      "title": "👑 Aposta de Ouro (2026-12-29)",
+      "body": "Vencedor Arsenal (Fulham - Arsenal · EPL) @1.53 · 🕒 Amanhã 19:30 · Prob. 73.4% · Fund. 92/100 · 4 agentes",
+      "badge": "👑 Aposta Ouro"
+    },
+    {
+      "id": "gold_new_gold_dob_2026-12-29",
+      "type": "gold",
+      "at": 1798513146826,
+      "title": "⚡ Dobradinha de Ouro @2.23 (2026-12-29)",
+      "body": "• Vencedor Arsenal (Fulham - Arsenal) @1.53 | • Vencedor West Bromwich Albion (West Bromwich Albion - Preston North End) @1.46 · Prob. 54.6% · Fund. 85/100",
+      "badge": "⚡ Dobradinha"
+    },
+    {
+      "id": "gold_new_gold_euro_2026-12-29",
+      "type": "gold",
+      "at": 1798513146826,
+      "title": "🎰 Euromilhões Prognostik @352.63 (2026-12-29)",
+      "body": "• Vencedor Lincoln City (Burnley - Lincoln City) @3.55 | • Ambas Marcam: Sim (BTTS) (Fulham - Arsenal) @2.53 | • Ambas Marcam: Sim (BTTS) (Norwich City - Charlton Athletic) @2.23 | • Vencedor West Ham United (Southampton - West Ham United) @2.62 | • Vencedor Stoke City (Bristol City - Stoke City) @2.40 | • Vencedor Alverca (Estoril - Alverca) @2.80 · 2€ → 705.26€ · Prob. 1.72% · Fund. 77/100",
+      "badge": "🎰 Euromilhões"
+    },
+    {
+      "id": "gold_set_gold_dob_2026-12-28_RED",
+      "type": "gold_settled",
+      "at": 1798513146826,
+      "title": "🔴 Dobradinha de Ouro: RED (2026-12-28)",
+      "body": "@2.35 · ⏳ Dupla Hipótese Empate ou Stoke City (X2) (Bristol City - Stoke City) | 🔴 Mais de 3.5 cartões (FC Porto - Nacional · 🏁 1 cartões (0-1) · 3 - 1)",
+      "badge": "🔴 Dobradinha RED"
+    },
+    {
+      "id": "gold_set_gold_euro_2026-12-28_RED",
+      "type": "gold_settled",
+      "at": 1798513146826,
+      "title": "🔴 Euromilhões Prognostik: RED (2026-12-28)",
+      "body": "@278.57 · ⏳ Vencedor Lincoln City (Burnley - Lincoln City) | ⏳ Vencedor West Ham United (Southampton - West Ham United) | 🔴 Mais de 4.5 cartões (FC Porto - Nacional · 🏁 1 cartões (0-1) · 3 - 1) | ⏳ Mais de 10.5 cantos (Tottenham Hotspur - Brighton and Hove Albion) | ⏳ Vencedor Stoke City (Bristol City - Stoke City) | ⏳ Vencedor Wrexham AFC (Wrexham AFC - Blackburn Rovers)",
+      "badge": "🔴 Euromilhões RED"
+    },
+    {
+      "id": "conv_tk_combinadas_1798513131593_1",
+      "type": "conviction",
+      "at": 1798513146826,
+      "title": "🎯 Estrategista Combinadas: Dupla Estrategista Combinadas",
+      "body": "2 jogos @2.10 · Stake 3.00€ · ⚡ Média · Conf. 73%",
+      "badge": "🩺 Pré-jogo"
+    },
+    {
+      "id": "set_sim_futebol_1798306223277_xcbe_RED",
+      "type": "settled",
+      "at": 1798513146826,
+      "title": "🔴 RED (-2.50€) — ⚽ Especialista Futebol",
+      "body": "Mais de 4.5 cartões (FC Porto - Nacional) · 🏁 1 cartões (0-1) · 3 - 1 · Banca 81.68€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_futebol_1798306223277_nf4d_RED",
+      "type": "settled",
+      "at": 1798513146826,
+      "title": "🔴 RED (-4.00€) — ⚽ Especialista Futebol",
+      "body": "Ambas Marcam: Sim (BTTS) (CS Maritimo - Braga) · 🏁 0 - 2 · Banca 81.68€",
+      "badge": "🔴 RED"
+    },
     {
       "id": "conv_sim_conservador_1798486859241_z8iu",
       "type": "conviction",
@@ -136,70 +200,6 @@
       "title": "🔴 Aposta de Ouro: RED (2026-12-27)",
       "body": "DNB SV Zulte-Waregem (Empate Anula) (KV Mechelen - SV Zulte-Waregem) @1.73 · 🏁 2 - 1",
       "badge": "🔴 Ouro RED"
-    },
-    {
-      "id": "gold_set_gold_dob_2026-12-27_RED",
-      "type": "gold_settled",
-      "at": 1798415740876,
-      "title": "🔴 Dobradinha de Ouro: RED (2026-12-27)",
-      "body": "@2.35 · 🔴 Vencedor Arsenal (Crystal Palace - Arsenal · 🏁 1 - 1) | ⏳ Mais de 3.5 cartões (FC Porto - Nacional)",
-      "badge": "🔴 Dobradinha RED"
-    },
-    {
-      "id": "set_sim_futebol_1798374877589_2vty_RED",
-      "type": "settled",
-      "at": 1798415740876,
-      "title": "🔴 RED (-16.00€) — ⚽ Especialista Futebol",
-      "body": "Mais de 4.5 cartões (Gent - Royal Antwerp) · 🏁 2 cartões (1-1) · 3 - 0 · Banca 88.18€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_conservador_1798298943915_o94q_RED",
-      "type": "settled",
-      "at": 1798415740876,
-      "title": "🔴 RED (-9.50€) — 🛡️ O Conservador",
-      "body": "Dupla Hipótese Empate ou SV Zulte-Waregem (X2) (KV Mechelen - SV Zulte-Waregem) · 🏁 2 - 1 · Banca 68.68€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_futebol_1798215113032_gkcf_RED",
-      "type": "settled",
-      "at": 1798415740876,
-      "title": "🔴 RED (-10.00€) — ⚽ Especialista Futebol",
-      "body": "Vencedor SV Zulte-Waregem (KV Mechelen - SV Zulte-Waregem) · 🏁 2 - 1 · Banca 88.18€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_futebol_1798215113032_zaam_RED",
-      "type": "settled",
-      "at": 1798415740876,
-      "title": "🔴 RED (-10.00€) — ⚽ Especialista Futebol",
-      "body": "Vencedor Arsenal (Crystal Palace - Arsenal) · 🏁 1 - 1 · Banca 88.18€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_valor_1798215113032_2q10_RED",
-      "type": "settled",
-      "at": 1798415740876,
-      "title": "🔴 RED (-10.00€) — 💎 Caçador de Valor",
-      "body": "Vencedor SV Zulte-Waregem (KV Mechelen - SV Zulte-Waregem) · 🏁 2 - 1 · Banca 96.72€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_valor_1798215113032_n3wk_RED",
-      "type": "settled",
-      "at": 1798415740876,
-      "title": "🔴 RED (-10.00€) — 💎 Caçador de Valor",
-      "body": "Vencedor Arsenal (Crystal Palace - Arsenal) · 🏁 1 - 1 · Banca 96.72€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_conservador_1798215113032_m6h7_RED",
-      "type": "settled",
-      "at": 1798415740876,
-      "title": "🔴 RED (-10.00€) — 🛡️ O Conservador",
-      "body": "Vencedor Arsenal (Crystal Palace - Arsenal) · 🏁 1 - 1 · Banca 68.68€",
-      "badge": "🔴 RED"
     }
   ]
 }

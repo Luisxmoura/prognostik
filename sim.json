@@ -1,16 +1,16 @@
 {
-  "updatedAt": 1798486863533,
+  "updatedAt": 1798513149468,
   "bankStart": 100,
-  "bankCurrent": 23.15,
+  "bankCurrent": 16.65,
   "model": {
     "version": 1,
-    "settledCount": 545,
-    "greens": 268,
-    "reds": 277,
-    "voids": 57,
-    "brierSum": 132.191141,
-    "brierBaseSum": 132.544523,
-    "slope": 0.8385,
+    "settledCount": 574,
+    "greens": 283,
+    "reds": 291,
+    "voids": 59,
+    "brierSum": 137.40941,
+    "brierBaseSum": 137.746539,
+    "slope": 0.8679,
     "buckets": {
       "sp:B": {
         "n": 272,
@@ -29,12 +29,12 @@
         "bias": 0.2051
       },
       "od:mid": {
-        "n": 316,
-        "w": 160,
-        "e": 164.8217,
-        "pnl": -13.6,
-        "staked": 316,
-        "bias": -0.0599
+        "n": 330,
+        "w": 168,
+        "e": 172.09,
+        "pnl": -13.43,
+        "staked": 330,
+        "bias": -0.0487
       },
       "sm:B_totals_over": {
         "n": 63,
@@ -53,20 +53,20 @@
         "bias": 0
       },
       "od:dog": {
-        "n": 169,
-        "w": 66,
-        "e": 53.7194,
-        "pnl": 45.57,
-        "staked": 169,
-        "bias": 0.3211
+        "n": 178,
+        "w": 68,
+        "e": 55.9362,
+        "pnl": 42.62,
+        "staked": 178,
+        "bias": 0.3019
       },
       "od:fav": {
-        "n": 60,
-        "w": 42,
-        "e": 44.6302,
-        "pnl": -4.46,
-        "staked": 60,
-        "bias": -0.2018
+        "n": 66,
+        "w": 47,
+        "e": 49.1822,
+        "pnl": -4.17,
+        "staked": 66,
+        "bias": -0.1544
       },
       "sm:B_spreads": {
         "n": 56,
@@ -77,76 +77,76 @@
         "bias": 0
       },
       "sp:F": {
-        "n": 273,
-        "w": 132,
-        "e": 127.1712,
-        "pnl": 25.56,
-        "staked": 273,
-        "bias": 0.0694
+        "n": 302,
+        "w": 147,
+        "e": 141.2083,
+        "pnl": 23.07,
+        "staked": 302,
+        "bias": 0.0754
       },
       "sm:F_dc": {
-        "n": 60,
-        "w": 41,
-        "e": 36.2521,
-        "pnl": 11.95,
-        "staked": 60,
-        "bias": 0.2977
+        "n": 64,
+        "w": 44,
+        "e": 38.7761,
+        "pnl": 12.24,
+        "staked": 64,
+        "bias": 0.3094
       },
       "sm:F_totals_under": {
-        "n": 33,
-        "w": 20,
-        "e": 16.1342,
-        "pnl": 8,
-        "staked": 33,
-        "bias": 0.3926
+        "n": 36,
+        "w": 22,
+        "e": 17.6931,
+        "pnl": 8.64,
+        "staked": 36,
+        "bias": 0.4064
       },
       "sm:F_totals_over": {
-        "n": 33,
-        "w": 13,
-        "e": 16.8658,
-        "pnl": -7.49,
-        "staked": 33,
-        "bias": -0.3926
+        "n": 36,
+        "w": 14,
+        "e": 18.3069,
+        "pnl": -8.59,
+        "staked": 36,
+        "bias": -0.4064
       },
       "sm:F_h2h": {
-        "n": 96,
-        "w": 32,
-        "e": 31.9996,
-        "pnl": 13.57,
-        "staked": 96,
+        "n": 105,
+        "w": 35,
+        "e": 34.9996,
+        "pnl": 10.75,
+        "staked": 105,
         "bias": 0
       },
       "sm:F_dnb": {
-        "n": 37,
-        "w": 19,
-        "e": 18.8026,
-        "pnl": -0.23,
-        "staked": 37,
-        "bias": 0.0182
+        "n": 38,
+        "w": 20,
+        "e": 19.5727,
+        "pnl": 0.03,
+        "staked": 38,
+        "bias": 0.0385
       },
       "sm:F_team_totals": {
-        "n": 6,
-        "w": 3,
-        "e": 3.1169,
+        "n": 9,
+        "w": 5,
+        "e": 4.8599,
         "pnl": -0.26,
-        "staked": 6,
-        "bias": -0.0377
+        "staked": 9,
+        "bias": 0.0365
       },
       "sm:F_btts_no": {
-        "n": 4,
-        "w": 2,
-        "e": 1.9817,
-        "pnl": 0.04,
-        "staked": 4,
-        "bias": 0.007
+        "n": 7,
+        "w": 3,
+        "e": 3.7558,
+        "pnl": -1.38,
+        "staked": 7,
+        "bias": -0.2262
       },
       "sm:F_btts_yes": {
-        "n": 4,
-        "w": 2,
-        "e": 2.0183,
-        "pnl": -0.02,
-        "staked": 4,
-        "bias": -0.007
+        "n": 7,
+        "w": 4,
+        "e": 3.2442,
+        "pnl": 1.64,
+        "staked": 7,
+        "bias": 0.2262
       }
     }
   },
@@ -203,7 +203,17 @@
       "settledAt": null,
       "pnl": 0,
       "closeOdd": 1.94,
-      "clv": 0
+      "clv": 0,
+      "startersSnap": [
+        "Cameron Johnson",
+        "Nikola Jokic",
+        "Jamal Murray",
+        "Christian Braun",
+        "Rui Hachimura"
+      ],
+      "recheckAt": 1798513146294,
+      "recheckStatus": "CONFIRMED",
+      "recheckNote": "Confirmada (onze, lesões e odd estáveis)"
     },
     {
       "id": "sim_valor_1798486859241_p3hk",
@@ -1253,10 +1263,10 @@
       "stakeTier": "moderada",
       "stakeReason": "Convicção moderada (3.0% de 88€ · 🛡️ Defensivo · Fund. 67)",
       "createdAt": 1798306223277,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "RED",
+      "score": "1 cartões (0-1) · 3 - 1",
+      "settledAt": 1798513131455,
+      "pnl": -2.5,
       "startersSnap": [
         "Diogo Costa",
         "Jakub Kiwior",
@@ -1320,10 +1330,10 @@
       "stakeTier": "media",
       "stakeReason": "Convicção média (4.4% de 88€ · 🛡️ Defensivo · Fund. 67)",
       "createdAt": 1798306223277,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "RED",
+      "score": "0 - 2",
+      "settledAt": 1798513131455,
+      "pnl": -4,
       "closeOdd": 2.36,
       "clv": 0,
       "startersSnap": [
@@ -4073,6 +4083,114 @@
     }
   ],
   "tickets": [
+    {
+      "id": "tk_combinadas_1798513131593_1",
+      "agentId": "combinadas",
+      "title": "Dupla Estrategista Combinadas",
+      "odd": 2.1,
+      "pModel": 0.5696,
+      "stake": 3,
+      "stakeTier": "media",
+      "stakeReason": "Convicção média (4.4% de 74€ · 🛡️ Defensivo · Fund. 73)",
+      "fundScore": 73,
+      "createdAt": 1798513131593,
+      "status": "PENDING",
+      "settledAt": null,
+      "pnl": 0,
+      "legs": [
+        {
+          "key": "da614c397d7e606863247ea98b998b13:corners:over:8.5",
+          "eventId": "da614c397d7e606863247ea98b998b13",
+          "sport": "F",
+          "sportKey": "soccer_efl_champ",
+          "league": "Championship",
+          "home": "Birmingham City",
+          "away": "Cardiff City",
+          "commenceTime": "2026-12-29T20:00:00Z",
+          "threeWay": false,
+          "market": "corners",
+          "side": "over",
+          "line": 8.5,
+          "label": "Mais de 8.5 cantos",
+          "odd": 1.44,
+          "bookmaker": "Mercado EU (Cantos)",
+          "refSource": "Modelo ESPN (Cantos)",
+          "pBase": 0.6544,
+          "pModel": 0.7558,
+          "ev": 0.0884,
+          "conf": 61,
+          "ctxDelta": 0.0338,
+          "fundScore": 64,
+          "scouting": {
+            "fundScore": 64,
+            "delta": 0.0338,
+            "reasons": [
+              "🚩 Cantos U3: Casa 6 + Fora 11 (est. 12.8 vs 8.5)"
+            ],
+            "injurySummary": null,
+            "pillars": {
+              "form": 0,
+              "off": 0.0342,
+              "def": 0,
+              "home": 0,
+              "inj": 0,
+              "h2hRest": 0
+            }
+          },
+          "formNote": "🚩 Cantos U3: Casa 6 + Fora 11 (est. 12.8 vs 8.5) · Fund. 64/100 (+3.4%)",
+          "status": "PENDING",
+          "score": null
+        },
+        {
+          "key": "9ff1eae910f9d622906b6d019f1a6569:h2h:home:",
+          "eventId": "9ff1eae910f9d622906b6d019f1a6569",
+          "sport": "F",
+          "sportKey": "soccer_efl_champ",
+          "league": "Championship",
+          "home": "West Bromwich Albion",
+          "away": "Preston North End",
+          "commenceTime": "2026-12-29T19:45:00Z",
+          "threeWay": true,
+          "market": "h2h",
+          "side": "home",
+          "line": null,
+          "label": "Vencedor West Bromwich Albion",
+          "odd": 1.46,
+          "bookmaker": "Betfair",
+          "refSource": "Pinnacle",
+          "pBase": 0.7082,
+          "pModel": 0.7536,
+          "ev": 0.1003,
+          "conf": 80,
+          "ctxDelta": 0.0745,
+          "fundScore": 81,
+          "scouting": {
+            "fundScore": 81,
+            "delta": 0.0745,
+            "reasons": [
+              "Forma U5: EVDEV vs EEDDE",
+              "Remates à baliza: 4.3 vs 3.3/j",
+              "Defesa (golos sofr./j): 0.4 vs 1.4",
+              "Fator casa/fora: 6-4-1 vs 1-4-6"
+            ],
+            "injurySummary": "4 titular(es)/rotação fora (Toby Collyer, Brayann Pereira) — impacto alto · ~9% da equipa afetada",
+            "pillars": {
+              "form": 0.0124,
+              "off": 0.0143,
+              "def": 0.0284,
+              "home": 0.025,
+              "inj": -0.0263,
+              "h2hRest": 0.0108
+            }
+          },
+          "formNote": "Forma U5: EVDEV vs EEDDE · Remates à baliza: 4.3 vs 3.3/j · Defesa (golos sofr./j): 0.4 vs 1.4 · Fund. 81/100 (+7.5%)",
+          "status": "PENDING",
+          "score": null,
+          "closeOdd": 1.46,
+          "clv": 0
+        }
+      ]
+    },
     {
       "id": "tk_combinadas_1798298943915_1",
       "agentId": "combinadas",
