@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798563322668,
+  "updatedAt": 1798578831915,
   "days": [
     {
       "date": "2026-12-29",
@@ -153,8 +153,8 @@
               "label": "Menos de 162.5 pontos",
               "odd": 1.93,
               "pModel": 0.5255,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "76 - 72"
             },
             {
               "key": "kambi_1030253678:h2h:home:",

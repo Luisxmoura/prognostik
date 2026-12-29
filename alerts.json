@@ -1,6 +1,38 @@
 {
-  "updatedAt": 1798563322699,
+  "updatedAt": 1798578831931,
   "alerts": [
+    {
+      "id": "recheck_1798578831930",
+      "type": "recheck",
+      "at": 1798578831930,
+      "title": "🩺 Revisão pré-jogo: 1 ajustada(s) · 0 anulada(s)",
+      "body": "🔧 Vencedor Indiana Pacers (stake 4.50€→3.50€)",
+      "badge": "🩺 Revisão"
+    },
+    {
+      "id": "set_sim_valor_1798563321350_rkcq_RED",
+      "type": "settled",
+      "at": 1798578831930,
+      "title": "🔴 RED (-4.50€) — 💎 Caçador de Valor",
+      "body": "Mais de 4.5 cartões (Casa Pia - Famalicão) · 🏁 2 cartões (0-2) · 2 - 2 · Banca 86.42€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_conservador_1798374877589_yxb5_RED",
+      "type": "settled",
+      "at": 1798578831930,
+      "title": "🔴 RED (-2.50€) — 🛡️ O Conservador",
+      "body": "Dupla Hipótese Wrexham AFC ou Empate (1X) (Wrexham AFC - Blackburn Rovers) · 🏁 0 - 1 · Banca 66.91€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "inj_e8c2d04da871e5407475648c46072552_home_coby_white",
+      "type": "injury",
+      "at": 1798578831930,
+      "title": "🚑 Baixa crítica: Charlotte Hornets",
+      "body": "Coby White (18.1 pts (17%) · 26 min · 3/5 tit.) — Out para Charlotte Hornets - Orlando Magic",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "batch_futebol_2026-12-29_sim_futebol_1798563321350_cqym",
       "type": "conviction",
@@ -168,38 +200,6 @@
       "title": "💎 Caçador de Valor — Previsões de Hoje (3 · por convicção & confiança)",
       "body": "• Phoenix Suns -9.5 (Phoenix Suns - Golden State Warriors · Amanhã 02:10) @2.00 · Stake 5.50€ · 🛡️ Moderada · Conf. 72%\n• Vencedor New Orleans Pelicans (Toronto Raptors - New Orleans Pelicans · Amanhã 00:40) @2.60 · Stake 5.00€ · 🛡️ Moderada · Conf. 63%\n• Menos de 230.5 pontos (Denver Nuggets - Minnesota Timberwolves · Amanhã 03:40) @1.94 · Stake 5.00€ · 🛡️ Moderada · Conf. 59%",
       "badge": "🩺 Pré-jogo"
-    },
-    {
-      "id": "inj_ceaad85f17bd8cb38c3d891b53f18dc7_home_scottie_barnes",
-      "type": "injury",
-      "at": 1798486860224,
-      "title": "🚑 Baixa crítica: Toronto Raptors",
-      "body": "Scottie Barnes (28.1 pts (25%) · 35 min · 0/5 tit.) — Out para Toronto Raptors - New Orleans Pelicans",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_df23cf6e2b3e81783be2f4e3a763b484_home_dillon_brooks",
-      "type": "injury",
-      "at": 1798486860224,
-      "title": "🚑 Baixa crítica: Phoenix Suns",
-      "body": "Dillon Brooks (17.3 pts (15%) · 29 min · 1/5 tit.) — Out para Phoenix Suns - Golden State Warriors",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_df23cf6e2b3e81783be2f4e3a763b484_away_draymond_green",
-      "type": "injury",
-      "at": 1798486860224,
-      "title": "🚑 Baixa crítica: Golden State Warriors",
-      "body": "Draymond Green (4.3 pts (4%) · 26 min · 3/5 tit.) — Out para Phoenix Suns - Golden State Warriors",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "recheck_1798484527819",
-      "type": "recheck",
-      "at": 1798484527819,
-      "title": "🩺 Revisão pré-jogo: 1 ajustada(s) · 0 anulada(s)",
-      "body": "🔧 Mais de 4.5 cartões (stake 4.00€→2.50€)",
-      "badge": "🩺 Revisão"
     }
   ]
 }
