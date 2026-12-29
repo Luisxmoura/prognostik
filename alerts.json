@@ -1,6 +1,14 @@
 {
-  "updatedAt": 1798520688742,
+  "updatedAt": 1798547680660,
   "alerts": [
+    {
+      "id": "set_sim_valor_1798486859241_xh6y_GREEN",
+      "type": "settled",
+      "at": 1798547680659,
+      "title": "🟢 GREEN (+4.70€) — 💎 Caçador de Valor",
+      "body": "Menos de 230.5 pontos (Denver Nuggets - Minnesota Timberwolves) · 🏁 101 - 113 · Banca 90.92€",
+      "badge": "🟢 GREEN"
+    },
     {
       "id": "eod_retro_2026-12-29",
       "type": "retrospective",
@@ -192,14 +200,6 @@
       "title": "🎰 Euromilhões Prognostik @278.57 (2026-12-28)",
       "body": "• Vencedor Lincoln City (Burnley - Lincoln City) @3.70 | • Vencedor West Ham United (Southampton - West Ham United) @2.60 | • Mais de 4.5 cartões (FC Porto - Nacional) @2.42 | • Mais de 10.5 cantos (Tottenham Hotspur - Brighton and Hove Albion) @2.48 | • Vencedor Stoke City (Bristol City - Stoke City) @2.50 | • Vencedor Wrexham AFC (Wrexham AFC - Blackburn Rovers) @1.93 · 2€ → 557.14€ · Prob. 2.18% · Fund. 79/100",
       "badge": "🎰 Euromilhões"
-    },
-    {
-      "id": "set_sim_basket_1798397600587_5ops_RED",
-      "type": "settled",
-      "at": 1798429047178,
-      "title": "🔴 RED (-9.50€) — 🏀 Especialista Basket",
-      "body": "Miami Heat -9.5 (Miami Heat - Charlotte Hornets) · 🏁 123 - 129 · Banca 95.37€",
-      "badge": "🔴 RED"
     }
   ]
 }
