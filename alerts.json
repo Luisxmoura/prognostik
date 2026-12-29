@@ -1,6 +1,38 @@
 {
-  "updatedAt": 1798513146830,
+  "updatedAt": 1798520688742,
   "alerts": [
+    {
+      "id": "eod_retro_2026-12-29",
+      "type": "retrospective",
+      "at": 1798520688741,
+      "title": "🌙 Retrospetiva (2026-12-29): 1G/4R (-16.27€)",
+      "body": "Banca combinada 406.64€ · Revisão: 1✅ 6🔧 0🚫",
+      "badge": "🌙 Retrospetiva"
+    },
+    {
+      "id": "set_sim_valor_1798486859241_p3hk_RED",
+      "type": "settled",
+      "at": 1798520688741,
+      "title": "🔴 RED (-5.50€) — 💎 Caçador de Valor",
+      "body": "Phoenix Suns -9.5 (Phoenix Suns - Golden State Warriors) · 🏁 110 - 107 · Banca 86.22€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_valor_1798486859241_bsw5_RED",
+      "type": "settled",
+      "at": 1798520688741,
+      "title": "🔴 RED (-5.00€) — 💎 Caçador de Valor",
+      "body": "Vencedor New Orleans Pelicans (Toronto Raptors - New Orleans Pelicans) · 🏁 108 - 95 · Banca 86.22€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_conservador_1798486859241_z8iu_GREEN",
+      "type": "settled",
+      "at": 1798520688741,
+      "title": "🟢 GREEN (+0.73€) — 🛡️ O Conservador",
+      "body": "Vencedor Boston Celtics (Boston Celtics - Cleveland Cavaliers) · 🏁 134 - 120 · Banca 69.41€",
+      "badge": "🟢 GREEN"
+    },
     {
       "id": "gold_new_gold_ouro_2026-12-29",
       "type": "gold",
@@ -168,38 +200,6 @@
       "title": "🔴 RED (-9.50€) — 🏀 Especialista Basket",
       "body": "Miami Heat -9.5 (Miami Heat - Charlotte Hornets) · 🏁 123 - 129 · Banca 95.37€",
       "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_basket_1798397600587_ecgt_GREEN",
-      "type": "settled",
-      "at": 1798429047178,
-      "title": "🟢 GREEN (+9.50€) — 🏀 Especialista Basket",
-      "body": "Cleveland Cavaliers -11.5 (Cleveland Cavaliers - Washington Wizards) · 🏁 123 - 104 · Banca 95.37€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_basket_1798397600587_tab2_RED",
-      "type": "settled",
-      "at": 1798429047178,
-      "title": "🔴 RED (-9.50€) — 🏀 Especialista Basket",
-      "body": "Menos de 221.5 pontos (San Antonio Spurs - Atlanta Hawks) · 🏁 132 - 96 · Banca 95.37€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "inj_1d08c42d1c7e9e05aa7999caa59e843d_away_ajay_mitchell",
-      "type": "injury",
-      "at": 1798429047178,
-      "title": "🚑 Baixa crítica: Oklahoma City Thunder",
-      "body": "Ajay Mitchell (17.2 pts (15%) · 29 min) — Out para Houston Rockets - Oklahoma City Thunder",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "gold_set_gold_ouro_2026-12-27_RED",
-      "type": "gold_settled",
-      "at": 1798415740876,
-      "title": "🔴 Aposta de Ouro: RED (2026-12-27)",
-      "body": "DNB SV Zulte-Waregem (Empate Anula) (KV Mechelen - SV Zulte-Waregem) @1.73 · 🏁 2 - 1",
-      "badge": "🔴 Ouro RED"
     }
   ]
 }

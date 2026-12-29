@@ -1,79 +1,79 @@
 {
-  "updatedAt": 1798513149468,
+  "updatedAt": 1798520690973,
   "bankStart": 100,
-  "bankCurrent": 16.65,
+  "bankCurrent": 6.88,
   "model": {
     "version": 1,
-    "settledCount": 574,
-    "greens": 283,
-    "reds": 291,
+    "settledCount": 592,
+    "greens": 292,
+    "reds": 300,
     "voids": 59,
-    "brierSum": 137.40941,
-    "brierBaseSum": 137.746539,
-    "slope": 0.8679,
+    "brierSum": 141.064828,
+    "brierBaseSum": 141.312301,
+    "slope": 0.8847,
     "buckets": {
       "sp:B": {
-        "n": 272,
-        "w": 136,
-        "e": 136.0001,
-        "pnl": 1.95,
-        "staked": 272,
+        "n": 290,
+        "w": 145,
+        "e": 145.0001,
+        "pnl": 0.08,
+        "staked": 290,
         "bias": 0
       },
       "sm:B_totals_under": {
-        "n": 63,
-        "w": 35,
-        "e": 31.4415,
-        "pnl": 5.34,
-        "staked": 63,
-        "bias": 0.2051
+        "n": 66,
+        "w": 37,
+        "e": 32.9199,
+        "pnl": 6.3,
+        "staked": 66,
+        "bias": 0.2254
       },
       "od:mid": {
-        "n": 330,
-        "w": 168,
-        "e": 172.09,
-        "pnl": -13.43,
-        "staked": 330,
-        "bias": -0.0487
+        "n": 343,
+        "w": 175,
+        "e": 178.7002,
+        "pnl": -12.91,
+        "staked": 343,
+        "bias": -0.0424
       },
       "sm:B_totals_over": {
-        "n": 63,
-        "w": 28,
-        "e": 31.5585,
-        "pnl": -8.38,
-        "staked": 63,
-        "bias": -0.2051
+        "n": 66,
+        "w": 29,
+        "e": 33.0801,
+        "pnl": -9.4,
+        "staked": 66,
+        "bias": -0.2254
       },
       "sm:B_h2h": {
-        "n": 90,
-        "w": 45,
-        "e": 45.0001,
-        "pnl": 6,
-        "staked": 90,
+        "n": 96,
+        "w": 48,
+        "e": 48.0001,
+        "pnl": 4.24,
+        "staked": 96,
         "bias": 0
       },
       "od:dog": {
-        "n": 178,
+        "n": 181,
         "w": 68,
-        "e": 55.9362,
-        "pnl": 42.62,
-        "staked": 178,
-        "bias": 0.3019
+        "e": 56.7841,
+        "pnl": 39.62,
+        "staked": 181,
+        "bias": 0.2765
       },
       "od:fav": {
-        "n": 66,
-        "w": 47,
-        "e": 49.1822,
-        "pnl": -4.17,
-        "staked": 66,
-        "bias": -0.1544
+        "n": 68,
+        "w": 49,
+        "e": 50.7241,
+        "pnl": -3.56,
+        "staked": 68,
+        "bias": -0.119
       },
       "sm:B_spreads": {
-        "n": 56,
-        "w": 28,
-        "e": 28,
-        "pnl": -1.01,
-        "staked": 56,
+        "n": 62,
+        "w": 31,
+        "e": 31,
+        "pnl": -1.06,
+        "staked": 62,
         "bias": 0
       },
       "sp:F": {
@@ -264,10 +264,10 @@
       "stakeTier": "moderada",
       "stakeReason": "Convicção moderada (5.6% de 97€ · ⚖️ Base · Fund. 72)",
       "createdAt": 1798486859241,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "RED",
+      "score": "110 - 107",
+      "settledAt": 1798520683448,
+      "pnl": -5.5,
       "closeOdd": 2,
       "clv": 0
     },
@@ -319,10 +319,10 @@
       "stakeTier": "moderada",
       "stakeReason": "Convicção moderada (5.0% de 97€ · ⚖️ Base · Fund. 63)",
       "createdAt": 1798486859241,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "RED",
+      "score": "108 - 95",
+      "settledAt": 1798520683448,
+      "pnl": -5,
       "closeOdd": 2.6,
       "clv": 0
     },
@@ -374,10 +374,10 @@
       "stakeTier": "moderada",
       "stakeReason": "Convicção moderada (3.3% de 69€ · 🛡️ Defensivo · Fund. 80)",
       "createdAt": 1798486859241,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "score": "134 - 120",
+      "settledAt": 1798520683448,
+      "pnl": 0.73,
       "closeOdd": 1.29,
       "clv": 0
     },
@@ -568,19 +568,19 @@
       "bookmaker": "Mercado EU (DNB)",
       "refSource": "Pinnacle",
       "pBase": 0.3993,
-      "pModel": 0.6395,
-      "ev": 0.7075,
+      "pModel": 0.7315,
+      "ev": 0.858,
       "conf": 93,
       "ctxDelta": 0.1,
       "fundScore": 92,
       "scouting": {
         "fundScore": 92,
-        "delta": 0.0914,
+        "delta": 0.092,
         "reasons": [
           "Forma U5: DEDEE vs EEEVD",
           "Remates à baliza: 2.3 vs 2.3/j",
           "Defesa (golos sofr./j): 2 vs 1.2",
-          "Médico: casa 37% vs fora 5% em falta (imp. 6.5 vs 1.5)"
+          "Médico: casa 36% vs fora 5% em falta (imp. 6.4 vs 1.5)"
         ],
         "injurySummary": "2 titular(es)/rotação fora (Tendayi Darikwa, Conor McGrandles) — impacto medio",
         "pillars": {
@@ -593,9 +593,9 @@
         }
       },
       "formNote": "Remates à baliza: 3.7 vs 4.7/j · Defesa (golos sofr./j): 1.6 vs 1.2 · Médico: casa 5.1 vs fora 1.7 imp. · Fund. 92/100 (+10.0%)",
-      "stake": 4.5,
-      "stakeTier": "media",
-      "stakeReason": "Convicção média (4.9% de 88€ · 🛡️ Defensivo · Fund. 92)",
+      "stake": 2.5,
+      "stakeTier": "moderada",
+      "stakeReason": "Convicção moderada (3.0% de 82€ · 🛡️ Defensivo · Fund. 92)",
       "createdAt": 1798374877589,
       "status": "PENDING",
       "score": null,
@@ -616,9 +616,9 @@
         "Thomas Hamer",
         "Dom Jefferies"
       ],
-      "recheckAt": 1798429043688,
+      "recheckAt": 1798520683497,
       "recheckStatus": "ADJUSTED",
-      "recheckNote": "stake 16.00€→4.50€"
+      "recheckNote": "stake 4.50€→2.50€"
     },
     {
       "id": "sim_futebol_1798374877589_c75e",
@@ -640,14 +640,14 @@
       "bookmaker": "LeoVegas (SE)",
       "refSource": "Pinnacle",
       "pBase": 0.3938,
-      "pModel": 0.6198,
-      "ev": 0.6115,
+      "pModel": 0.6964,
+      "ev": 0.8246,
       "conf": 91,
       "ctxDelta": 0.1,
       "fundScore": 82,
       "scouting": {
         "fundScore": 82,
-        "delta": 0.0764,
+        "delta": 0.0766,
         "reasons": [
           "Forma U5: DVDED vs EVVDE",
           "Remates à baliza: 7 vs 5.3/j",
@@ -665,9 +665,9 @@
         }
       },
       "formNote": "Forma U5: VDEDV vs VVDEV · Remates à baliza: 6 vs 4.7/j · Defesa (golos sofr./j): 2.2 vs 0.6 · Fund. 92/100 (+10.0%)",
-      "stake": 5,
-      "stakeTier": "alta",
-      "stakeReason": "Convicção alta (5.8% de 88€ · 🛡️ Defensivo · Fund. 82)",
+      "stake": 3,
+      "stakeTier": "moderada",
+      "stakeReason": "Convicção moderada (3.6% de 82€ · 🛡️ Defensivo · Fund. 82)",
       "createdAt": 1798374877589,
       "status": "PENDING",
       "score": null,
@@ -688,9 +688,9 @@
         "Manor Solomon",
         "Arne Engels"
       ],
-      "recheckAt": 1798429043688,
+      "recheckAt": 1798520683497,
       "recheckStatus": "ADJUSTED",
-      "recheckNote": "Fund. 92→82 · stake 16.00€→5.00€"
+      "recheckNote": "stake 5.00€→3.00€"
     },
     {
       "id": "sim_futebol_1798374877589_beup",
@@ -712,14 +712,14 @@
       "bookmaker": "Betsson",
       "refSource": "Pinnacle",
       "pBase": 0.3921,
-      "pModel": 0.6081,
-      "ev": 0.5202,
+      "pModel": 0.6929,
+      "ev": 0.663,
       "conf": 91,
       "ctxDelta": 0.082,
-      "fundScore": 85,
+      "fundScore": 86,
       "scouting": {
-        "fundScore": 85,
-        "delta": 0.0841,
+        "fundScore": 86,
+        "delta": 0.0848,
         "reasons": [
           "Forma U5: EDDDD vs DEVDV",
           "Remates à baliza: 5 vs 6/j",
@@ -737,9 +737,9 @@
         }
       },
       "formNote": "Forma U5: DDDDD vs EVDVD · Remates à baliza: 4 vs 5/j · Defesa (golos sofr./j): 2.8 vs 1.2 · Fund. 84/100 (+8.2%)",
-      "stake": 5,
-      "stakeTier": "alta",
-      "stakeReason": "Convicção alta (5.8% de 88€ · 🛡️ Defensivo · Fund. 85)",
+      "stake": 3,
+      "stakeTier": "moderada",
+      "stakeReason": "Convicção moderada (3.6% de 82€ · 🛡️ Defensivo · Fund. 86)",
       "createdAt": 1798374877589,
       "status": "PENDING",
       "score": null,
@@ -760,9 +760,9 @@
         "Justin Devenny",
         "Million Manhoef"
       ],
-      "recheckAt": 1798429043688,
+      "recheckAt": 1798520683497,
       "recheckStatus": "ADJUSTED",
-      "recheckNote": "stake 16.00€→5.00€"
+      "recheckNote": "stake 5.00€→3.00€"
     },
     {
       "id": "sim_futebol_1798374877589_fk72",
@@ -904,19 +904,19 @@
       "bookmaker": "Mercado EU (1X/X2)",
       "refSource": "Pinnacle",
       "pBase": 0.27,
-      "pModel": 0.3972,
-      "ev": 0.4299,
+      "pModel": 0.3881,
+      "ev": 0.304,
       "conf": 90,
       "ctxDelta": 0.0054,
-      "fundScore": 60,
+      "fundScore": 45,
       "scouting": {
-        "fundScore": 60,
-        "delta": 0.0163,
+        "fundScore": 45,
+        "delta": -0.0091,
         "reasons": [
           "Remates à baliza: 3 vs 5/j",
           "Defesa (golos sofr./j): 0.6 vs 1.2",
           "Fator casa/fora: 8-3-0 vs 5-2-4",
-          "Médico: casa 35% vs fora 0% em falta (imp. 3.9 vs 0.0)"
+          "Médico: casa 13% vs fora 0% em falta (imp. 1.8 vs 0.0)"
         ],
         "injurySummary": "Sem baixas relevantes reportadas",
         "pillars": {
@@ -924,14 +924,14 @@
           "off": 0.0093,
           "def": -0.0114,
           "home": -0.0228,
-          "inj": 0.05,
+          "inj": 0.0234,
           "h2hRest": -0.015
         }
       },
       "formNote": "Remates à baliza: 5.7 vs 4.3/j · Defesa (golos sofr./j): 0.8 vs 1.4 · Fator casa/fora: 8-3-0 vs 5-2-4 · Fund. 53/100 (+0.5%)",
-      "stake": 7,
-      "stakeTier": "media",
-      "stakeReason": "Convicção média (7.0% de 97€ · ⚖️ Base · Fund. 60)",
+      "stake": 2.5,
+      "stakeTier": "moderada",
+      "stakeReason": "Convicção moderada (3.0% de 86€ · 🛡️ Defensivo · Fund. 45)",
       "createdAt": 1798374877589,
       "status": "PENDING",
       "score": null,
@@ -952,9 +952,9 @@
         "Thelonius Bair",
         "Akin Famewo"
       ],
-      "recheckAt": 1798429043688,
+      "recheckAt": 1798520683497,
       "recheckStatus": "ADJUSTED",
-      "recheckNote": "Fund. 53→60 · stake 19.50€→7.00€"
+      "recheckNote": "Fund. 60→45 · stake 7.00€→2.50€"
     },
     {
       "id": "sim_valor_1798374877589_38uo",
@@ -1029,14 +1029,14 @@
       "bookmaker": "Mercado EU (1X/X2)",
       "refSource": "Pinnacle",
       "pBase": 0.7911,
-      "pModel": 0.934,
-      "ev": 0.1768,
+      "pModel": 0.96,
+      "ev": 0.1808,
       "conf": 84,
       "ctxDelta": 0.0792,
       "fundScore": 92,
       "scouting": {
         "fundScore": 92,
-        "delta": 0.076,
+        "delta": 0.077,
         "reasons": [
           "Forma U5: VVDVE vs DDDED",
           "Remates à baliza: 3.7 vs 4.3/j",
@@ -1054,9 +1054,9 @@
         }
       },
       "formNote": "Forma U5: VDVEV vs DDEDV · Remates à baliza: 4 vs 4/j · Defesa (golos sofr./j): 0.6 vs 1.8 · Fund. 92/100 (+7.9%)",
-      "stake": 3.5,
-      "stakeTier": "media",
-      "stakeReason": "Convicção média (5.4% de 69€ · 🛡️ Defensivo · Fund. 92)",
+      "stake": 2.5,
+      "stakeTier": "moderada",
+      "stakeReason": "Convicção moderada (3.3% de 69€ · 🛡️ Defensivo · Fund. 92)",
       "createdAt": 1798374877589,
       "status": "PENDING",
       "score": null,
@@ -1077,9 +1077,9 @@
         "Danny Imray",
         "Lewis O'Brien"
       ],
-      "recheckAt": 1798429043688,
+      "recheckAt": 1798520683497,
       "recheckStatus": "ADJUSTED",
-      "recheckNote": "stake 9.00€→3.50€"
+      "recheckNote": "stake 3.50€→2.50€"
     },
     {
       "id": "sim_conservador_1798374877589_428v",
@@ -1171,14 +1171,14 @@
       "bookmaker": "1xBet",
       "refSource": "Consenso 16 casas",
       "pBase": 0.7007,
-      "pModel": 0.7566,
-      "ev": 0.0744,
+      "pModel": 0.8062,
+      "ev": 0.1045,
       "conf": 71,
       "ctxDelta": 0.053,
-      "fundScore": 70,
+      "fundScore": 71,
       "scouting": {
-        "fundScore": 70,
-        "delta": 0.0476,
+        "fundScore": 71,
+        "delta": 0.0496,
         "reasons": [
           "Forma U5: DVDDV vs DDDDV",
           "FG%/3P%: 50.6%/36.1% vs 46.9%/36.5%",
@@ -1196,9 +1196,9 @@
         }
       },
       "formNote": "Forma U5: DVDDV vs DDDDV · FG%/3P%: 54%/46.8% vs 51.2%/45.3% · Defesa (pts sofr./j): 87.8 vs 94.8 · Fund. 72/100 (+5.3%)",
-      "stake": 5,
-      "stakeTier": "alta",
-      "stakeReason": "Convicção alta (7.0% de 69€ · 🛡️ Defensivo · Fund. 70)",
+      "stake": 3.5,
+      "stakeTier": "media",
+      "stakeReason": "Convicção média (5.2% de 69€ · 🛡️ Defensivo · Fund. 71)",
       "createdAt": 1798374877589,
       "status": "PENDING",
       "score": null,
@@ -1213,9 +1213,9 @@
         "BLAKENEY, ANTONIO",
         "WAINRIGHT, ISH"
       ],
-      "recheckAt": 1798429043688,
+      "recheckAt": 1798520683497,
       "recheckStatus": "ADJUSTED",
-      "recheckNote": "stake 8.50€→5.00€"
+      "recheckNote": "stake 5.00€→3.50€"
     },
     {
       "id": "sim_futebol_1798306223277_xcbe",
@@ -4139,7 +4139,20 @@
           },
           "formNote": "🚩 Cantos U3: Casa 6 + Fora 11 (est. 12.8 vs 8.5) · Fund. 64/100 (+3.4%)",
           "status": "PENDING",
-          "score": null
+          "score": null,
+          "startersSnap": [
+            "Christoph Klarer",
+            "Alex Cochrane",
+            "Jay Stansfield",
+            "August Priske",
+            "Liam Millar",
+            "Bright Osayi-Samuel",
+            "Jhon Solís",
+            "Tomoki Iwata",
+            "Phil Neumann",
+            "James Beadle",
+            "Max Bird"
+          ]
         },
         {
           "key": "9ff1eae910f9d622906b6d019f1a6569:h2h:home:",
@@ -4187,9 +4200,25 @@
           "status": "PENDING",
           "score": null,
           "closeOdd": 1.46,
-          "clv": 0
+          "clv": 0,
+          "startersSnap": [
+            "Max O'Leary",
+            "Chris Mepham",
+            "Callum Styles",
+            "George Campbell",
+            "Jayson Molumby",
+            "Rabby Nzingoula",
+            "Jimmy Morgan",
+            "Nathaniel Phillips",
+            "Felix Horn Myhre",
+            "Tammer Bany",
+            "Aune Heggebo"
+          ]
         }
-      ]
+      ],
+      "recheckAt": 1798520683497,
+      "recheckStatus": "CONFIRMED",
+      "recheckNote": "Confirmada (onzes, lesões e odds estáveis)"
     },
     {
       "id": "tk_combinadas_1798298943915_1",
