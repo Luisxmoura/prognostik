@@ -1,6 +1,38 @@
 {
-  "updatedAt": 1798649164997,
+  "updatedAt": 1798659206597,
   "alerts": [
+    {
+      "id": "recheck_1798659206594",
+      "type": "recheck",
+      "at": 1798659206594,
+      "title": "🩺 Revisão pré-jogo: 2 ajustada(s) · 0 anulada(s)",
+      "body": "🔧 Mais de 7.5 remates à baliza (stake 2.50€→4.50€) | 🔧 Dupla Hipótese Empate ou Alverca (X2) (stake 2.50€→5.00€)",
+      "badge": "🩺 Revisão"
+    },
+    {
+      "id": "conv_tk_combinadas_1798659200884_1",
+      "type": "conviction",
+      "at": 1798659206594,
+      "title": "🎯 Estrategista Combinadas: Dupla Estrategista Combinadas",
+      "body": "2 jogos @1.98 · Stake 3.00€ · ⚡ Média · Conf. 85%",
+      "badge": "🩺 Pré-jogo"
+    },
+    {
+      "id": "inj_9a72878e17a23550f37b45ef493181a6_away_saddiq_bey",
+      "type": "injury",
+      "at": 1798659206594,
+      "title": "🚑 Baixa crítica: New Orleans Pelicans",
+      "body": "Saddiq Bey (14.3 pts (13%) · 28 min · 0/5 tit.) — Out para Detroit Pistons - New Orleans Pelicans",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_4e10de9a396f152d6bb6b718c7a30d2f_away_kyshawn_george",
+      "type": "injury",
+      "at": 1798659206594,
+      "title": "🚑 Baixa crítica: Washington Wizards",
+      "body": "Kyshawn George (17.6 pts (16%) · 34 min · 3/5 tit.) — Out para Toronto Raptors - Washington Wizards",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "batch_futebol_2026-12-30_sim_futebol_1798649163245_pv5w",
       "type": "conviction",
@@ -167,38 +199,6 @@
       "at": 1798598561901,
       "title": "🔴 RED (-2.50€) — ⚽ Especialista Futebol",
       "body": "DNB Lincoln City (Empate Anula) (Burnley - Lincoln City) · 🏁 1 - 0 · Banca 82.48€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_futebol_1798374877589_c75e_GREEN",
-      "type": "settled",
-      "at": 1798598561901,
-      "title": "🟢 GREEN (+4.80€) — ⚽ Especialista Futebol",
-      "body": "Vencedor West Ham United (Southampton - West Ham United) · 🏁 0 - 3 · Banca 82.48€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "recheck_1798578831930",
-      "type": "recheck",
-      "at": 1798578831930,
-      "title": "🩺 Revisão pré-jogo: 1 ajustada(s) · 0 anulada(s)",
-      "body": "🔧 Vencedor Indiana Pacers (stake 4.50€→3.50€)",
-      "badge": "🩺 Revisão"
-    },
-    {
-      "id": "set_sim_valor_1798563321350_rkcq_RED",
-      "type": "settled",
-      "at": 1798578831930,
-      "title": "🔴 RED (-4.50€) — 💎 Caçador de Valor",
-      "body": "Mais de 4.5 cartões (Casa Pia - Famalicão) · 🏁 2 cartões (0-2) · 2 - 2 · Banca 86.42€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_conservador_1798374877589_yxb5_RED",
-      "type": "settled",
-      "at": 1798578831930,
-      "title": "🔴 RED (-2.50€) — 🛡️ O Conservador",
-      "body": "Dupla Hipótese Wrexham AFC ou Empate (1X) (Wrexham AFC - Blackburn Rovers) · 🏁 0 - 1 · Banca 66.91€",
       "badge": "🔴 RED"
     }
   ]

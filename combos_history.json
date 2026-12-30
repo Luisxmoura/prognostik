@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798649164974,
+  "updatedAt": 1798659206581,
   "days": [
     {
       "date": "2026-12-30",
@@ -1127,9 +1127,9 @@
           "pModel": 0.1243,
           "ev": 0.3474,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -10,
+          "status": "RED",
+          "settledAt": 1798659200869,
           "legs": [
             {
               "key": "1a7f36b268c716b94643afcf7c046ce9:totals:under:175.5",
@@ -1166,8 +1166,8 @@
               "label": "Menos de 171.5 pontos",
               "odd": 1.94,
               "pModel": 0.5162,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "101 - 75"
             },
             {
               "key": "464abd87432358deb60b0523b305bb33:corners:under:8.5",
