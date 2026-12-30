@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798631629919,
+  "updatedAt": 1798649164974,
   "days": [
     {
       "date": "2026-12-30",
@@ -1748,9 +1748,9 @@
           "pModel": 0.1194,
           "ev": 0.8949,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -10,
+          "status": "RED",
+          "settledAt": 1798649145920,
           "legs": [
             {
               "key": "bcbe960e6a5b39536305f784e72be6c9:totals:under:2.5",
@@ -1806,8 +1806,8 @@
               "label": "Menos de 2.5 golos",
               "odd": 2.58,
               "pModel": 0.4777,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "3 - 1"
             }
           ]
         }

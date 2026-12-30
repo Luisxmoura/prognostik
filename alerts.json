@@ -1,6 +1,62 @@
 {
-  "updatedAt": 1798631629943,
+  "updatedAt": 1798649164997,
   "alerts": [
+    {
+      "id": "batch_futebol_2026-12-30_sim_futebol_1798649163245_pv5w",
+      "type": "conviction",
+      "at": 1798649164991,
+      "title": "⚽ Especialista Futebol — Previsões de Hoje (3 · por convicção & confiança)",
+      "body": "• Empate ou Alverca (X2) (Estoril - Alverca · Hoje 20:15) @1.54 · Stake 2.50€ · 🛡️ Moderada · Conf. 84%\n• Mais de 7.5 remates à baliza (Aston Villa - Liverpool · Hoje 20:15) @1.64 · Stake 2.50€ · 🛡️ Moderada · Conf. 64%\n• Mais de 7.5 remates à baliza (Manchester United - Sunderland · Hoje 19:30) @1.64 · Stake 2.50€ · 🛡️ Moderada · Conf. 58%",
+      "badge": "🩺 Pré-jogo"
+    },
+    {
+      "id": "conv_sim_conservador_1798649163245_bn5a",
+      "type": "conviction",
+      "at": 1798649164991,
+      "title": "🛡️ O Conservador: Vencedor Arsenal",
+      "body": "Fulham - Arsenal · 🕒 Hoje 19:30 @1.56 · Stake 3.00€ · ⚡ Média · Conf. 92%",
+      "badge": "🩺 Pré-jogo"
+    },
+    {
+      "id": "batch_valor_2026-12-30_sim_valor_1798649163245_37yo",
+      "type": "conviction",
+      "at": 1798649164991,
+      "title": "💎 Caçador de Valor — Previsões de Hoje (6 · por convicção & confiança)",
+      "body": "• Boston Celtics -11.5 (Chicago Bulls - Boston Celtics · Amanhã 01:10) @1.92 · Stake 7.00€ · 🛡️ Moderada · Conf. 92%\n• Vencedor KK Crvena zvezda (Paris Basketball - KK Crvena zvezda · Hoje 19:45) @2.36 · Stake 7.00€ · 🛡️ Moderada · Conf. 70%\n• Vencedor Brentford (Coventry City - Brentford · Hoje 19:30) @1.77 · Stake 8.00€ · 🛡️ Moderada · Conf. 68%\n• Crystal Palace +1.5 golos (Crystal Palace - Bournemouth · Hoje 19:30) @3.54 · Stake 6.50€ · 🛡️ Moderada · Conf. 54%\n• Menos de 8.5 cantos (Newcastle United - Nottingham Forest · Hoje 19:30) @2.70 · Stake 6.50€ · 🛡️ Moderada · Conf. 49%\n• Ipswich Town ou Empate (1X) (Ipswich Town - Chelsea · Hoje 20:15) @2.40 · Stake 6.50€ · 🛡️ Moderada · Conf. 45%",
+      "badge": "🩺 Pré-jogo"
+    },
+    {
+      "id": "set_sim_conservador_1798563321350_lys7_GREEN",
+      "type": "settled",
+      "at": 1798649164991,
+      "title": "🟢 GREEN (+1.16€) — 🛡️ O Conservador",
+      "body": "Vencedor Indiana Pacers (Indiana Pacers - Los Angeles Clippers) · 🏁 120 - 118 · Banca 69.54€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "inj_4e10de9a396f152d6bb6b718c7a30d2f_home_scottie_barnes",
+      "type": "injury",
+      "at": 1798649164991,
+      "title": "🚑 Baixa crítica: Toronto Raptors",
+      "body": "Scottie Barnes (28.1 pts (25%) · 35 min · 0/5 tit.) — Out para Toronto Raptors - Washington Wizards",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_79a6bc9f88e9fe5c3bd2da5b741ff0b6_home_jalen_smith",
+      "type": "injury",
+      "at": 1798649164991,
+      "title": "🚑 Baixa crítica: Chicago Bulls",
+      "body": "Jalen Smith (12.8 pts (11%) · 26 min · 0/5 tit.) — Out para Chicago Bulls - Boston Celtics",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_3a1916abebfd93832e2e4509c09135a8_home_darryn_peterson",
+      "type": "injury",
+      "at": 1798649164991,
+      "title": "🚑 Baixa crítica: Utah Jazz",
+      "body": "Darryn Peterson (15.6 pts (14%) · 31 min · 0/5 tit.) — Out para Utah Jazz - New York Knicks",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "eod_retro_2026-12-30",
       "type": "retrospective",
@@ -144,62 +200,6 @@
       "title": "🔴 RED (-2.50€) — 🛡️ O Conservador",
       "body": "Dupla Hipótese Wrexham AFC ou Empate (1X) (Wrexham AFC - Blackburn Rovers) · 🏁 0 - 1 · Banca 66.91€",
       "badge": "🔴 RED"
-    },
-    {
-      "id": "inj_e8c2d04da871e5407475648c46072552_home_coby_white",
-      "type": "injury",
-      "at": 1798578831930,
-      "title": "🚑 Baixa crítica: Charlotte Hornets",
-      "body": "Coby White (18.1 pts (17%) · 26 min · 3/5 tit.) — Out para Charlotte Hornets - Orlando Magic",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "batch_futebol_2026-12-29_sim_futebol_1798563321350_cqym",
-      "type": "conviction",
-      "at": 1798563322691,
-      "title": "⚽ Especialista Futebol — Previsões de Hoje (3 · por convicção & confiança)",
-      "body": "• Mais de 10.5 cantos (Tottenham Hotspur - Brighton and Hove Albion · Hoje 19:30) @2.46 · Stake 3.00€ · 🛡️ Moderada · Conf. 64%\n• Mais de 8.5 remates à baliza (Benfica - Sporting Lisbon · Hoje 20:45) @2.17 · Stake 3.00€ · 🛡️ Moderada · Conf. 63%\n• Mais de 8.5 remates à baliza (Hull City - Leeds United · Hoje 19:30) @2.17 · Stake 3.00€ · 🛡️ Moderada · Conf. 54%",
-      "badge": "🩺 Pré-jogo"
-    },
-    {
-      "id": "conv_sim_conservador_1798563321350_lys7",
-      "type": "conviction",
-      "at": 1798563322691,
-      "title": "🛡️ O Conservador: Vencedor Indiana Pacers",
-      "body": "Indiana Pacers - Los Angeles Clippers · 🕒 Amanhã 00:10 @1.33 · Stake 4.50€ · 🔥 Alta · Conf. 79%",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "batch_valor_2026-12-29_sim_valor_1798563321350_yks7",
-      "type": "conviction",
-      "at": 1798563322691,
-      "title": "💎 Caçador de Valor — Previsões de Hoje (5 · por convicção & confiança)",
-      "body": "• Vencedor Dubai Basketball (Real Madrid - Dubai Basketball · Hoje 20:00) @3.34 · Stake 4.50€ · 🛡️ Moderada · Conf. 65%\n• Mais de 4.5 cartões (Casa Pia - Famalicão · Hoje 18:45) @2.42 · Stake 4.50€ · 🛡️ Moderada · Conf. 59%\n• Menos de 3.5 cartões (Everton - Manchester City · Hoje 20:15) @2.28 · Stake 4.50€ · 🛡️ Moderada · Conf. 54%\n• Menos de 2.5 golos (Norwich City - Charlton Athletic · Hoje 19:45) @2.48 · Stake 4.50€ · 🛡️ Moderada · Conf. 50%\n• Watford ou Empate (1X) (Watford - Wolverhampton Wanderers · Hoje 19:45) @2.54 · Stake 4.50€ · 🛡️ Moderada · Conf. 50%",
-      "badge": "🩺 Pré-jogo"
-    },
-    {
-      "id": "inj_4e44986e2a5932d1265491ca01915564_home_jalen_johnson",
-      "type": "injury",
-      "at": 1798563322691,
-      "title": "🚑 Baixa crítica: Atlanta Hawks",
-      "body": "Jalen Johnson (19.7 pts (17%) · 33 min · 0/5 tit.) — Out para Atlanta Hawks - Chicago Bulls",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_4e44986e2a5932d1265491ca01915564_away_jalen_smith",
-      "type": "injury",
-      "at": 1798563322691,
-      "title": "🚑 Baixa crítica: Chicago Bulls",
-      "body": "Jalen Smith (12.8 pts (11%) · 26 min · 1/5 tit.) — Out para Atlanta Hawks - Chicago Bulls",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_e8c2d04da871e5407475648c46072552_home_moussa_diabate",
-      "type": "injury",
-      "at": 1798563322691,
-      "title": "🚑 Baixa crítica: Charlotte Hornets",
-      "body": "Moussa Diabate (9.8 pts (9%) · 30 min · 2/5 tit.) — Out para Charlotte Hornets - Orlando Magic",
-      "badge": "🚑 Baixa crítica"
     }
   ]
 }

@@ -10,14 +10,14 @@
     "greens": 14,
     "reds": 11,
     "voids": 0,
-    "pending": 0,
+    "pending": 6,
     "staked": 198.34,
     "pnl": 13.8,
     "roi": 0.0696,
     "winRate": 0.56,
-    "clvAvg": 0.0032,
-    "clvCount": 23,
-    "clvBeatRate": 0.1739
+    "clvAvg": 0.0027,
+    "clvCount": 28,
+    "clvBeatRate": 0.1429
   },
   "strategy": {
     "minProb": 0.38,
@@ -59,45 +59,45 @@
       "w": 6,
       "pnl": 17.82
     },
-    "totalUpdates": 25,
-    "lastLearnedAt": 1798631629875
+    "totalUpdates": 26,
+    "lastLearnedAt": 1798649145926
   },
   "brain": {
     "pillarWeights": {
-      "form": 0.9,
-      "off": 1.008,
-      "def": 1.051,
-      "home": 0.982,
-      "inj": 1.156,
-      "h2hRest": 1.126
+      "form": 0.908,
+      "off": 1.035,
+      "def": 1.047,
+      "home": 1.004,
+      "inj": 1.121,
+      "h2hRest": 1.122
     },
     "leagueWeights": {
       "Basketball Euroleague": 0.996,
-      "NBA": 0.957,
+      "NBA": 0.94,
       "Championship": 1.029,
       "Belgium First Div": 0.91,
       "EPL": 0.998,
-      "Primeira Liga - Portugal": 0.955
+      "Primeira Liga - Portugal": 0.92
     },
     "marketWeights": {
-      "B|h2h": 0.946,
-      "B|totals": 1.012,
-      "F|h2h": 0.917,
-      "F|dnb": 0.942,
-      "F|dc": 1.083,
-      "F|totals": 1.041,
+      "B|h2h": 0.94,
+      "B|totals": 1.001,
+      "F|h2h": 0.907,
+      "F|dnb": 0.936,
+      "F|dc": 1.073,
+      "F|totals": 1.032,
       "B|spreads": 0.999,
       "F|btts": 0.937,
       "F|team_totals": 1.022,
       "F|cards": 0.994
     },
-    "brierModel": 99.424988,
-    "brierMarket": 99.740162,
-    "logLossModel": 280.276723,
-    "logLossMarket": 281.197829,
-    "evalCount": 423,
+    "brierModel": 100.476691,
+    "brierMarket": 100.514346,
+    "logLossModel": 283.644208,
+    "logLossMarket": 283.933159,
+    "evalCount": 430,
     "ownEvalCount": 25,
-    "shadowEvalCount": 398,
+    "shadowEvalCount": 405,
     "episodicMemory": [
       {
         "date": "2026-12-30",
@@ -613,7 +613,14 @@
       "sh:c8bd3a929fd86a39fe412323fdc811af:totals:under:231.5",
       "sh:c8bd3a929fd86a39fe412323fdc811af:h2h:home:",
       "sh:aac71b496263ce2637259cbac589d7bd:totals:under:221.5",
-      "sh:aac71b496263ce2637259cbac589d7bd:h2h:away:"
+      "sh:aac71b496263ce2637259cbac589d7bd:h2h:away:",
+      "sh:0282962cfa784857a9b7ca32edb5a172:totals:under:224.5",
+      "sh:0282962cfa784857a9b7ca32edb5a172:h2h:away:",
+      "sh:f5387f42bf1e682bd490c4fd05c42f4b:dnb:away:",
+      "sh:f5387f42bf1e682bd490c4fd05c42f4b:dc:dcx2:",
+      "sh:f5387f42bf1e682bd490c4fd05c42f4b:totals:under:2.5",
+      "sh:f5387f42bf1e682bd490c4fd05c42f4b:h2h:draw:",
+      "sh:f5387f42bf1e682bd490c4fd05c42f4b:h2h:away:"
     ]
   },
   "bankHistory": [
@@ -669,7 +676,7 @@
   "journal": [
     {
       "date": "2026-12-30",
-      "at": 1798631629875,
+      "at": 1798649164971,
       "settled": 5,
       "greens": 4,
       "reds": 1,
@@ -678,20 +685,20 @@
       "bank": 113.8,
       "lessons": [
         "Calibração: 14G vs 13.8 esperados em 25 apostas (equilibrado).",
-        "Brier IA 0.235 vs Mercado 0.236 (25 próprias + 398 observadas).",
-        "CLV médio: +0.3% em 23 apostas (17% acima do fecho).",
+        "Brier IA 0.234 vs Mercado 0.234 (25 próprias + 405 observadas).",
+        "CLV médio: +0.3% em 28 apostas (14% acima do fecho).",
         "Gestão de banca 📈 Expansão (113.80€): stakes 6.50€–13.50€ · até 6 apostas/dia.",
         "5 resolvidas agora: 4G / 1R (+27.38€)."
       ],
       "changes": [
+        "🧠 Gradiente IA: +0 aposta(s) própria(s) e +7 observada(s) (shadow)",
         "🧠 Gradiente IA: +0 aposta(s) própria(s) e +6 observada(s) (shadow)",
         "🧠 Gradiente IA: +0 aposta(s) própria(s) e +5 observada(s) (shadow)",
         "Futebol · Dupla Hipótese · underdogs >2.15: peso 1.00 → 1.04 ↑ (GREEN)",
         "Futebol · Totais · underdogs >2.15: peso 1.00 → 1.04 ↑ (GREEN)",
         "Basquetebol · Vencedor · underdogs >2.15: peso 0.99 → 1.03 ↑ (GREEN)",
         "Futebol · Cartões · underdogs >2.15: peso 0.95 → 0.99 ↑ (GREEN)",
-        "Futebol · Dupla Hipótese · underdogs >2.15: peso 1.04 → 0.99 ↓ (RED)",
-        "🧠 Gradiente IA: +5 aposta(s) própria(s) e +102 observada(s) (shadow)"
+        "Futebol · Dupla Hipótese · underdogs >2.15: peso 1.04 → 0.99 ↓ (RED)"
       ]
     },
     {
