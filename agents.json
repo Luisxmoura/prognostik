@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798602864340,
+  "updatedAt": 1798631629875,
   "agents": [
     {
       "id": "conservador",
@@ -24,10 +24,10 @@
       },
       "strategy": {
         "minProb": 0.72,
-        "minEdge": 0.053,
+        "minEdge": 0.056,
         "minOdd": 1.22,
         "maxOdd": 1.75,
-        "stakePct": 0.068,
+        "stakePct": 0.0578,
         "picksPerDay": 3,
         "sports": [
           "B",
@@ -54,20 +54,20 @@
           "w": 3,
           "pnl": 1.59
         },
-        "totalUpdates": 24,
-        "lastLearnedAt": 1798602864340
+        "totalUpdates": 25,
+        "lastLearnedAt": 1798631629875
       },
       "brain": {
         "pillarWeights": {
-          "form": 1.083,
-          "off": 0.843,
+          "form": 1.085,
+          "off": 0.841,
           "def": 1.219,
-          "home": 1.099,
-          "inj": 1.013,
+          "home": 1.12,
+          "inj": 1.01,
           "h2hRest": 1.201
         },
         "leagueWeights": {
-          "NBA": 1.068,
+          "NBA": 1.066,
           "Basketball Euroleague": 1.033,
           "Championship": 0.845,
           "Belgium First Div": 0.951,
@@ -75,7 +75,7 @@
           "Primeira Liga - Portugal": 1.067
         },
         "marketWeights": {
-          "B|h2h": 1.1,
+          "B|h2h": 1.098,
           "F|dc": 0.915,
           "F|h2h": 0.845,
           "F|dnb": 1.013,
@@ -84,13 +84,13 @@
           "F|team_totals": 0.99,
           "F|btts": 1.036
         },
-        "brierModel": 59.121195,
-        "brierMarket": 58.484463,
-        "logLossModel": 168.172212,
-        "logLossMarket": 165.729468,
-        "evalCount": 255,
+        "brierModel": 59.584539,
+        "brierMarket": 58.928912,
+        "logLossModel": 169.629049,
+        "logLossMarket": 167.127127,
+        "evalCount": 258,
         "ownEvalCount": 16,
-        "shadowEvalCount": 239,
+        "shadowEvalCount": 242,
         "episodicMemory": [
           {
             "date": "2026-12-30",
@@ -438,7 +438,10 @@
           "sh:b300497fe14bab13c503f9fd2dab7dc0:h2h:away:",
           "sh:8ff0ddaa3bc2eb1acfb6044f4c568595:h2h:home:",
           "sh:0e023bf1f7ff2a61820cef4bd15c82ba:h2h:home:",
-          "sh:0fbfb5212bfa372cab98c23f8177d015:h2h:away:"
+          "sh:0fbfb5212bfa372cab98c23f8177d015:h2h:away:",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:h2h:away:",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:h2h:away:",
+          "sh:aac71b496263ce2637259cbac589d7bd:h2h:home:"
         ]
       },
       "bankHistory": [
@@ -494,7 +497,7 @@
       "journal": [
         {
           "date": "2026-12-30",
-          "at": 1798602864340,
+          "at": 1798631629875,
           "settled": 1,
           "greens": 1,
           "reds": 0,
@@ -503,21 +506,21 @@
           "bank": 68.38,
           "lessons": [
             "Calibração: 10G vs 12.8 esperados em 16 apostas — filtro reforçado.",
-            "Brier IA 0.232 vs Mercado 0.229 (16 próprias + 239 observadas).",
+            "Brier IA 0.231 vs Mercado 0.228 (16 próprias + 242 observadas).",
             "CLV médio: -0.4% em 17 apostas (29% acima do fecho).",
             "Drawdown de 32.7%: stake reduzida para proteger banca.",
             "Gestão de banca 🛡️ Defensivo (68.38€): stakes 2.00€–5.00€ · até 2 apostas/dia.",
             "1 resolvidas agora: 1G / 0R (+1.47€)."
           ],
           "changes": [
+            "🧠 Gradiente IA: +0 aposta(s) própria(s) e +3 observada(s) (shadow)",
+            "EV mín. +5.3% → +5.6% · Prob. mín. +72.0% → +72.0%",
+            "Stake base 6.8% → 5.8% (🛡️ Defensivo)",
             "🧠 Gradiente IA: +0 aposta(s) própria(s) e +2 observada(s) (shadow)",
             "EV mín. +5.0% → +5.3% · Prob. mín. +72.0% → +72.0%",
             "Stake base 8.0% → 6.8% (🛡️ Defensivo)",
             "EV mín. +4.7% → +5.0% · Prob. mín. +72.0% → +72.0%",
-            "Stake base 3.5% → 3.0% (🛡️ Defensivo)",
-            "🧠 Gradiente IA: +1 aposta(s) própria(s) e +65 observada(s) (shadow)",
-            "EV mín. +4.4% → +4.7% · Prob. mín. +72.0% → +72.0%",
-            "Stake base 4.2% → 3.5% (🛡️ Defensivo)"
+            "Stake base 3.5% → 3.0% (🛡️ Defensivo)"
           ]
         },
         {
@@ -765,21 +768,21 @@
           "w": 6,
           "pnl": 17.82
         },
-        "totalUpdates": 24,
-        "lastLearnedAt": 1798602864340
+        "totalUpdates": 25,
+        "lastLearnedAt": 1798631629875
       },
       "brain": {
         "pillarWeights": {
-          "form": 0.901,
-          "off": 1.007,
-          "def": 1.053,
-          "home": 0.967,
-          "inj": 1.154,
+          "form": 0.9,
+          "off": 1.008,
+          "def": 1.051,
+          "home": 0.982,
+          "inj": 1.156,
           "h2hRest": 1.126
         },
         "leagueWeights": {
           "Basketball Euroleague": 0.996,
-          "NBA": 0.968,
+          "NBA": 0.957,
           "Championship": 1.029,
           "Belgium First Div": 0.91,
           "EPL": 0.998,
@@ -787,7 +790,7 @@
         },
         "marketWeights": {
           "B|h2h": 0.946,
-          "B|totals": 1.025,
+          "B|totals": 1.012,
           "F|h2h": 0.917,
           "F|dnb": 0.942,
           "F|dc": 1.083,
@@ -797,13 +800,13 @@
           "F|team_totals": 1.022,
           "F|cards": 0.994
         },
-        "brierModel": 98.18739,
-        "brierMarket": 98.544177,
-        "logLossModel": 276.687451,
-        "logLossMarket": 277.717656,
-        "evalCount": 417,
+        "brierModel": 99.424988,
+        "brierMarket": 99.740162,
+        "logLossModel": 280.276723,
+        "logLossMarket": 281.197829,
+        "evalCount": 423,
         "ownEvalCount": 25,
-        "shadowEvalCount": 392,
+        "shadowEvalCount": 398,
         "episodicMemory": [
           {
             "date": "2026-12-30",
@@ -1313,7 +1316,13 @@
           "sh:0e023bf1f7ff2a61820cef4bd15c82ba:h2h:away:",
           "sh:0fbfb5212bfa372cab98c23f8177d015:totals:under:218.5",
           "sh:0fbfb5212bfa372cab98c23f8177d015:h2h:home:",
-          "sh:b219621a6cfcc507d0aaf8290c2600e0:totals:under:230"
+          "sh:b219621a6cfcc507d0aaf8290c2600e0:totals:under:230",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:totals:under:226.5",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:h2h:home:",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:totals:under:231.5",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:h2h:home:",
+          "sh:aac71b496263ce2637259cbac589d7bd:totals:under:221.5",
+          "sh:aac71b496263ce2637259cbac589d7bd:h2h:away:"
         ]
       },
       "bankHistory": [
@@ -1369,7 +1378,7 @@
       "journal": [
         {
           "date": "2026-12-30",
-          "at": 1798602864340,
+          "at": 1798631629875,
           "settled": 5,
           "greens": 4,
           "reds": 1,
@@ -1378,12 +1387,13 @@
           "bank": 113.8,
           "lessons": [
             "Calibração: 14G vs 13.8 esperados em 25 apostas (equilibrado).",
-            "Brier IA 0.235 vs Mercado 0.236 (25 próprias + 392 observadas).",
+            "Brier IA 0.235 vs Mercado 0.236 (25 próprias + 398 observadas).",
             "CLV médio: +0.3% em 23 apostas (17% acima do fecho).",
             "Gestão de banca 📈 Expansão (113.80€): stakes 6.50€–13.50€ · até 6 apostas/dia.",
             "5 resolvidas agora: 4G / 1R (+27.38€)."
           ],
           "changes": [
+            "🧠 Gradiente IA: +0 aposta(s) própria(s) e +6 observada(s) (shadow)",
             "🧠 Gradiente IA: +0 aposta(s) própria(s) e +5 observada(s) (shadow)",
             "Futebol · Dupla Hipótese · underdogs >2.15: peso 1.00 → 1.04 ↑ (GREEN)",
             "Futebol · Totais · underdogs >2.15: peso 1.00 → 1.04 ↑ (GREEN)",
@@ -1600,11 +1610,11 @@
         "clvBeatRate": 0.4706
       },
       "strategy": {
-        "minProb": 0.59,
-        "minEdge": 0.043,
+        "minProb": 0.6,
+        "minEdge": 0.046,
         "minOdd": 1.4,
         "maxOdd": 3.2,
-        "stakePct": 0.043,
+        "stakePct": 0.0365,
         "picksPerDay": 4,
         "sports": [
           "F"
@@ -2319,7 +2329,7 @@
       "journal": [
         {
           "date": "2026-12-30",
-          "at": 1798602864340,
+          "at": 1798631629875,
           "settled": 5,
           "greens": 2,
           "reds": 3,
@@ -2335,14 +2345,14 @@
             "5 resolvidas agora: 2G / 3R (+0.80€)."
           ],
           "changes": [
+            "EV mín. +4.3% → +4.6% · Prob. mín. +59.0% → +60.0%",
+            "Stake base 4.3% → 3.6% (🛡️ Defensivo)",
             "EV mín. +4.0% → +4.3% · Prob. mín. +58.0% → +59.0%",
             "Stake base 5.1% → 4.3% (🛡️ Defensivo)",
             "EV mín. +3.7% → +4.0% · Prob. mín. +57.0% → +58.0%",
             "Stake base 5.9% → 5.1% (🛡️ Defensivo)",
             "Futebol · Remates Baliza · underdogs >2.15: peso 1.00 → 0.95 ↓ (RED)",
-            "Futebol · Cantos · underdogs >2.15: peso 1.00 → 0.95 ↓ (RED)",
-            "Futebol · Empate Anula · underdogs >2.15: peso 0.95 → 0.90 ↓ (RED)",
-            "🧠 Gradiente IA: +5 aposta(s) própria(s) e +156 observada(s) (shadow)"
+            "Futebol · Cantos · underdogs >2.15: peso 1.00 → 0.95 ↓ (RED)"
           ]
         },
         {
@@ -2565,34 +2575,34 @@
           "w": 1,
           "pnl": 3.08
         },
-        "totalUpdates": 20,
-        "lastLearnedAt": 1798602864340
+        "totalUpdates": 21,
+        "lastLearnedAt": 1798631629875
       },
       "brain": {
         "pillarWeights": {
-          "form": 0.908,
-          "off": 1.241,
-          "def": 1.213,
-          "home": 1.153,
-          "inj": 1.08,
+          "form": 0.89,
+          "off": 1.227,
+          "def": 1.211,
+          "home": 1.228,
+          "inj": 1.076,
           "h2hRest": 1.504
         },
         "leagueWeights": {
           "Basketball Euroleague": 0.97,
-          "NBA": 0.983
+          "NBA": 0.985
         },
         "marketWeights": {
           "B|h2h": 0.978,
-          "B|totals": 0.979,
+          "B|totals": 0.981,
           "B|spreads": 1.002
         },
-        "brierModel": 86.38331,
-        "brierMarket": 86.201362,
-        "logLossModel": 242.488698,
-        "logLossMarket": 242.368559,
-        "evalCount": 361,
+        "brierModel": 90.368676,
+        "brierMarket": 90.087974,
+        "logLossModel": 253.842149,
+        "logLossMarket": 253.477077,
+        "evalCount": 379,
         "ownEvalCount": 11,
-        "shadowEvalCount": 350,
+        "shadowEvalCount": 368,
         "episodicMemory": [
           {
             "date": "2026-12-28",
@@ -3037,7 +3047,25 @@
           "sh:b219621a6cfcc507d0aaf8290c2600e0:totals:under:230",
           "sh:b219621a6cfcc507d0aaf8290c2600e0:totals:over:230",
           "sh:b219621a6cfcc507d0aaf8290c2600e0:h2h:away:",
-          "sh:b219621a6cfcc507d0aaf8290c2600e0:h2h:home:"
+          "sh:b219621a6cfcc507d0aaf8290c2600e0:h2h:home:",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:spreads:home:3",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:spreads:away:-3",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:totals:under:226.5",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:totals:over:226.5",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:h2h:home:",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:h2h:away:",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:spreads:home:9.5",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:spreads:away:-9.5",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:totals:under:231.5",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:totals:over:231.5",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:h2h:home:",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:h2h:away:",
+          "sh:aac71b496263ce2637259cbac589d7bd:spreads:home:-8.5",
+          "sh:aac71b496263ce2637259cbac589d7bd:spreads:away:8.5",
+          "sh:aac71b496263ce2637259cbac589d7bd:totals:under:221.5",
+          "sh:aac71b496263ce2637259cbac589d7bd:totals:over:221.5",
+          "sh:aac71b496263ce2637259cbac589d7bd:h2h:home:",
+          "sh:aac71b496263ce2637259cbac589d7bd:h2h:away:"
         ]
       },
       "bankHistory": [
@@ -3093,7 +3121,7 @@
       "journal": [
         {
           "date": "2026-12-30",
-          "at": 1798602864340,
+          "at": 1798631629875,
           "settled": 0,
           "greens": 0,
           "reds": 0,
@@ -3102,7 +3130,7 @@
           "bank": 95.37,
           "lessons": [
             "Calibração: 6G vs 6.9 esperados em 11 apostas — filtro reforçado.",
-            "Brier IA 0.239 vs Mercado 0.239 (11 próprias + 350 observadas).",
+            "Brier IA 0.238 vs Mercado 0.238 (11 próprias + 368 observadas).",
             "CLV médio: -0.3% em 11 apostas (0% acima do fecho)."
           ],
           "changes": [
@@ -3305,7 +3333,7 @@
         "minEdge": 0.06,
         "minOdd": 1.22,
         "maxOdd": 2.15,
-        "stakePct": 0.0467,
+        "stakePct": 0.0397,
         "picksPerDay": 2,
         "sports": [
           "B",
@@ -3334,20 +3362,20 @@
           "w": 0,
           "pnl": -1
         },
-        "totalUpdates": 25,
-        "lastLearnedAt": 1798602864340
+        "totalUpdates": 26,
+        "lastLearnedAt": 1798631629875
       },
       "brain": {
         "pillarWeights": {
-          "form": 1.145,
-          "off": 1,
+          "form": 1.141,
+          "off": 0.985,
           "def": 1.178,
-          "home": 1.229,
-          "inj": 0.992,
+          "home": 1.307,
+          "inj": 0.972,
           "h2hRest": 1.21
         },
         "leagueWeights": {
-          "NBA": 0.996,
+          "NBA": 1.007,
           "Basketball Euroleague": 1.003,
           "Belgium First Div": 1.035,
           "Championship": 1.002,
@@ -3355,7 +3383,7 @@
           "Primeira Liga - Portugal": 1.04
         },
         "marketWeights": {
-          "B|totals": 1.01,
+          "B|totals": 1.021,
           "B|h2h": 0.99,
           "B|spreads": 1,
           "F|dc": 1.121,
@@ -3365,72 +3393,15 @@
           "F|team_totals": 1.003,
           "F|btts": 0.997
         },
-        "brierModel": 210.573883,
-        "brierMarket": 210.630692,
-        "logLossModel": 590.616476,
-        "logLossMarket": 591.281198,
-        "evalCount": 881,
+        "brierModel": 224.083091,
+        "brierMarket": 224.041146,
+        "logLossModel": 628.467584,
+        "logLossMarket": 628.887373,
+        "evalCount": 938,
         "ownEvalCount": 8,
-        "shadowEvalCount": 873,
+        "shadowEvalCount": 930,
         "episodicMemory": [],
         "trainedIds": [
-          "sh:69f628aec5d6e8c8d01f3ed078188c6e:totals:over:216.5",
-          "sh:69f628aec5d6e8c8d01f3ed078188c6e:h2h:away:",
-          "sh:69f628aec5d6e8c8d01f3ed078188c6e:h2h:home:",
-          "sh:eb98535bebbe883e46240dc1f45a5edb:totals:under:227.5",
-          "sh:eb98535bebbe883e46240dc1f45a5edb:totals:over:227.5",
-          "sh:eb98535bebbe883e46240dc1f45a5edb:h2h:home:",
-          "sh:eb98535bebbe883e46240dc1f45a5edb:h2h:away:",
-          "sh:338167cb668384462a7a143b13009b8f:totals:under:206.5",
-          "sh:338167cb668384462a7a143b13009b8f:totals:over:206.5",
-          "sh:338167cb668384462a7a143b13009b8f:h2h:home:",
-          "sh:338167cb668384462a7a143b13009b8f:h2h:away:",
-          "sh:27f9cdb61e3a6efa81053e42f017fbf4:totals:under:219.5",
-          "sh:27f9cdb61e3a6efa81053e42f017fbf4:totals:over:219.5",
-          "sh:27f9cdb61e3a6efa81053e42f017fbf4:h2h:away:",
-          "sh:27f9cdb61e3a6efa81053e42f017fbf4:h2h:home:",
-          "tk:tk_1798032803479",
-          "sh:869555c0d043b4f1e82dd6bba2a02ee4:totals:under:229.5",
-          "sh:869555c0d043b4f1e82dd6bba2a02ee4:totals:over:229.5",
-          "sh:869555c0d043b4f1e82dd6bba2a02ee4:totals:under:227.5",
-          "sh:869555c0d043b4f1e82dd6bba2a02ee4:totals:over:227.5",
-          "sh:869555c0d043b4f1e82dd6bba2a02ee4:totals:under:226.5",
-          "sh:869555c0d043b4f1e82dd6bba2a02ee4:totals:over:226.5",
-          "sh:869555c0d043b4f1e82dd6bba2a02ee4:h2h:home:",
-          "sh:869555c0d043b4f1e82dd6bba2a02ee4:h2h:away:",
-          "sh:a6555e8b7252dfb32f1817fc8c59ad83:totals:under:212.5",
-          "sh:a6555e8b7252dfb32f1817fc8c59ad83:totals:over:212.5",
-          "sh:a6555e8b7252dfb32f1817fc8c59ad83:spreads:away:-4.5",
-          "sh:a6555e8b7252dfb32f1817fc8c59ad83:spreads:home:4.5",
-          "sh:a6555e8b7252dfb32f1817fc8c59ad83:totals:under:214.5",
-          "sh:a6555e8b7252dfb32f1817fc8c59ad83:totals:over:214.5",
-          "sh:a6555e8b7252dfb32f1817fc8c59ad83:h2h:away:",
-          "sh:a6555e8b7252dfb32f1817fc8c59ad83:h2h:home:",
-          "sh:d60e7fc0690e4dff121a086395e24de4:totals:under:226.5",
-          "sh:d60e7fc0690e4dff121a086395e24de4:totals:over:226.5",
-          "sh:d60e7fc0690e4dff121a086395e24de4:spreads:away:6.5",
-          "sh:d60e7fc0690e4dff121a086395e24de4:spreads:home:-6.5",
-          "sh:d60e7fc0690e4dff121a086395e24de4:totals:under:227.5",
-          "sh:d60e7fc0690e4dff121a086395e24de4:totals:over:227.5",
-          "sh:d60e7fc0690e4dff121a086395e24de4:totals:under:228.5",
-          "sh:d60e7fc0690e4dff121a086395e24de4:totals:over:228.5",
-          "sh:d60e7fc0690e4dff121a086395e24de4:h2h:away:",
-          "sh:d60e7fc0690e4dff121a086395e24de4:h2h:home:",
-          "tk:tk_combinadas_1798128222555_2",
-          "sh:dfd908bad3a3bfcae9e08bf128273b18:spreads:away:1.5",
-          "sh:dfd908bad3a3bfcae9e08bf128273b18:spreads:home:-1.5",
-          "sh:dfd908bad3a3bfcae9e08bf128273b18:totals:under:219.5",
-          "sh:dfd908bad3a3bfcae9e08bf128273b18:totals:over:219.5",
-          "sh:dfd908bad3a3bfcae9e08bf128273b18:spreads:away:3.5",
-          "sh:dfd908bad3a3bfcae9e08bf128273b18:spreads:home:-3.5",
-          "sh:dfd908bad3a3bfcae9e08bf128273b18:totals:under:223.5",
-          "sh:dfd908bad3a3bfcae9e08bf128273b18:totals:over:223.5",
-          "sh:dfd908bad3a3bfcae9e08bf128273b18:h2h:away:",
-          "sh:dfd908bad3a3bfcae9e08bf128273b18:h2h:home:",
-          "sh:2b7218aa25cf98318a40e6f2469a5c5d:spreads:away:4.5",
-          "sh:2b7218aa25cf98318a40e6f2469a5c5d:spreads:home:-4.5",
-          "sh:2b7218aa25cf98318a40e6f2469a5c5d:totals:under:223.5",
-          "sh:2b7218aa25cf98318a40e6f2469a5c5d:totals:over:223.5",
           "sh:2b7218aa25cf98318a40e6f2469a5c5d:spreads:away:5.5",
           "sh:2b7218aa25cf98318a40e6f2469a5c5d:spreads:home:-5.5",
           "sh:2b7218aa25cf98318a40e6f2469a5c5d:totals:under:225.5",
@@ -4173,7 +4144,64 @@
           "sh:e60a9e243e59673a6ae00d21b177e423:h2h:away:",
           "sh:e60a9e243e59673a6ae00d21b177e423:h2h:home:",
           "sh:1331ce0cfba4f97459eee111124cdf66:totals:under:232.5",
-          "sh:1331ce0cfba4f97459eee111124cdf66:totals:over:232.5"
+          "sh:1331ce0cfba4f97459eee111124cdf66:totals:over:232.5",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:spreads:home:3",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:spreads:away:-3",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:totals:under:226.5",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:totals:over:226.5",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:h2h:home:",
+          "sh:d71e6cdb6fb61191229763c7fbf314cb:h2h:away:",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:spreads:home:9.5",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:spreads:away:-9.5",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:totals:under:231.5",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:totals:over:231.5",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:h2h:home:",
+          "sh:c8bd3a929fd86a39fe412323fdc811af:h2h:away:",
+          "sh:aac71b496263ce2637259cbac589d7bd:spreads:home:-8.5",
+          "sh:aac71b496263ce2637259cbac589d7bd:spreads:away:8.5",
+          "sh:aac71b496263ce2637259cbac589d7bd:totals:under:221.5",
+          "sh:aac71b496263ce2637259cbac589d7bd:totals:over:221.5",
+          "sh:aac71b496263ce2637259cbac589d7bd:h2h:home:",
+          "sh:aac71b496263ce2637259cbac589d7bd:h2h:away:",
+          "sh:1331ce0cfba4f97459eee111124cdf66:h2h:home:",
+          "sh:1331ce0cfba4f97459eee111124cdf66:h2h:away:",
+          "sh:7ad4333a30fe80a84de777d5dd36bf15:totals:under:227.5",
+          "sh:7ad4333a30fe80a84de777d5dd36bf15:totals:over:227.5",
+          "sh:7ad4333a30fe80a84de777d5dd36bf15:h2h:home:",
+          "sh:7ad4333a30fe80a84de777d5dd36bf15:h2h:away:",
+          "sh:e98182283bdfd957bebeb75f998a8bd0:totals:under:224.5",
+          "sh:e98182283bdfd957bebeb75f998a8bd0:totals:over:224.5",
+          "sh:e98182283bdfd957bebeb75f998a8bd0:h2h:home:",
+          "sh:e98182283bdfd957bebeb75f998a8bd0:h2h:away:",
+          "sh:2e586aeb4e336bdecc29a43d15e1d1e4:totals:under:227.5",
+          "sh:2e586aeb4e336bdecc29a43d15e1d1e4:totals:over:227.5",
+          "sh:2e586aeb4e336bdecc29a43d15e1d1e4:h2h:away:",
+          "sh:2e586aeb4e336bdecc29a43d15e1d1e4:h2h:home:",
+          "sh:a215e7359254ae74596ad8c6867202ab:totals:under:228.5",
+          "sh:a215e7359254ae74596ad8c6867202ab:totals:over:228.5",
+          "sh:a215e7359254ae74596ad8c6867202ab:h2h:away:",
+          "sh:a215e7359254ae74596ad8c6867202ab:h2h:home:",
+          "sh:f566c9b3cf70295263ff224411c34bfb:totals:under:217.5",
+          "sh:f566c9b3cf70295263ff224411c34bfb:totals:over:217.5",
+          "sh:f566c9b3cf70295263ff224411c34bfb:h2h:away:",
+          "sh:f566c9b3cf70295263ff224411c34bfb:h2h:home:",
+          "sh:f1da6293477b9faa2c3a31ffa5fbf3f4:totals:under:224.5",
+          "sh:f1da6293477b9faa2c3a31ffa5fbf3f4:totals:over:224.5",
+          "sh:f1da6293477b9faa2c3a31ffa5fbf3f4:h2h:away:",
+          "sh:f1da6293477b9faa2c3a31ffa5fbf3f4:h2h:home:",
+          "sh:f280078e36ae003a2ac61fc8b38f3855:totals:under:223.5",
+          "sh:f280078e36ae003a2ac61fc8b38f3855:totals:over:223.5",
+          "sh:f280078e36ae003a2ac61fc8b38f3855:h2h:home:",
+          "sh:f280078e36ae003a2ac61fc8b38f3855:h2h:away:",
+          "sh:affeb76a197c29ca2f630ff87615cc1b:totals:under:237.5",
+          "sh:affeb76a197c29ca2f630ff87615cc1b:totals:over:237.5",
+          "sh:affeb76a197c29ca2f630ff87615cc1b:h2h:home:",
+          "sh:affeb76a197c29ca2f630ff87615cc1b:h2h:away:",
+          "sh:b1e9a52f3e419403923222a22a6927ad:totals:under:215.5",
+          "sh:b1e9a52f3e419403923222a22a6927ad:totals:over:215.5",
+          "sh:b1e9a52f3e419403923222a22a6927ad:h2h:away:",
+          "sh:b1e9a52f3e419403923222a22a6927ad:h2h:home:",
+          "sh:69f628aec5d6e8c8d01f3ed078188c6e:totals:under:216.5"
         ]
       },
       "bankHistory": [
@@ -4229,7 +4257,7 @@
       "journal": [
         {
           "date": "2026-12-30",
-          "at": 1798602864340,
+          "at": 1798631629875,
           "settled": 1,
           "greens": 0,
           "reds": 1,
@@ -4238,20 +4266,21 @@
           "bank": 70.96,
           "lessons": [
             "Calibração: 1G vs 4.3 esperados em 8 apostas — filtro reforçado.",
-            "Brier IA 0.239 vs Mercado 0.239 (8 próprias + 873 observadas).",
+            "Brier IA 0.239 vs Mercado 0.239 (8 próprias + 930 observadas).",
             "CLV médio: -1.1% em 18 apostas (11% acima do fecho).",
             "Drawdown de 29.0%: stake reduzida para proteger banca.",
             "Gestão de banca 🛡️ Defensivo (70.96€): stakes 2.00€–4.00€ · até 1 apostas/dia.",
             "1 resolvidas agora: 0G / 1R (-3.00€)."
           ],
           "changes": [
-            "🧠 Gradiente IA: +0 aposta(s) própria(s) e +39 observada(s) (shadow)",
+            "🧠 Gradiente IA: +0 aposta(s) própria(s) e +57 observada(s) (shadow)",
             "EV mín. +6.0% → +6.0% · Prob. mín. +72.0% → +72.0%",
+            "Stake base 4.7% → 4.0% (🛡️ Defensivo)",
+            "🧠 Gradiente IA: +0 aposta(s) própria(s) e +39 observada(s) (shadow)",
             "Stake base 5.5% → 4.7% (🛡️ Defensivo)",
             "🧠 Gradiente IA: +0 aposta(s) própria(s) e +21 observada(s) (shadow)",
             "Stake base 3.4% → 2.9% (🛡️ Defensivo)",
-            "🧠 Gradiente IA: +1 aposta(s) própria(s) e +188 observada(s) (shadow)",
-            "Stake base 4.0% → 3.4% (🛡️ Defensivo)"
+            "🧠 Gradiente IA: +1 aposta(s) própria(s) e +188 observada(s) (shadow)"
           ]
         },
         {
@@ -4426,208 +4455,6 @@
           ]
         }
       ]
-    }
-  ],
-  "lastRetrospective": {
-    "date": "2026-12-30",
-    "at": 1798602864380,
-    "greens": 7,
-    "reds": 5,
-    "voids": 0,
-    "staked": 41.5,
-    "pnl": 26.65,
-    "roi": 0.6422,
-    "totalBank": 430.99,
-    "bestAgent": {
-      "id": "valor",
-      "icon": "💎",
-      "name": "Caçador de Valor",
-      "pnl": 27.38,
-      "greens": 4,
-      "reds": 1
-    },
-    "gold": {
-      "ouroStatus": "PENDING",
-      "ouroLabel": "Vencedor Arsenal",
-      "dobStatus": "PENDING",
-      "dobOdd": 2.37,
-      "euroStatus": "PENDING",
-      "euroOdd": 256.58
-    },
-    "agents": [
-      {
-        "id": "conservador",
-        "icon": "🛡️",
-        "name": "O Conservador",
-        "greens": 1,
-        "reds": 0,
-        "voids": 0,
-        "pnl": 1.47,
-        "bankCurrent": 68.38,
-        "tierLabel": "🛡️ Defensivo",
-        "topLesson": "Calibração: 10G vs 12.8 esperados em 16 apostas — filtro reforçado.",
-        "topChange": "🧠 Gradiente IA: +0 aposta(s) própria(s) e +2 observada(s) (shadow)"
-      },
-      {
-        "id": "valor",
-        "icon": "💎",
-        "name": "Caçador de Valor",
-        "greens": 4,
-        "reds": 1,
-        "voids": 0,
-        "pnl": 27.38,
-        "bankCurrent": 113.8,
-        "tierLabel": "📈 Expansão",
-        "topLesson": "Calibração: 14G vs 13.8 esperados em 25 apostas (equilibrado).",
-        "topChange": "🧠 Gradiente IA: +0 aposta(s) própria(s) e +5 observada(s) (shadow)"
-      },
-      {
-        "id": "futebol",
-        "icon": "⚽",
-        "name": "Especialista Futebol",
-        "greens": 2,
-        "reds": 3,
-        "voids": 0,
-        "pnl": 0.8,
-        "bankCurrent": 82.48,
-        "tierLabel": "🛡️ Defensivo",
-        "topLesson": "Calibração: 8G vs 12.1 esperados em 21 apostas — filtro reforçado.",
-        "topChange": "EV mín. +4.0% → +4.3% · Prob. mín. +58.0% → +59.0%"
-      },
-      {
-        "id": "basket",
-        "icon": "🏀",
-        "name": "Especialista Basket",
-        "greens": 0,
-        "reds": 0,
-        "voids": 0,
-        "pnl": 0,
-        "bankCurrent": 95.37,
-        "tierLabel": "⚖️ Base",
-        "topLesson": "Calibração: 6G vs 6.9 esperados em 11 apostas — filtro reforçado.",
-        "topChange": "🧠 Gradiente IA: +0 aposta(s) própria(s) e +18 observada(s) (shadow)"
-      },
-      {
-        "id": "combinadas",
-        "icon": "🎯",
-        "name": "Estrategista Combinadas",
-        "greens": 0,
-        "reds": 1,
-        "voids": 0,
-        "pnl": -3,
-        "bankCurrent": 70.96,
-        "tierLabel": "🛡️ Defensivo",
-        "topLesson": "Calibração: 1G vs 4.3 esperados em 8 apostas — filtro reforçado.",
-        "topChange": "🧠 Gradiente IA: +0 aposta(s) própria(s) e +39 observada(s) (shadow)"
-      }
-    ],
-    "recheck": {
-      "totalChecked": 0,
-      "confirmedCount": 0,
-      "adjusted": [],
-      "cancelled": []
-    }
-  },
-  "retrospectives": [
-    {
-      "date": "2026-12-30",
-      "at": 1798602864380,
-      "greens": 7,
-      "reds": 5,
-      "voids": 0,
-      "staked": 41.5,
-      "pnl": 26.65,
-      "roi": 0.6422,
-      "totalBank": 430.99,
-      "bestAgent": {
-        "id": "valor",
-        "icon": "💎",
-        "name": "Caçador de Valor",
-        "pnl": 27.38,
-        "greens": 4,
-        "reds": 1
-      },
-      "gold": {
-        "ouroStatus": "PENDING",
-        "ouroLabel": "Vencedor Arsenal",
-        "dobStatus": "PENDING",
-        "dobOdd": 2.37,
-        "euroStatus": "PENDING",
-        "euroOdd": 256.58
-      },
-      "agents": [
-        {
-          "id": "conservador",
-          "icon": "🛡️",
-          "name": "O Conservador",
-          "greens": 1,
-          "reds": 0,
-          "voids": 0,
-          "pnl": 1.47,
-          "bankCurrent": 68.38,
-          "tierLabel": "🛡️ Defensivo",
-          "topLesson": "Calibração: 10G vs 12.8 esperados em 16 apostas — filtro reforçado.",
-          "topChange": "🧠 Gradiente IA: +0 aposta(s) própria(s) e +2 observada(s) (shadow)"
-        },
-        {
-          "id": "valor",
-          "icon": "💎",
-          "name": "Caçador de Valor",
-          "greens": 4,
-          "reds": 1,
-          "voids": 0,
-          "pnl": 27.38,
-          "bankCurrent": 113.8,
-          "tierLabel": "📈 Expansão",
-          "topLesson": "Calibração: 14G vs 13.8 esperados em 25 apostas (equilibrado).",
-          "topChange": "🧠 Gradiente IA: +0 aposta(s) própria(s) e +5 observada(s) (shadow)"
-        },
-        {
-          "id": "futebol",
-          "icon": "⚽",
-          "name": "Especialista Futebol",
-          "greens": 2,
-          "reds": 3,
-          "voids": 0,
-          "pnl": 0.8,
-          "bankCurrent": 82.48,
-          "tierLabel": "🛡️ Defensivo",
-          "topLesson": "Calibração: 8G vs 12.1 esperados em 21 apostas — filtro reforçado.",
-          "topChange": "EV mín. +4.0% → +4.3% · Prob. mín. +58.0% → +59.0%"
-        },
-        {
-          "id": "basket",
-          "icon": "🏀",
-          "name": "Especialista Basket",
-          "greens": 0,
-          "reds": 0,
-          "voids": 0,
-          "pnl": 0,
-          "bankCurrent": 95.37,
-          "tierLabel": "⚖️ Base",
-          "topLesson": "Calibração: 6G vs 6.9 esperados em 11 apostas — filtro reforçado.",
-          "topChange": "🧠 Gradiente IA: +0 aposta(s) própria(s) e +18 observada(s) (shadow)"
-        },
-        {
-          "id": "combinadas",
-          "icon": "🎯",
-          "name": "Estrategista Combinadas",
-          "greens": 0,
-          "reds": 1,
-          "voids": 0,
-          "pnl": -3,
-          "bankCurrent": 70.96,
-          "tierLabel": "🛡️ Defensivo",
-          "topLesson": "Calibração: 1G vs 4.3 esperados em 8 apostas — filtro reforçado.",
-          "topChange": "🧠 Gradiente IA: +0 aposta(s) própria(s) e +39 observada(s) (shadow)"
-        }
-      ],
-      "recheck": {
-        "totalChecked": 0,
-        "confirmedCount": 0,
-        "adjusted": [],
-        "cancelled": []
-      }
     }
   ]
 }
