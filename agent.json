@@ -59,29 +59,29 @@
       "w": 6,
       "pnl": 17.82
     },
-    "totalUpdates": 23,
-    "lastLearnedAt": 1798598549511
+    "totalUpdates": 24,
+    "lastLearnedAt": 1798602864340
   },
   "brain": {
     "pillarWeights": {
-      "form": 0.888,
+      "form": 0.901,
       "off": 1.007,
-      "def": 1.047,
-      "home": 0.953,
+      "def": 1.053,
+      "home": 0.967,
       "inj": 1.154,
       "h2hRest": 1.126
     },
     "leagueWeights": {
       "Basketball Euroleague": 0.996,
-      "NBA": 0.971,
+      "NBA": 0.968,
       "Championship": 1.029,
       "Belgium First Div": 0.91,
       "EPL": 0.998,
       "Primeira Liga - Portugal": 0.955
     },
     "marketWeights": {
-      "B|h2h": 0.958,
-      "B|totals": 1.018,
+      "B|h2h": 0.946,
+      "B|totals": 1.025,
       "F|h2h": 0.917,
       "F|dnb": 0.942,
       "F|dc": 1.083,
@@ -91,13 +91,13 @@
       "F|team_totals": 1.022,
       "F|cards": 0.994
     },
-    "brierModel": 97.235581,
-    "brierMarket": 97.606599,
-    "logLossModel": 273.867276,
-    "logLossMarket": 274.947568,
-    "evalCount": 412,
+    "brierModel": 98.18739,
+    "brierMarket": 98.544177,
+    "logLossModel": 276.687451,
+    "logLossMarket": 277.717656,
+    "evalCount": 417,
     "ownEvalCount": 25,
-    "shadowEvalCount": 387,
+    "shadowEvalCount": 392,
     "episodicMemory": [
       {
         "date": "2026-12-30",
@@ -602,7 +602,12 @@
       "sh:b300497fe14bab13c503f9fd2dab7dc0:totals:under:184.5",
       "sh:b300497fe14bab13c503f9fd2dab7dc0:h2h:home:",
       "sh:8ff0ddaa3bc2eb1acfb6044f4c568595:totals:under:175.5",
-      "sh:8ff0ddaa3bc2eb1acfb6044f4c568595:h2h:away:"
+      "sh:8ff0ddaa3bc2eb1acfb6044f4c568595:h2h:away:",
+      "sh:0e023bf1f7ff2a61820cef4bd15c82ba:totals:under:226.5",
+      "sh:0e023bf1f7ff2a61820cef4bd15c82ba:h2h:away:",
+      "sh:0fbfb5212bfa372cab98c23f8177d015:totals:under:218.5",
+      "sh:0fbfb5212bfa372cab98c23f8177d015:h2h:home:",
+      "sh:b219621a6cfcc507d0aaf8290c2600e0:totals:under:230"
     ]
   },
   "bankHistory": [
@@ -658,7 +663,7 @@
   "journal": [
     {
       "date": "2026-12-30",
-      "at": 1798598561860,
+      "at": 1798602864340,
       "settled": 5,
       "greens": 4,
       "reds": 1,
@@ -667,12 +672,13 @@
       "bank": 113.8,
       "lessons": [
         "Calibração: 14G vs 13.8 esperados em 25 apostas (equilibrado).",
-        "Brier IA 0.236 vs Mercado 0.237 (25 próprias + 387 observadas).",
+        "Brier IA 0.235 vs Mercado 0.236 (25 próprias + 392 observadas).",
         "CLV médio: +0.3% em 23 apostas (17% acima do fecho).",
         "Gestão de banca 📈 Expansão (113.80€): stakes 6.50€–13.50€ · até 6 apostas/dia.",
         "5 resolvidas agora: 4G / 1R (+27.38€)."
       ],
       "changes": [
+        "🧠 Gradiente IA: +0 aposta(s) própria(s) e +5 observada(s) (shadow)",
         "Futebol · Dupla Hipótese · underdogs >2.15: peso 1.00 → 1.04 ↑ (GREEN)",
         "Futebol · Totais · underdogs >2.15: peso 1.00 → 1.04 ↑ (GREEN)",
         "Basquetebol · Vencedor · underdogs >2.15: peso 0.99 → 1.03 ↑ (GREEN)",

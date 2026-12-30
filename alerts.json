@@ -1,6 +1,14 @@
 {
-  "updatedAt": 1798598561907,
+  "updatedAt": 1798602864413,
   "alerts": [
+    {
+      "id": "eod_retro_2026-12-30",
+      "type": "retrospective",
+      "at": 1798602864412,
+      "title": "🌙 Retrospetiva (2026-12-30): 7G/5R (+26.65€)",
+      "body": "Banca combinada 430.99€ · Revisão: 0✅ 0🔧 0🚫",
+      "badge": "🌙 Retrospetiva"
+    },
     {
       "id": "gold_new_gold_ouro_2026-12-30",
       "type": "gold",
@@ -192,14 +200,6 @@
       "title": "🚑 Baixa crítica: Charlotte Hornets",
       "body": "Moussa Diabate (9.8 pts (9%) · 30 min · 2/5 tit.) — Out para Charlotte Hornets - Orlando Magic",
       "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "set_sim_valor_1798486859241_xh6y_GREEN",
-      "type": "settled",
-      "at": 1798547680659,
-      "title": "🟢 GREEN (+4.70€) — 💎 Caçador de Valor",
-      "body": "Menos de 230.5 pontos (Denver Nuggets - Minnesota Timberwolves) · 🏁 101 - 113 · Banca 90.92€",
-      "badge": "🟢 GREEN"
     }
   ]
 }
