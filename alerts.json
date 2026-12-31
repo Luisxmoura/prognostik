@@ -1,6 +1,22 @@
 {
-  "updatedAt": 1798679021954,
+  "updatedAt": 1798689622093,
   "alerts": [
+    {
+      "id": "eod_retro_2026-12-31",
+      "type": "retrospective",
+      "at": 1798689622091,
+      "title": "🌙 Retrospetiva (2026-12-31): 6G/4R (+7.38€)",
+      "body": "Banca combinada 439.53€ · Revisão: 0✅ 0🔧 0🚫",
+      "badge": "🌙 Retrospetiva"
+    },
+    {
+      "id": "set_sim_valor_1798649163245_37yo_GREEN",
+      "type": "settled",
+      "at": 1798689622091,
+      "title": "🟢 GREEN (+6.44€) — 💎 Caçador de Valor",
+      "body": "Boston Celtics -11.5 (Chicago Bulls - Boston Celtics) · 🏁 100 - 115 · Banca 116.42€",
+      "badge": "🟢 GREEN"
+    },
     {
       "id": "recheck_1798679021946",
       "type": "recheck",
@@ -184,22 +200,6 @@
       "title": "💎 Caçador de Valor — Previsões de Hoje (6 · por convicção & confiança)",
       "body": "• Boston Celtics -11.5 (Chicago Bulls - Boston Celtics · Amanhã 01:10) @1.92 · Stake 7.00€ · 🛡️ Moderada · Conf. 92%\n• Vencedor KK Crvena zvezda (Paris Basketball - KK Crvena zvezda · Hoje 19:45) @2.36 · Stake 7.00€ · 🛡️ Moderada · Conf. 70%\n• Vencedor Brentford (Coventry City - Brentford · Hoje 19:30) @1.77 · Stake 8.00€ · 🛡️ Moderada · Conf. 68%\n• Crystal Palace +1.5 golos (Crystal Palace - Bournemouth · Hoje 19:30) @3.54 · Stake 6.50€ · 🛡️ Moderada · Conf. 54%\n• Menos de 8.5 cantos (Newcastle United - Nottingham Forest · Hoje 19:30) @2.70 · Stake 6.50€ · 🛡️ Moderada · Conf. 49%\n• Ipswich Town ou Empate (1X) (Ipswich Town - Chelsea · Hoje 20:15) @2.40 · Stake 6.50€ · 🛡️ Moderada · Conf. 45%",
       "badge": "🩺 Pré-jogo"
-    },
-    {
-      "id": "set_sim_conservador_1798563321350_lys7_GREEN",
-      "type": "settled",
-      "at": 1798649164991,
-      "title": "🟢 GREEN (+1.16€) — 🛡️ O Conservador",
-      "body": "Vencedor Indiana Pacers (Indiana Pacers - Los Angeles Clippers) · 🏁 120 - 118 · Banca 69.54€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "inj_4e10de9a396f152d6bb6b718c7a30d2f_home_scottie_barnes",
-      "type": "injury",
-      "at": 1798649164991,
-      "title": "🚑 Baixa crítica: Toronto Raptors",
-      "body": "Scottie Barnes (28.1 pts (25%) · 35 min · 0/5 tit.) — Out para Toronto Raptors - Washington Wizards",
-      "badge": "🚑 Baixa crítica"
     }
   ]
 }

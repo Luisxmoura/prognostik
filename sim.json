@@ -1,79 +1,79 @@
 {
-  "updatedAt": 1798679024835,
+  "updatedAt": 1798689624126,
   "bankStart": 100,
-  "bankCurrent": 33.33,
+  "bankCurrent": 39.77,
   "model": {
     "version": 1,
-    "settledCount": 995,
-    "greens": 494,
-    "reds": 501,
+    "settledCount": 1013,
+    "greens": 503,
+    "reds": 510,
     "voids": 74,
-    "brierSum": 232.408408,
-    "brierBaseSum": 231.348292,
-    "slope": 0.9639,
+    "brierSum": 235.635344,
+    "brierBaseSum": 234.63283,
+    "slope": 0.9776,
     "buckets": {
       "sp:B": {
-        "n": 406,
-        "w": 203,
-        "e": 203.0001,
-        "pnl": -5.11,
-        "staked": 406,
+        "n": 424,
+        "w": 212,
+        "e": 212.0001,
+        "pnl": -7.61,
+        "staked": 424,
         "bias": 0
       },
       "sm:B_totals_under": {
-        "n": 94,
-        "w": 49,
-        "e": 46.9143,
-        "pnl": 1.6,
-        "staked": 94,
-        "bias": 0.0831
+        "n": 97,
+        "w": 52,
+        "e": 48.428,
+        "pnl": 4.39,
+        "staked": 97,
+        "bias": 0.1382
       },
       "od:mid": {
-        "n": 554,
-        "w": 292,
-        "e": 289.7943,
-        "pnl": -8.18,
-        "staked": 554,
-        "bias": 0.0158
+        "n": 566,
+        "w": 298,
+        "e": 295.7943,
+        "pnl": -8.56,
+        "staked": 566,
+        "bias": 0.0154
       },
       "sm:B_totals_over": {
-        "n": 94,
+        "n": 97,
         "w": 45,
-        "e": 47.0857,
-        "pnl": -6.41,
-        "staked": 94,
-        "bias": -0.0831
+        "e": 48.572,
+        "pnl": -9.41,
+        "staked": 97,
+        "bias": -0.1382
       },
       "sm:B_h2h": {
-        "n": 136,
-        "w": 68,
-        "e": 68.0001,
-        "pnl": 1.07,
-        "staked": 136,
+        "n": 142,
+        "w": 71,
+        "e": 71.0001,
+        "pnl": -1.05,
+        "staked": 142,
         "bias": 0
       },
       "od:dog": {
-        "n": 320,
+        "n": 323,
         "w": 113,
-        "e": 101.7752,
-        "pnl": 36.65,
-        "staked": 320,
-        "bias": 0.1581
+        "e": 102.4451,
+        "pnl": 33.65,
+        "staked": 323,
+        "bias": 0.1475
       },
       "od:fav": {
-        "n": 121,
-        "w": 89,
-        "e": 89.7299,
-        "pnl": -3.35,
-        "staked": 121,
-        "bias": -0.0294
+        "n": 124,
+        "w": 92,
+        "e": 92.06,
+        "pnl": -2.47,
+        "staked": 124,
+        "bias": -0.0024
       },
       "sm:B_spreads": {
-        "n": 82,
-        "w": 41,
-        "e": 41,
-        "pnl": -1.37,
-        "staked": 82,
+        "n": 88,
+        "w": 44,
+        "e": 44,
+        "pnl": -1.54,
+        "staked": 88,
         "bias": 0
       },
       "sp:F": {
@@ -382,10 +382,10 @@
       "stakeTier": "moderada",
       "stakeReason": "Convicção moderada (6.3% de 114€ · 📈 Expansão · Fund. 92)",
       "createdAt": 1798649163245,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "score": "100 - 115",
+      "settledAt": 1798689621168,
+      "pnl": 6.44,
       "closeOdd": 1.92,
       "clv": 0
     },
@@ -5181,8 +5181,8 @@
             }
           },
           "formNote": "Forma U5: VVDVD vs DDDDD · FG%/3P%: 46.3%/36.8% vs 44.6%/33.5% · Defesa (pts sofr./j): 113.4 vs 108 · Fund. 86/100 (+8.7%)",
-          "status": "PENDING",
-          "score": null,
+          "status": "GREEN",
+          "score": "115 - 97",
           "closeOdd": 1.3,
           "clv": 0
         },
