@@ -1,6 +1,38 @@
 {
-  "updatedAt": 1798739733485,
+  "updatedAt": 1798760312860,
   "alerts": [
+    {
+      "id": "recheck_1798760312859",
+      "type": "recheck",
+      "at": 1798760312859,
+      "title": "🩺 Revisão pré-jogo: 1 ajustada(s) · 0 anulada(s)",
+      "body": "🔧 Vencedor Miami Heat (stake 10.50€→5.00€)",
+      "badge": "🩺 Revisão"
+    },
+    {
+      "id": "set_sim_valor_1798736239320_zw3a_RED",
+      "type": "settled",
+      "at": 1798760312859,
+      "title": "🔴 RED (-7.50€) — 💎 Caçador de Valor",
+      "body": "Menos de 206.5 pontos (Charlotte Hornets - San Antonio Spurs) · 🏁 93 - 115 · Banca 90.42€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_valor_1798736239320_a2h0_RED",
+      "type": "settled",
+      "at": 1798760312859,
+      "title": "🔴 RED (-9.00€) — 💎 Caçador de Valor",
+      "body": "Menos de 230.5 pontos (Minnesota Timberwolves - Denver Nuggets) · 🏁 114 - 123 · Banca 90.42€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_valor_1798736239320_b4n0_RED",
+      "type": "settled",
+      "at": 1798760312859,
+      "title": "🔴 RED (-9.50€) — 💎 Caçador de Valor",
+      "body": "Vencedor Indiana Pacers (Indiana Pacers - Orlando Magic) · 🏁 110 - 135 · Banca 90.42€",
+      "badge": "🔴 RED"
+    },
     {
       "id": "recheck_1798739733484",
       "type": "recheck",
@@ -167,38 +199,6 @@
       "at": 1798679021946,
       "title": "🟢 GREEN (+6.16€) — 💎 Caçador de Valor",
       "body": "Vencedor Brentford (Coventry City - Brentford) · 🏁 1 - 3 · Banca 109.98€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_valor_1798649163245_9r8y_RED",
-      "type": "settled",
-      "at": 1798679021946,
-      "title": "🔴 RED (-6.50€) — 💎 Caçador de Valor",
-      "body": "Dupla Hipótese Ipswich Town ou Empate (1X) (Ipswich Town - Chelsea) · 🏁 0 - 4 · Banca 109.98€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_futebol_1798649163245_1t8z_RED",
-      "type": "settled",
-      "at": 1798679021946,
-      "title": "🔴 RED (-2.50€) — ⚽ Especialista Futebol",
-      "body": "Mais de 7.5 remates à baliza (Manchester United - Sunderland) · 🏁 4 rem. baliza (4-0) · 2 - 0 · Banca 85.56€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_valor_1798649163245_rdr0_RED",
-      "type": "settled",
-      "at": 1798679021946,
-      "title": "🔴 RED (-6.50€) — 💎 Caçador de Valor",
-      "body": "Menos de 8.5 cantos (Newcastle United - Nottingham Forest) · 🏁 19 cantos (10-9) · 2 - 2 · Banca 109.98€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_futebol_1798649163245_brgi_GREEN",
-      "type": "settled",
-      "at": 1798679021946,
-      "title": "🟢 GREEN (+2.88€) — ⚽ Especialista Futebol",
-      "body": "Mais de 7.5 remates à baliza (Aston Villa - Liverpool) · 🏁 17 rem. baliza (7-10) · 2 - 5 · Banca 85.56€",
       "badge": "🟢 GREEN"
     }
   ]
