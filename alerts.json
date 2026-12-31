@@ -1,6 +1,30 @@
 {
-  "updatedAt": 1798689622093,
+  "updatedAt": 1798709262160,
   "alerts": [
+    {
+      "id": "gold_set_gold_euro_2026-12-31_RED",
+      "type": "gold_settled",
+      "at": 1798709262159,
+      "title": "🔴 Euromilhões Prognostik: RED (2026-12-31)",
+      "body": "@180.24 · ⏳ Cardiff City +1.5 golos (Southampton - Cardiff City) | ⏳ Stoke City +1.5 golos (West Bromwich Albion - Stoke City) | ⏳ Vencedor Derby County (Derby County - Blackburn Rovers) | ⏳ Vencedor West Ham United (Bristol City - West Ham United) | 🔴 New York Knicks -4.5 (Utah Jazz - New York Knicks · 🏁 111 - 115) | ⏳ Vencedor Leeds United (Leeds United - Everton)",
+      "badge": "🔴 Euromilhões RED"
+    },
+    {
+      "id": "set_tk_combinadas_1798659200884_1_GREEN",
+      "type": "settled",
+      "at": 1798709262159,
+      "title": "🟢 GREEN (+1.95€) — 🎯 Estrategista Combinadas",
+      "body": "Dupla Estrategista Combinadas · Banca 72.91€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "inj_4e10de9a396f152d6bb6b718c7a30d2f_home_scottie_barnes",
+      "type": "injury",
+      "at": 1798709262159,
+      "title": "🚑 Baixa crítica: Toronto Raptors",
+      "body": "Scottie Barnes (28.1 pts (25%) · 35 min · 0/5 tit.) — Out para Toronto Raptors - Washington Wizards",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "eod_retro_2026-12-31",
       "type": "retrospective",
@@ -176,30 +200,6 @@
       "title": "🚑 Baixa crítica: Washington Wizards",
       "body": "Kyshawn George (17.6 pts (16%) · 34 min · 3/5 tit.) — Out para Toronto Raptors - Washington Wizards",
       "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "batch_futebol_2026-12-30_sim_futebol_1798649163245_pv5w",
-      "type": "conviction",
-      "at": 1798649164991,
-      "title": "⚽ Especialista Futebol — Previsões de Hoje (3 · por convicção & confiança)",
-      "body": "• Empate ou Alverca (X2) (Estoril - Alverca · Hoje 20:15) @1.54 · Stake 2.50€ · 🛡️ Moderada · Conf. 84%\n• Mais de 7.5 remates à baliza (Aston Villa - Liverpool · Hoje 20:15) @1.64 · Stake 2.50€ · 🛡️ Moderada · Conf. 64%\n• Mais de 7.5 remates à baliza (Manchester United - Sunderland · Hoje 19:30) @1.64 · Stake 2.50€ · 🛡️ Moderada · Conf. 58%",
-      "badge": "🩺 Pré-jogo"
-    },
-    {
-      "id": "conv_sim_conservador_1798649163245_bn5a",
-      "type": "conviction",
-      "at": 1798649164991,
-      "title": "🛡️ O Conservador: Vencedor Arsenal",
-      "body": "Fulham - Arsenal · 🕒 Hoje 19:30 @1.56 · Stake 3.00€ · ⚡ Média · Conf. 92%",
-      "badge": "🩺 Pré-jogo"
-    },
-    {
-      "id": "batch_valor_2026-12-30_sim_valor_1798649163245_37yo",
-      "type": "conviction",
-      "at": 1798649164991,
-      "title": "💎 Caçador de Valor — Previsões de Hoje (6 · por convicção & confiança)",
-      "body": "• Boston Celtics -11.5 (Chicago Bulls - Boston Celtics · Amanhã 01:10) @1.92 · Stake 7.00€ · 🛡️ Moderada · Conf. 92%\n• Vencedor KK Crvena zvezda (Paris Basketball - KK Crvena zvezda · Hoje 19:45) @2.36 · Stake 7.00€ · 🛡️ Moderada · Conf. 70%\n• Vencedor Brentford (Coventry City - Brentford · Hoje 19:30) @1.77 · Stake 8.00€ · 🛡️ Moderada · Conf. 68%\n• Crystal Palace +1.5 golos (Crystal Palace - Bournemouth · Hoje 19:30) @3.54 · Stake 6.50€ · 🛡️ Moderada · Conf. 54%\n• Menos de 8.5 cantos (Newcastle United - Nottingham Forest · Hoje 19:30) @2.70 · Stake 6.50€ · 🛡️ Moderada · Conf. 49%\n• Ipswich Town ou Empate (1X) (Ipswich Town - Chelsea · Hoje 20:15) @2.40 · Stake 6.50€ · 🛡️ Moderada · Conf. 45%",
-      "badge": "🩺 Pré-jogo"
     }
   ]
 }

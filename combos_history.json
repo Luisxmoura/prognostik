@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798689622074,
+  "updatedAt": 1798709262132,
   "days": [
     {
       "date": "2026-12-31",
@@ -63,9 +63,9 @@
           "pModel": 0.47,
           "ev": -0.0271,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -10,
+          "status": "RED",
+          "settledAt": 1798709262043,
           "legs": [
             {
               "key": "9391e1cfef8d16e9f36568a37301f825:h2h:away:",
@@ -83,8 +83,8 @@
               "label": "Vencedor Houston Rockets",
               "odd": 1.36,
               "pModel": 0.7243,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "106 - 105"
             },
             {
               "key": "3a1916abebfd93832e2e4509c09135a8:h2h:away:",
@@ -102,8 +102,8 @@
               "label": "Vencedor New York Knicks",
               "odd": 1.52,
               "pModel": 0.6489,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "111 - 115"
             }
           ]
         },
@@ -114,9 +114,9 @@
           "pModel": 0.1547,
           "ev": 0.4526,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -10,
+          "status": "RED",
+          "settledAt": 1798709262043,
           "legs": [
             {
               "key": "2067f17f6f4960ab53cebd83111bac60:h2h:away:",
@@ -134,8 +134,8 @@
               "label": "Vencedor Philadelphia 76ers",
               "odd": 2.32,
               "pModel": 0.4411,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "123 - 117"
             },
             {
               "key": "53155e04237a95a51fdf43b877839d10:team_totals:away_over:1.5",
@@ -373,9 +373,9 @@
           "avgFund": 74,
           "stake": 2,
           "potentialReturn": 360.48,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -2,
+          "status": "RED",
+          "settledAt": 1798709262076,
           "legs": [
             {
               "key": "5b81cd2df3e19c274d7ffdd0519c5c16:team_totals:away_over:1.5",
@@ -474,8 +474,8 @@
               "odd": 1.91,
               "pModel": 0.5903,
               "fundScore": 88,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "111 - 115"
             },
             {
               "key": "13207f9928ae7f8b9c7649a7cd22d9db:h2h:home:",
