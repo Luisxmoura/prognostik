@@ -1,6 +1,506 @@
 {
-  "updatedAt": 1798659206581,
+  "updatedAt": 1798679021909,
   "days": [
+    {
+      "date": "2026-12-31",
+      "createdAt": 1798679021909,
+      "combos": [
+        {
+          "idx": 1,
+          "name": "Conservadora",
+          "odd": 1.21,
+          "pModel": 0.8126,
+          "ev": -0.0168,
+          "stake": 10,
+          "pnl": 0,
+          "status": "PENDING",
+          "settledAt": null,
+          "legs": [
+            {
+              "key": "fc024ad509a94c943ee4a8f95afbd47a:h2h:home:",
+              "eventId": "fc024ad509a94c943ee4a8f95afbd47a",
+              "sport": "F",
+              "sportKey": "soccer_spain_la_liga",
+              "league": "La Liga - Spain",
+              "home": "Real Madrid",
+              "away": "Getafe",
+              "commenceTime": "2027-01-03T15:15:00Z",
+              "threeWay": true,
+              "market": "h2h",
+              "side": "home",
+              "line": null,
+              "label": "Vencedor Real Madrid",
+              "odd": 1.12,
+              "pModel": 0.9052,
+              "status": "PENDING",
+              "score": null
+            },
+            {
+              "key": "kambi_1030399809:h2h:away:",
+              "eventId": "kambi_1030399809",
+              "sport": "T",
+              "sportKey": "tennis_live",
+              "league": "ITF Women · Pune",
+              "home": "Sandeepti Singh Rao",
+              "away": "Victoria Milovanova",
+              "commenceTime": "2026-12-31T05:00:00Z",
+              "threeWay": false,
+              "market": "h2h",
+              "side": "away",
+              "line": null,
+              "label": "Vencedor Victoria Milovanova",
+              "odd": 1.08,
+              "pModel": 0.8977,
+              "status": "PENDING",
+              "score": null
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "name": "Basquetebol",
+          "odd": 2.07,
+          "pModel": 0.47,
+          "ev": -0.0271,
+          "stake": 10,
+          "pnl": 0,
+          "status": "PENDING",
+          "settledAt": null,
+          "legs": [
+            {
+              "key": "9391e1cfef8d16e9f36568a37301f825:h2h:away:",
+              "eventId": "9391e1cfef8d16e9f36568a37301f825",
+              "sport": "B",
+              "sportKey": "basketball_nba",
+              "league": "NBA",
+              "home": "Golden State Warriors",
+              "away": "Houston Rockets",
+              "commenceTime": "2026-12-31T03:10:00Z",
+              "threeWay": false,
+              "market": "h2h",
+              "side": "away",
+              "line": null,
+              "label": "Vencedor Houston Rockets",
+              "odd": 1.36,
+              "pModel": 0.7243,
+              "status": "PENDING",
+              "score": null
+            },
+            {
+              "key": "3a1916abebfd93832e2e4509c09135a8:h2h:away:",
+              "eventId": "3a1916abebfd93832e2e4509c09135a8",
+              "sport": "B",
+              "sportKey": "basketball_nba",
+              "league": "NBA",
+              "home": "Utah Jazz",
+              "away": "New York Knicks",
+              "commenceTime": "2026-12-31T02:10:00Z",
+              "threeWay": false,
+              "market": "h2h",
+              "side": "away",
+              "line": null,
+              "label": "Vencedor New York Knicks",
+              "odd": 1.52,
+              "pModel": 0.6489,
+              "status": "PENDING",
+              "score": null
+            }
+          ]
+        },
+        {
+          "idx": 4,
+          "name": "Multi-desporto",
+          "odd": 9.39,
+          "pModel": 0.1547,
+          "ev": 0.4526,
+          "stake": 10,
+          "pnl": 0,
+          "status": "PENDING",
+          "settledAt": null,
+          "legs": [
+            {
+              "key": "2067f17f6f4960ab53cebd83111bac60:h2h:away:",
+              "eventId": "2067f17f6f4960ab53cebd83111bac60",
+              "sport": "B",
+              "sportKey": "basketball_nba",
+              "league": "NBA",
+              "home": "Phoenix Suns",
+              "away": "Philadelphia 76ers",
+              "commenceTime": "2026-12-31T02:10:00Z",
+              "threeWay": false,
+              "market": "h2h",
+              "side": "away",
+              "line": null,
+              "label": "Vencedor Philadelphia 76ers",
+              "odd": 2.32,
+              "pModel": 0.4411,
+              "status": "PENDING",
+              "score": null
+            },
+            {
+              "key": "53155e04237a95a51fdf43b877839d10:team_totals:away_over:1.5",
+              "eventId": "53155e04237a95a51fdf43b877839d10",
+              "sport": "F",
+              "sportKey": "soccer_spain_la_liga",
+              "league": "La Liga - Spain",
+              "home": "Villarreal",
+              "away": "Sevilla",
+              "commenceTime": "2027-01-03T13:00:00Z",
+              "threeWay": false,
+              "market": "team_totals",
+              "side": "away_over",
+              "line": 1.5,
+              "label": "Sevilla +1.5 golos",
+              "odd": 3.55,
+              "pModel": 0.4108,
+              "status": "PENDING",
+              "score": null
+            },
+            {
+              "key": "kambi_1030253681:h2h:home:",
+              "eventId": "kambi_1030253681",
+              "sport": "T",
+              "sportKey": "tennis_live",
+              "league": "United Cup · Women Singles",
+              "home": "Elise Mertens",
+              "away": "Solana Sierra",
+              "commenceTime": "2027-01-03T00:40:00Z",
+              "threeWay": false,
+              "market": "h2h",
+              "side": "home",
+              "line": null,
+              "label": "Vencedor Elise Mertens",
+              "odd": 1.14,
+              "pModel": 0.8535,
+              "status": "PENDING",
+              "score": null
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "name": "Arriscada",
+          "odd": 24.92,
+          "pModel": 0.0512,
+          "ev": 0.2759,
+          "stake": 10,
+          "pnl": 0,
+          "status": "PENDING",
+          "settledAt": null,
+          "legs": [
+            {
+              "key": "876fa4d62384387aca6823494816dd84:h2h:away:",
+              "eventId": "876fa4d62384387aca6823494816dd84",
+              "sport": "F",
+              "sportKey": "soccer_efl_champ",
+              "league": "Championship",
+              "home": "Watford",
+              "away": "Queens Park Rangers",
+              "commenceTime": "2027-01-01T15:00:00Z",
+              "threeWay": true,
+              "market": "h2h",
+              "side": "away",
+              "line": null,
+              "label": "Vencedor Queens Park Rangers",
+              "odd": 2.54,
+              "pModel": 0.4243,
+              "status": "PENDING",
+              "score": null
+            },
+            {
+              "key": "08cff1d61a4e243b19aa2953d8cae7d2:h2h:home:",
+              "eventId": "08cff1d61a4e243b19aa2953d8cae7d2",
+              "sport": "F",
+              "sportKey": "soccer_italy_serie_a",
+              "league": "Serie A - Italy",
+              "home": "Frosinone",
+              "away": "Bologna",
+              "commenceTime": "2027-01-06T14:00:00Z",
+              "threeWay": true,
+              "market": "h2h",
+              "side": "home",
+              "line": null,
+              "label": "Vencedor Frosinone",
+              "odd": 2.5,
+              "pModel": 0.4295,
+              "status": "PENDING",
+              "score": null
+            },
+            {
+              "key": "3bdf7c83e4ff46b90b26ac63815eebb5:h2h:home:",
+              "eventId": "3bdf7c83e4ff46b90b26ac63815eebb5",
+              "sport": "F",
+              "sportKey": "soccer_germany_bundesliga",
+              "league": "Bundesliga - Germany",
+              "home": "Eintracht Frankfurt",
+              "away": "FC Schalke 04",
+              "commenceTime": "2027-01-09T14:30:00Z",
+              "threeWay": true,
+              "market": "h2h",
+              "side": "home",
+              "line": null,
+              "label": "Vencedor Eintracht Frankfurt",
+              "odd": 1.67,
+              "pModel": 0.6218,
+              "status": "PENDING",
+              "score": null
+            },
+            {
+              "key": "abc1f8407d11fdad443f46c5e26ae3ed:h2h:home:",
+              "eventId": "abc1f8407d11fdad443f46c5e26ae3ed",
+              "sport": "F",
+              "sportKey": "soccer_epl",
+              "league": "EPL",
+              "home": "Bournemouth",
+              "away": "Aston Villa",
+              "commenceTime": "2027-01-02T17:30:00Z",
+              "threeWay": true,
+              "market": "h2h",
+              "side": "home",
+              "line": null,
+              "label": "Vencedor Bournemouth",
+              "odd": 2.35,
+              "pModel": 0.452,
+              "status": "PENDING",
+              "score": null
+            }
+          ]
+        }
+      ],
+      "gold": {
+        "ouro": {
+          "id": "gold_ouro_2026-12-31",
+          "kind": "ouro",
+          "date": "2026-12-31",
+          "key": "9db614aa2f2d00917bc7e7b8f09b820c:dc:dc1x:",
+          "eventId": "9db614aa2f2d00917bc7e7b8f09b820c",
+          "sport": "F",
+          "sportKey": "soccer_efl_champ",
+          "league": "Championship",
+          "home": "Derby County",
+          "away": "Blackburn Rovers",
+          "commenceTime": "2027-01-01T15:00:00Z",
+          "threeWay": false,
+          "market": "dc",
+          "side": "dc1x",
+          "line": null,
+          "label": "Dupla Hipótese Derby County ou Empate (1X)",
+          "odd": 1.46,
+          "bookmaker": "Mercado EU (1X/X2)",
+          "pModel": 0.7713,
+          "ev": 0.1261,
+          "fundScore": 85,
+          "consensus": 4,
+          "agents": [
+            "conservador",
+            "valor",
+            "futebol",
+            "combinadas"
+          ],
+          "reasons": [
+            "Forma U5: EEEVV vs VDDDE",
+            "Remates à baliza: 4.3 vs 4.3/j",
+            "Defesa (golos sofr./j): 0.8 vs 1.6"
+          ],
+          "stake": 10,
+          "pnl": 0,
+          "status": "PENDING",
+          "score": null,
+          "settledAt": null
+        },
+        "dobradinha": {
+          "id": "gold_dob_2026-12-31",
+          "kind": "dobradinha",
+          "date": "2026-12-31",
+          "title": "Dobradinha de Ouro (~2×)",
+          "odd": 2.13,
+          "pModel": 0.6008,
+          "ev": 0.2797,
+          "avgFund": 75,
+          "stake": 10,
+          "pnl": 0,
+          "status": "PENDING",
+          "settledAt": null,
+          "legs": [
+            {
+              "key": "9db614aa2f2d00917bc7e7b8f09b820c:dc:dc1x:",
+              "eventId": "9db614aa2f2d00917bc7e7b8f09b820c",
+              "sport": "F",
+              "sportKey": "soccer_efl_champ",
+              "league": "Championship",
+              "home": "Derby County",
+              "away": "Blackburn Rovers",
+              "commenceTime": "2027-01-01T15:00:00Z",
+              "threeWay": false,
+              "market": "dc",
+              "side": "dc1x",
+              "line": null,
+              "label": "Dupla Hipótese Derby County ou Empate (1X)",
+              "odd": 1.46,
+              "pModel": 0.7713,
+              "status": "PENDING",
+              "score": null
+            },
+            {
+              "key": "3db4d9ab526996b32653b5a59ab623f0:corners:over:8.5",
+              "eventId": "3db4d9ab526996b32653b5a59ab623f0",
+              "sport": "F",
+              "sportKey": "soccer_efl_champ",
+              "league": "Championship",
+              "home": "Millwall",
+              "away": "Wolverhampton Wanderers",
+              "commenceTime": "2027-01-01T12:30:00Z",
+              "threeWay": false,
+              "market": "corners",
+              "side": "over",
+              "line": 8.5,
+              "label": "Mais de 8.5 cantos",
+              "odd": 1.46,
+              "pModel": 0.779,
+              "status": "PENDING",
+              "score": null
+            }
+          ]
+        },
+        "euromilhoes": {
+          "id": "gold_euro_2026-12-31",
+          "kind": "euromilhoes",
+          "date": "2026-12-31",
+          "title": "Euromilhões Prognostik (6J)",
+          "odd": 180.24,
+          "pModel": 0.02313,
+          "ev": 3.169,
+          "avgFund": 74,
+          "stake": 2,
+          "potentialReturn": 360.48,
+          "pnl": 0,
+          "status": "PENDING",
+          "settledAt": null,
+          "legs": [
+            {
+              "key": "5b81cd2df3e19c274d7ffdd0519c5c16:team_totals:away_over:1.5",
+              "eventId": "5b81cd2df3e19c274d7ffdd0519c5c16",
+              "sport": "F",
+              "sportKey": "soccer_efl_champ",
+              "league": "Championship",
+              "home": "Southampton",
+              "away": "Cardiff City",
+              "commenceTime": "2027-01-01T15:00:00Z",
+              "threeWay": false,
+              "market": "team_totals",
+              "side": "away_over",
+              "line": 1.5,
+              "label": "Cardiff City +1.5 golos",
+              "odd": 3.37,
+              "pModel": 0.4561,
+              "fundScore": 63,
+              "status": "PENDING",
+              "score": null
+            },
+            {
+              "key": "1bc2adecf74f1d68e8e32c5d96fdba5b:team_totals:away_over:1.5",
+              "eventId": "1bc2adecf74f1d68e8e32c5d96fdba5b",
+              "sport": "F",
+              "sportKey": "soccer_efl_champ",
+              "league": "Championship",
+              "home": "West Bromwich Albion",
+              "away": "Stoke City",
+              "commenceTime": "2027-01-01T15:00:00Z",
+              "threeWay": false,
+              "market": "team_totals",
+              "side": "away_over",
+              "line": 1.5,
+              "label": "Stoke City +1.5 golos",
+              "odd": 3.6,
+              "pModel": 0.4055,
+              "fundScore": 53,
+              "status": "PENDING",
+              "score": null
+            },
+            {
+              "key": "9db614aa2f2d00917bc7e7b8f09b820c:h2h:home:",
+              "eventId": "9db614aa2f2d00917bc7e7b8f09b820c",
+              "sport": "F",
+              "sportKey": "soccer_efl_champ",
+              "league": "Championship",
+              "home": "Derby County",
+              "away": "Blackburn Rovers",
+              "commenceTime": "2027-01-01T15:00:00Z",
+              "threeWay": true,
+              "market": "h2h",
+              "side": "home",
+              "line": null,
+              "label": "Vencedor Derby County",
+              "odd": 2.46,
+              "pModel": 0.5161,
+              "fundScore": 85,
+              "status": "PENDING",
+              "score": null
+            },
+            {
+              "key": "8cc0bbc69d1a1b718352a3202ab8fee9:h2h:away:",
+              "eventId": "8cc0bbc69d1a1b718352a3202ab8fee9",
+              "sport": "F",
+              "sportKey": "soccer_efl_champ",
+              "league": "Championship",
+              "home": "Bristol City",
+              "away": "West Ham United",
+              "commenceTime": "2027-01-01T15:00:00Z",
+              "threeWay": true,
+              "market": "h2h",
+              "side": "away",
+              "line": null,
+              "label": "Vencedor West Ham United",
+              "odd": 1.7,
+              "pModel": 0.6857,
+              "fundScore": 85,
+              "status": "PENDING",
+              "score": null
+            },
+            {
+              "key": "3a1916abebfd93832e2e4509c09135a8:spreads:away:-4.5",
+              "eventId": "3a1916abebfd93832e2e4509c09135a8",
+              "sport": "B",
+              "sportKey": "basketball_nba",
+              "league": "NBA",
+              "home": "Utah Jazz",
+              "away": "New York Knicks",
+              "commenceTime": "2026-12-31T02:10:00Z",
+              "threeWay": false,
+              "market": "spreads",
+              "side": "away",
+              "line": -4.5,
+              "label": "New York Knicks -4.5",
+              "odd": 1.91,
+              "pModel": 0.5903,
+              "fundScore": 88,
+              "status": "PENDING",
+              "score": null
+            },
+            {
+              "key": "13207f9928ae7f8b9c7649a7cd22d9db:h2h:home:",
+              "eventId": "13207f9928ae7f8b9c7649a7cd22d9db",
+              "sport": "F",
+              "sportKey": "soccer_epl",
+              "league": "EPL",
+              "home": "Leeds United",
+              "away": "Everton",
+              "commenceTime": "2027-01-01T20:00:00Z",
+              "threeWay": true,
+              "market": "h2h",
+              "side": "home",
+              "line": null,
+              "label": "Vencedor Leeds United",
+              "odd": 1.86,
+              "pModel": 0.5987,
+              "fundScore": 72,
+              "status": "PENDING",
+              "score": null
+            }
+          ]
+        }
+      }
+    },
     {
       "date": "2026-12-30",
       "createdAt": 1798598561862,
@@ -63,9 +563,9 @@
           "pModel": 0.5466,
           "ev": -0.0489,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -10,
+          "status": "RED",
+          "settledAt": 1798679018820,
           "legs": [
             {
               "key": "4e95ffcf3172f1913a2f19055a53c1a3:h2h:away:",
@@ -83,8 +583,8 @@
               "label": "Vencedor Olympiacos",
               "odd": 1.16,
               "pModel": 0.8315,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "83 - 109"
             },
             {
               "key": "1ed684c85a453acdae58f39ac0351b4d:h2h:home:",
@@ -102,8 +602,8 @@
               "label": "Vencedor FC Bayern München",
               "odd": 1.5,
               "pModel": 0.6574,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "72 - 74"
             }
           ]
         },
@@ -284,10 +784,10 @@
             "Defesa (golos sofr./j): 2.4 vs 1.8"
           ],
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "score": null,
-          "settledAt": null
+          "pnl": 5.3,
+          "status": "GREEN",
+          "score": "1 - 2",
+          "settledAt": 1798679018906
         },
         "dobradinha": {
           "id": "gold_dob_2026-12-30",
@@ -299,9 +799,9 @@
           "ev": 0.2274,
           "avgFund": 87,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": 13.72,
+          "status": "GREEN",
+          "settledAt": 1798679018907,
           "legs": [
             {
               "key": "dd26c58d8d16d61459d2f466db206ed5:h2h:away:",
@@ -319,8 +819,8 @@
               "label": "Vencedor Arsenal",
               "odd": 1.53,
               "pModel": 0.7339,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "1 - 2"
             },
             {
               "key": "9d9180226dc7290c9f2031a598678ed0:dc:dcx2:",
@@ -338,8 +838,8 @@
               "label": "Dupla Hipótese Empate ou Alverca (X2)",
               "odd": 1.55,
               "pModel": 0.7057,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "1 - 1"
             }
           ]
         },
@@ -354,9 +854,9 @@
           "avgFund": 65,
           "stake": 2,
           "potentialReturn": 513.16,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -2,
+          "status": "RED",
+          "settledAt": 1798679018907,
           "legs": [
             {
               "key": "614e16c3fea8e90c03ccb61f5f66eea7:team_totals:home_over:1.5",
@@ -375,8 +875,8 @@
               "odd": 3.09,
               "pModel": 0.4447,
               "fundScore": 54,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "0 - 2"
             },
             {
               "key": "9d9180226dc7290c9f2031a598678ed0:h2h:away:",
@@ -395,8 +895,8 @@
               "odd": 2.8,
               "pModel": 0.463,
               "fundScore": 82,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "1 - 1"
             },
             {
               "key": "dd26c58d8d16d61459d2f466db206ed5:btts:yes:",
@@ -415,8 +915,8 @@
               "odd": 2.53,
               "pModel": 0.519,
               "fundScore": 62,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "1 - 2"
             },
             {
               "key": "59173e89b34c91bdb63264dfe7bc8d44:totals:under:2.5",
@@ -435,8 +935,8 @@
               "odd": 2.48,
               "pModel": 0.4762,
               "fundScore": 60,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "1 - 3"
             },
             {
               "key": "7173e037440dfe4d2677523af25d7a9c:h2h:home:",
@@ -455,8 +955,8 @@
               "odd": 2.24,
               "pModel": 0.509,
               "fundScore": 62,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "2 - 2"
             },
             {
               "key": "1a7f36b268c716b94643afcf7c046ce9:h2h:away:",
@@ -475,8 +975,8 @@
               "odd": 2.11,
               "pModel": 0.5121,
               "fundScore": 70,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "73 - 80"
             }
           ]
         }
@@ -544,9 +1044,9 @@
           "pModel": 0.5813,
           "ev": -0.0525,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": 6.3,
+          "status": "GREEN",
+          "settledAt": 1798679018820,
           "legs": [
             {
               "key": "4e95ffcf3172f1913a2f19055a53c1a3:h2h:away:",
@@ -564,8 +1064,8 @@
               "label": "Vencedor Olympiacos",
               "odd": 1.19,
               "pModel": 0.8291,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "83 - 109"
             },
             {
               "key": "8ff0ddaa3bc2eb1acfb6044f4c568595:h2h:home:",
@@ -765,10 +1265,10 @@
             "Defesa (golos sofr./j): 2.4 vs 1.8"
           ],
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "score": null,
-          "settledAt": null
+          "pnl": 5.3,
+          "status": "GREEN",
+          "score": "1 - 2",
+          "settledAt": 1798679018906
         },
         "dobradinha": {
           "id": "gold_dob_2026-12-29",
@@ -1076,9 +1576,9 @@
           "pModel": 0.4878,
           "ev": -0.1024,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": 8.39,
+          "status": "GREEN",
+          "settledAt": 1798679018820,
           "legs": [
             {
               "key": "b300497fe14bab13c503f9fd2dab7dc0:h2h:away:",
@@ -1115,8 +1615,8 @@
               "label": "Vencedor Olympiacos",
               "odd": 1.21,
               "pModel": 0.7599,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "83 - 109"
             }
           ]
         },
@@ -1255,8 +1755,8 @@
               "label": "Menos de 2.5 golos",
               "odd": 2.2,
               "pModel": 0.5303,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "2 - 0"
             },
             {
               "key": "7b8e9fbe2e01f6d226912da50200056b:totals:under:2.5",
@@ -2158,9 +2658,9 @@
           "pModel": 0.5626,
           "ev": 0.0239,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": 8.21,
+          "status": "GREEN",
+          "settledAt": 1798679018820,
           "legs": [
             {
               "key": "b300497fe14bab13c503f9fd2dab7dc0:h2h:away:",
@@ -2197,8 +2697,8 @@
               "label": "Vencedor Olympiacos",
               "odd": 1.19,
               "pModel": 0.821,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "83 - 109"
             }
           ]
         },
@@ -2801,8 +3301,8 @@
               "label": "Vencedor Manchester United",
               "odd": 1.71,
               "pModel": 0.604,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "2 - 0"
             }
           ]
         },

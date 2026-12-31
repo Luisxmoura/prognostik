@@ -1,72 +1,72 @@
 {
-  "updatedAt": 1798659209933,
+  "updatedAt": 1798679024835,
   "bankStart": 100,
-  "bankCurrent": 32.39,
+  "bankCurrent": 33.33,
   "model": {
     "version": 1,
-    "settledCount": 873,
-    "greens": 431,
-    "reds": 442,
-    "voids": 70,
-    "brierSum": 206.857636,
-    "brierBaseSum": 206.764339,
-    "slope": 0.901,
+    "settledCount": 995,
+    "greens": 494,
+    "reds": 501,
+    "voids": 74,
+    "brierSum": 232.408408,
+    "brierBaseSum": 231.348292,
+    "slope": 0.9639,
     "buckets": {
       "sp:B": {
-        "n": 380,
-        "w": 190,
-        "e": 190.0001,
-        "pnl": -4.81,
-        "staked": 380,
+        "n": 406,
+        "w": 203,
+        "e": 203.0001,
+        "pnl": -5.11,
+        "staked": 406,
         "bias": 0
       },
       "sm:B_totals_under": {
-        "n": 85,
-        "w": 46,
-        "e": 42.4052,
-        "pnl": 4.8,
-        "staked": 85,
-        "bias": 0.1573
+        "n": 94,
+        "w": 49,
+        "e": 46.9143,
+        "pnl": 1.6,
+        "staked": 94,
+        "bias": 0.0831
       },
       "od:mid": {
-        "n": 492,
-        "w": 256,
-        "e": 256.5612,
-        "pnl": -11.05,
-        "staked": 492,
-        "bias": -0.0045
+        "n": 554,
+        "w": 292,
+        "e": 289.7943,
+        "pnl": -8.18,
+        "staked": 554,
+        "bias": 0.0158
       },
       "sm:B_totals_over": {
-        "n": 85,
-        "w": 39,
-        "e": 42.5948,
-        "pnl": -9.01,
-        "staked": 85,
-        "bias": -0.1573
+        "n": 94,
+        "w": 45,
+        "e": 47.0857,
+        "pnl": -6.41,
+        "staked": 94,
+        "bias": -0.0831
       },
       "sm:B_h2h": {
-        "n": 128,
-        "w": 64,
-        "e": 64.0001,
-        "pnl": 0.77,
-        "staked": 128,
+        "n": 136,
+        "w": 68,
+        "e": 68.0001,
+        "pnl": 1.07,
+        "staked": 136,
         "bias": 0
       },
       "od:dog": {
-        "n": 275,
-        "w": 100,
-        "e": 86.9704,
-        "pnl": 46.75,
-        "staked": 275,
-        "bias": 0.2134
+        "n": 320,
+        "w": 113,
+        "e": 101.7752,
+        "pnl": 36.65,
+        "staked": 320,
+        "bias": 0.1581
       },
       "od:fav": {
-        "n": 106,
-        "w": 75,
-        "e": 78.354,
-        "pnl": -6.54,
-        "staked": 106,
-        "bias": -0.1522
+        "n": 121,
+        "w": 89,
+        "e": 89.7299,
+        "pnl": -3.35,
+        "staked": 121,
+        "bias": -0.0294
       },
       "sm:B_spreads": {
         "n": 82,
@@ -77,76 +77,76 @@
         "bias": 0
       },
       "sp:F": {
-        "n": 493,
-        "w": 241,
-        "e": 231.8855,
-        "pnl": 33.97,
-        "staked": 493,
-        "bias": 0.0733
+        "n": 589,
+        "w": 291,
+        "e": 278.2993,
+        "pnl": 30.23,
+        "staked": 589,
+        "bias": 0.0856
       },
       "sm:F_dc": {
-        "n": 96,
-        "w": 66,
-        "e": 58.1388,
-        "pnl": 16.91,
-        "staked": 96,
-        "bias": 0.3205
+        "n": 112,
+        "w": 76,
+        "e": 68.0201,
+        "pnl": 15.01,
+        "staked": 112,
+        "bias": 0.2819
       },
       "sm:F_totals_under": {
-        "n": 53,
-        "w": 28,
-        "e": 25.837,
-        "pnl": 4.76,
-        "staked": 53,
-        "bias": 0.1457
+        "n": 62,
+        "w": 31,
+        "e": 30.0892,
+        "pnl": 2.38,
+        "staked": 62,
+        "bias": 0.0533
       },
       "sm:F_totals_over": {
-        "n": 53,
-        "w": 25,
-        "e": 27.163,
-        "pnl": -4.09,
-        "staked": 53,
-        "bias": -0.1457
+        "n": 62,
+        "w": 31,
+        "e": 31.9108,
+        "pnl": -1.02,
+        "staked": 62,
+        "bias": -0.0533
       },
       "sm:F_h2h": {
-        "n": 156,
-        "w": 52,
-        "e": 51.9997,
-        "pnl": 16.5,
-        "staked": 156,
+        "n": 180,
+        "w": 60,
+        "e": 59.9996,
+        "pnl": 11.01,
+        "staked": 180,
         "bias": 0
       },
       "sm:F_dnb": {
-        "n": 55,
-        "w": 29,
-        "e": 28.3819,
-        "pnl": 0.53,
-        "staked": 55,
-        "bias": 0.0403
+        "n": 65,
+        "w": 35,
+        "e": 34.0084,
+        "pnl": -0.72,
+        "staked": 65,
+        "bias": 0.0557
       },
       "sm:F_team_totals": {
-        "n": 32,
-        "w": 17,
-        "e": 16.3651,
-        "pnl": 1.25,
-        "staked": 32,
-        "bias": 0.0662
+        "n": 44,
+        "w": 26,
+        "e": 22.2712,
+        "pnl": 6.51,
+        "staked": 44,
+        "bias": 0.296
       },
       "sm:F_btts_no": {
-        "n": 24,
-        "w": 12,
-        "e": 12.5235,
-        "pnl": -1.93,
-        "staked": 24,
-        "bias": -0.069
+        "n": 32,
+        "w": 15,
+        "e": 16.4924,
+        "pnl": -4.34,
+        "staked": 32,
+        "bias": -0.1556
       },
       "sm:F_btts_yes": {
-        "n": 24,
-        "w": 12,
-        "e": 11.4765,
-        "pnl": 0.04,
-        "staked": 24,
-        "bias": 0.069
+        "n": 32,
+        "w": 17,
+        "e": 15.5076,
+        "pnl": 1.4,
+        "staked": 32,
+        "bias": 0.1556
       }
     }
   },
@@ -198,10 +198,10 @@
       "stakeTier": "moderada",
       "stakeReason": "Convicção moderada (6.3% de 114€ · 📈 Expansão · Fund. 70)",
       "createdAt": 1798649163245,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "score": "73 - 80",
+      "settledAt": 1798679018412,
+      "pnl": 9.52,
       "closeOdd": 2.36,
       "clv": 0
     },
@@ -254,10 +254,10 @@
       "stakeTier": "moderada",
       "stakeReason": "Convicção moderada (7.2% de 114€ · 📈 Expansão · Fund. 68)",
       "createdAt": 1798649163245,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "score": "1 - 3",
+      "settledAt": 1798679018412,
+      "pnl": 6.16,
       "closeOdd": 1.77,
       "clv": 0
     },
@@ -310,10 +310,10 @@
       "stakeTier": "moderada",
       "stakeReason": "Convicção moderada (5.5% de 114€ · 📈 Expansão · Fund. 45)",
       "createdAt": 1798649163245,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "RED",
+      "score": "0 - 4",
+      "settledAt": 1798679018412,
+      "pnl": -6.5,
       "closeOdd": 2.4,
       "clv": 0,
       "startersSnap": [
@@ -435,10 +435,10 @@
       "stakeTier": "moderada",
       "stakeReason": "Convicção moderada (3.0% de 82€ · 🛡️ Defensivo · Fund. 58)",
       "createdAt": 1798649163245,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0
+      "status": "RED",
+      "score": "4 rem. baliza (4-0) · 2 - 0",
+      "settledAt": 1798679018412,
+      "pnl": -2.5
     },
     {
       "id": "sim_valor_1798649163245_rdr0",
@@ -486,10 +486,10 @@
       "stakeTier": "moderada",
       "stakeReason": "Convicção moderada (5.5% de 114€ · 📈 Expansão · Fund. 49)",
       "createdAt": 1798649163245,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0
+      "status": "RED",
+      "score": "19 cantos (10-9) · 2 - 2",
+      "settledAt": 1798679018412,
+      "pnl": -6.5
     },
     {
       "id": "sim_futebol_1798649163245_brgi",
@@ -537,10 +537,10 @@
       "stakeTier": "media",
       "stakeReason": "Convicção média (5.3% de 82€ · 🛡️ Defensivo · Fund. 64)",
       "createdAt": 1798649163245,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "score": "17 rem. baliza (7-10) · 2 - 5",
+      "settledAt": 1798679018412,
+      "pnl": 2.88,
       "startersSnap": [
         "Zion Suzuki",
         "Taylor Harwood-Bellis",
@@ -604,10 +604,10 @@
       "stakeTier": "moderada",
       "stakeReason": "Convicção moderada (5.5% de 114€ · 📈 Expansão · Fund. 54)",
       "createdAt": 1798649163245,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "RED",
+      "score": "0 - 2",
+      "settledAt": 1798679018412,
+      "pnl": -6.5,
       "closeOdd": 3.54,
       "clv": 0
     },
@@ -660,10 +660,10 @@
       "stakeTier": "media",
       "stakeReason": "Convicção média (4.5% de 70€ · 🛡️ Defensivo · Fund. 92)",
       "createdAt": 1798649163245,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "score": "1 - 2",
+      "settledAt": 1798679018412,
+      "pnl": 1.68,
       "closeOdd": 1.56,
       "clv": 0
     },
@@ -716,10 +716,10 @@
       "stakeTier": "alta",
       "stakeReason": "Convicção alta (5.9% de 82€ · 🛡️ Defensivo · Fund. 84)",
       "createdAt": 1798649163245,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "score": "1 - 1",
+      "settledAt": 1798679018412,
+      "pnl": 2.7,
       "closeOdd": 1.54,
       "clv": 0,
       "startersSnap": [
@@ -5129,9 +5129,9 @@
       "title": "Dupla Estrategista Combinadas",
       "odd": 1.98,
       "pModel": 0.5905,
-      "stake": 3,
-      "stakeTier": "media",
-      "stakeReason": "Convicção média (4.3% de 71€ · 🛡️ Defensivo · Fund. 85)",
+      "stake": 2,
+      "stakeTier": "moderada",
+      "stakeReason": "Convicção moderada (3.1% de 71€ · 🛡️ Defensivo · Fund. 85)",
       "fundScore": 85,
       "createdAt": 1798659200884,
       "status": "PENDING",
@@ -5232,9 +5232,19 @@
           "status": "PENDING",
           "score": null,
           "closeOdd": 1.52,
-          "clv": 0
+          "clv": 0,
+          "startersSnap": [
+            "OG Anunoby",
+            "Karl-Anthony Towns",
+            "Josh Hart",
+            "Mikal Bridges",
+            "Jalen Brunson"
+          ]
         }
-      ]
+      ],
+      "recheckAt": 1798679021102,
+      "recheckStatus": "ADJUSTED",
+      "recheckNote": "stake 3.00€→2.00€"
     },
     {
       "id": "tk_combinadas_1798513131593_1",

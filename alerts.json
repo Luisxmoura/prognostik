@@ -1,6 +1,134 @@
 {
-  "updatedAt": 1798659206597,
+  "updatedAt": 1798679021954,
   "alerts": [
+    {
+      "id": "recheck_1798679021946",
+      "type": "recheck",
+      "at": 1798679021946,
+      "title": "🩺 Revisão pré-jogo: 1 ajustada(s) · 0 anulada(s)",
+      "body": "🔧 Dupla Estrategista Combinadas (stake 3.00€→2.00€)",
+      "badge": "🩺 Revisão"
+    },
+    {
+      "id": "gold_new_gold_ouro_2026-12-31",
+      "type": "gold",
+      "at": 1798679021946,
+      "title": "👑 Aposta de Ouro (2026-12-31)",
+      "body": "Dupla Hipótese Derby County ou Empate (1X) (Derby County - Blackburn Rovers · Championship) @1.46 · 🕒 Amanhã 15:00 · Prob. 77.1% · Fund. 85/100 · 4 agentes",
+      "badge": "👑 Aposta Ouro"
+    },
+    {
+      "id": "gold_new_gold_dob_2026-12-31",
+      "type": "gold",
+      "at": 1798679021946,
+      "title": "⚡ Dobradinha de Ouro @2.13 (2026-12-31)",
+      "body": "• Dupla Hipótese Derby County ou Empate (1X) (Derby County - Blackburn Rovers) @1.46 | • Mais de 8.5 cantos (Millwall - Wolverhampton Wanderers) @1.46 · Prob. 60.1% · Fund. 75/100",
+      "badge": "⚡ Dobradinha"
+    },
+    {
+      "id": "gold_new_gold_euro_2026-12-31",
+      "type": "gold",
+      "at": 1798679021946,
+      "title": "🎰 Euromilhões Prognostik @180.24 (2026-12-31)",
+      "body": "• Cardiff City +1.5 golos (Southampton - Cardiff City) @3.37 | • Stoke City +1.5 golos (West Bromwich Albion - Stoke City) @3.60 | • Vencedor Derby County (Derby County - Blackburn Rovers) @2.46 | • Vencedor West Ham United (Bristol City - West Ham United) @1.70 | • New York Knicks -4.5 (Utah Jazz - New York Knicks) @1.91 | • Vencedor Leeds United (Leeds United - Everton) @1.86 · 2€ → 360.48€ · Prob. 2.31% · Fund. 74/100",
+      "badge": "🎰 Euromilhões"
+    },
+    {
+      "id": "gold_set_gold_ouro_2026-12-30_GREEN",
+      "type": "gold_settled",
+      "at": 1798679021946,
+      "title": "🟢 Aposta de Ouro: GREEN (2026-12-30)",
+      "body": "Vencedor Arsenal (Fulham - Arsenal) @1.53 · 🏁 1 - 2",
+      "badge": "🟢 Ouro GREEN"
+    },
+    {
+      "id": "gold_set_gold_ouro_2026-12-29_GREEN",
+      "type": "gold_settled",
+      "at": 1798679021946,
+      "title": "🟢 Aposta de Ouro: GREEN (2026-12-29)",
+      "body": "Vencedor Arsenal (Fulham - Arsenal) @1.53 · 🏁 1 - 2",
+      "badge": "🟢 Ouro GREEN"
+    },
+    {
+      "id": "gold_set_gold_dob_2026-12-30_GREEN",
+      "type": "gold_settled",
+      "at": 1798679021946,
+      "title": "🟢 Dobradinha de Ouro: GREEN (2026-12-30)",
+      "body": "@2.37 · 🟢 Vencedor Arsenal (Fulham - Arsenal · 🏁 1 - 2) | 🟢 Dupla Hipótese Empate ou Alverca (X2) (Estoril - Alverca · 🏁 1 - 1)",
+      "badge": "🟢 Dobradinha GREEN"
+    },
+    {
+      "id": "gold_set_gold_euro_2026-12-30_RED",
+      "type": "gold_settled",
+      "at": 1798679021946,
+      "title": "🔴 Euromilhões Prognostik: RED (2026-12-30)",
+      "body": "@256.58 · 🔴 Crystal Palace +1.5 golos (Crystal Palace - Bournemouth · 🏁 0 - 2) | 🔴 Vencedor Alverca (Estoril - Alverca · 🏁 1 - 1) | 🟢 Ambas Marcam: Sim (BTTS) (Fulham - Arsenal · 🏁 1 - 2) | 🔴 Menos de 2.5 golos (Coventry City - Brentford · 🏁 1 - 3) | 🔴 Vencedor Newcastle United (Newcastle United - Nottingham Forest · 🏁 2 - 2) | 🟢 Vencedor KK Crvena zvezda (Paris Basketball - KK Crvena zvezda · 🏁 73 - 80)",
+      "badge": "🔴 Euromilhões RED"
+    },
+    {
+      "id": "set_sim_valor_1798649163245_fnta_GREEN",
+      "type": "settled",
+      "at": 1798679021946,
+      "title": "🟢 GREEN (+9.52€) — 💎 Caçador de Valor",
+      "body": "Vencedor KK Crvena zvezda (Paris Basketball - KK Crvena zvezda) · 🏁 73 - 80 · Banca 109.98€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_valor_1798649163245_4nqc_GREEN",
+      "type": "settled",
+      "at": 1798679021946,
+      "title": "🟢 GREEN (+6.16€) — 💎 Caçador de Valor",
+      "body": "Vencedor Brentford (Coventry City - Brentford) · 🏁 1 - 3 · Banca 109.98€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_valor_1798649163245_9r8y_RED",
+      "type": "settled",
+      "at": 1798679021946,
+      "title": "🔴 RED (-6.50€) — 💎 Caçador de Valor",
+      "body": "Dupla Hipótese Ipswich Town ou Empate (1X) (Ipswich Town - Chelsea) · 🏁 0 - 4 · Banca 109.98€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_futebol_1798649163245_1t8z_RED",
+      "type": "settled",
+      "at": 1798679021946,
+      "title": "🔴 RED (-2.50€) — ⚽ Especialista Futebol",
+      "body": "Mais de 7.5 remates à baliza (Manchester United - Sunderland) · 🏁 4 rem. baliza (4-0) · 2 - 0 · Banca 85.56€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_valor_1798649163245_rdr0_RED",
+      "type": "settled",
+      "at": 1798679021946,
+      "title": "🔴 RED (-6.50€) — 💎 Caçador de Valor",
+      "body": "Menos de 8.5 cantos (Newcastle United - Nottingham Forest) · 🏁 19 cantos (10-9) · 2 - 2 · Banca 109.98€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_futebol_1798649163245_brgi_GREEN",
+      "type": "settled",
+      "at": 1798679021946,
+      "title": "🟢 GREEN (+2.88€) — ⚽ Especialista Futebol",
+      "body": "Mais de 7.5 remates à baliza (Aston Villa - Liverpool) · 🏁 17 rem. baliza (7-10) · 2 - 5 · Banca 85.56€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_valor_1798649163245_xats_RED",
+      "type": "settled",
+      "at": 1798679021946,
+      "title": "🔴 RED (-6.50€) — 💎 Caçador de Valor",
+      "body": "Crystal Palace +1.5 golos (Crystal Palace - Bournemouth) · 🏁 0 - 2 · Banca 109.98€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "set_sim_conservador_1798649163245_bn5a_GREEN",
+      "type": "settled",
+      "at": 1798679021946,
+      "title": "🟢 GREEN (+1.68€) — 🛡️ O Conservador",
+      "body": "Vencedor Arsenal (Fulham - Arsenal) · 🏁 1 - 2 · Banca 71.22€",
+      "badge": "🟢 GREEN"
+    },
     {
       "id": "recheck_1798659206594",
       "type": "recheck",
@@ -72,134 +200,6 @@
       "title": "🚑 Baixa crítica: Toronto Raptors",
       "body": "Scottie Barnes (28.1 pts (25%) · 35 min · 0/5 tit.) — Out para Toronto Raptors - Washington Wizards",
       "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_79a6bc9f88e9fe5c3bd2da5b741ff0b6_home_jalen_smith",
-      "type": "injury",
-      "at": 1798649164991,
-      "title": "🚑 Baixa crítica: Chicago Bulls",
-      "body": "Jalen Smith (12.8 pts (11%) · 26 min · 0/5 tit.) — Out para Chicago Bulls - Boston Celtics",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_3a1916abebfd93832e2e4509c09135a8_home_darryn_peterson",
-      "type": "injury",
-      "at": 1798649164991,
-      "title": "🚑 Baixa crítica: Utah Jazz",
-      "body": "Darryn Peterson (15.6 pts (14%) · 31 min · 0/5 tit.) — Out para Utah Jazz - New York Knicks",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "eod_retro_2026-12-30",
-      "type": "retrospective",
-      "at": 1798602864412,
-      "title": "🌙 Retrospetiva (2026-12-30): 7G/5R (+26.65€)",
-      "body": "Banca combinada 430.99€ · Revisão: 0✅ 0🔧 0🚫",
-      "badge": "🌙 Retrospetiva"
-    },
-    {
-      "id": "gold_new_gold_ouro_2026-12-30",
-      "type": "gold",
-      "at": 1798598561901,
-      "title": "👑 Aposta de Ouro (2026-12-30)",
-      "body": "Vencedor Arsenal (Fulham - Arsenal · EPL) @1.53 · 🕒 Hoje 19:30 · Prob. 73.4% · Fund. 92/100 · 4 agentes",
-      "badge": "👑 Aposta Ouro"
-    },
-    {
-      "id": "gold_new_gold_dob_2026-12-30",
-      "type": "gold",
-      "at": 1798598561901,
-      "title": "⚡ Dobradinha de Ouro @2.37 (2026-12-30)",
-      "body": "• Vencedor Arsenal (Fulham - Arsenal) @1.53 | • Dupla Hipótese Empate ou Alverca (X2) (Estoril - Alverca) @1.55 · Prob. 51.8% · Fund. 87/100",
-      "badge": "⚡ Dobradinha"
-    },
-    {
-      "id": "gold_new_gold_euro_2026-12-30",
-      "type": "gold",
-      "at": 1798598561901,
-      "title": "🎰 Euromilhões Prognostik @256.58 (2026-12-30)",
-      "body": "• Crystal Palace +1.5 golos (Crystal Palace - Bournemouth) @3.09 | • Vencedor Alverca (Estoril - Alverca) @2.80 | • Ambas Marcam: Sim (BTTS) (Fulham - Arsenal) @2.53 | • Menos de 2.5 golos (Coventry City - Brentford) @2.48 | • Vencedor Newcastle United (Newcastle United - Nottingham Forest) @2.24 | • Vencedor KK Crvena zvezda (Paris Basketball - KK Crvena zvezda) @2.11 · 2€ → 513.16€ · Prob. 1.33% · Fund. 65/100",
-      "badge": "🎰 Euromilhões"
-    },
-    {
-      "id": "gold_set_gold_ouro_2026-12-28_RED",
-      "type": "gold_settled",
-      "at": 1798598561901,
-      "title": "🔴 Aposta de Ouro: RED (2026-12-28)",
-      "body": "Vencedor Manchester City (Everton - Manchester City) @1.72 · 🏁 0 - 0",
-      "badge": "🔴 Ouro RED"
-    },
-    {
-      "id": "gold_set_gold_dob_2026-12-29_RED",
-      "type": "gold_settled",
-      "at": 1798598561901,
-      "title": "🔴 Dobradinha de Ouro: RED (2026-12-29)",
-      "body": "@2.23 · ⏳ Vencedor Arsenal (Fulham - Arsenal) | 🔴 Vencedor West Bromwich Albion (West Bromwich Albion - Preston North End · 🏁 0 - 6)",
-      "badge": "🔴 Dobradinha RED"
-    },
-    {
-      "id": "gold_set_gold_euro_2026-12-29_RED",
-      "type": "gold_settled",
-      "at": 1798598561901,
-      "title": "🔴 Euromilhões Prognostik: RED (2026-12-29)",
-      "body": "@352.63 · 🔴 Vencedor Lincoln City (Burnley - Lincoln City · 🏁 1 - 0) | ⏳ Ambas Marcam: Sim (BTTS) (Fulham - Arsenal) | 🔴 Ambas Marcam: Sim (BTTS) (Norwich City - Charlton Athletic · 🏁 1 - 0) | 🟢 Vencedor West Ham United (Southampton - West Ham United · 🏁 0 - 3) | 🟢 Vencedor Stoke City (Bristol City - Stoke City · 🏁 0 - 3) | ⏳ Vencedor Alverca (Estoril - Alverca)",
-      "badge": "🔴 Euromilhões RED"
-    },
-    {
-      "id": "set_sim_valor_1798563321350_5upy_GREEN",
-      "type": "settled",
-      "at": 1798598561901,
-      "title": "🟢 GREEN (+6.93€) — 💎 Caçador de Valor",
-      "body": "Dupla Hipótese Watford ou Empate (1X) (Watford - Wolverhampton Wanderers) · 🏁 0 - 0 · Banca 113.80€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_valor_1798563321350_von7_GREEN",
-      "type": "settled",
-      "at": 1798598561901,
-      "title": "🟢 GREEN (+6.66€) — 💎 Caçador de Valor",
-      "body": "Menos de 2.5 golos (Norwich City - Charlton Athletic) · 🏁 1 - 0 · Banca 113.80€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_valor_1798563321350_yks7_GREEN",
-      "type": "settled",
-      "at": 1798598561901,
-      "title": "🟢 GREEN (+10.53€) — 💎 Caçador de Valor",
-      "body": "Vencedor Dubai Basketball (Real Madrid - Dubai Basketball) · 🏁 88 - 102 · Banca 113.80€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_futebol_1798563321350_8soh_RED",
-      "type": "settled",
-      "at": 1798598561901,
-      "title": "🔴 RED (-3.00€) — ⚽ Especialista Futebol",
-      "body": "Mais de 8.5 remates à baliza (Hull City - Leeds United) · 🏁 8 rem. baliza (2-6) · 0 - 5 · Banca 82.48€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_valor_1798563321350_h4fr_GREEN",
-      "type": "settled",
-      "at": 1798598561901,
-      "title": "🟢 GREEN (+5.76€) — 💎 Caçador de Valor",
-      "body": "Menos de 3.5 cartões (Everton - Manchester City) · 🏁 2 cartões (0-2) · 0 - 0 · Banca 113.80€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_futebol_1798563321350_cqym_RED",
-      "type": "settled",
-      "at": 1798598561901,
-      "title": "🔴 RED (-3.00€) — ⚽ Especialista Futebol",
-      "body": "Mais de 10.5 cantos (Tottenham Hotspur - Brighton and Hove Albion) · 🏁 7 cantos (3-4) · 1 - 1 · Banca 82.48€",
-      "badge": "🔴 RED"
-    },
-    {
-      "id": "set_sim_futebol_1798374877589_cvq6_RED",
-      "type": "settled",
-      "at": 1798598561901,
-      "title": "🔴 RED (-2.50€) — ⚽ Especialista Futebol",
-      "body": "DNB Lincoln City (Empate Anula) (Burnley - Lincoln City) · 🏁 1 - 0 · Banca 82.48€",
-      "badge": "🔴 RED"
     }
   ]
 }
