@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798736242923,
+  "updatedAt": 1798739735231,
   "bankStart": 100,
   "bankCurrent": 41.72,
   "model": {
@@ -312,7 +312,17 @@
       "settledAt": null,
       "pnl": 0,
       "closeOdd": 1.85,
-      "clv": 0
+      "clv": 0,
+      "startersSnap": [
+        "Ivica Zubac",
+        "Andrew Nembhard",
+        "Pascal Siakam",
+        "Aaron Nesmith",
+        "Kelly Oubre Jr."
+      ],
+      "recheckAt": 1798739732262,
+      "recheckStatus": "CONFIRMED",
+      "recheckNote": "Confirmada (onze, lesões e odd estáveis)"
     },
     {
       "id": "sim_valor_1798736239320_7jhc",
@@ -419,12 +429,15 @@
       "stakeTier": "media",
       "stakeReason": "Convicção média (9.9% de 116€ · 📈 Expansão · Fund. 84)",
       "createdAt": 1798736239320,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
+      "status": "VOID",
+      "score": "Anulada na revisão (nova baixa crítica no onze)",
+      "settledAt": 1798739732262,
       "pnl": 0,
       "closeOdd": 1.94,
-      "clv": 0
+      "clv": 0,
+      "recheckAt": 1798739732262,
+      "recheckStatus": "CANCELLED",
+      "recheckNote": "nova baixa crítica no onze"
     },
     {
       "id": "sim_valor_1798736239320_wztn",
@@ -480,7 +493,17 @@
       "settledAt": null,
       "pnl": 0,
       "closeOdd": 1.95,
-      "clv": 0
+      "clv": 0,
+      "startersSnap": [
+        "Jarrett Allen",
+        "Evan Mobley",
+        "James Harden",
+        "Donovan Mitchell",
+        "Sam Merrill"
+      ],
+      "recheckAt": 1798739732262,
+      "recheckStatus": "CONFIRMED",
+      "recheckNote": "Confirmada (onze, lesões e odd estáveis)"
     },
     {
       "id": "sim_basket_1798736239320_cubl",

@@ -9,8 +9,8 @@
   "stats": {
     "greens": 17,
     "reds": 14,
-    "voids": 0,
-    "pending": 6,
+    "voids": 1,
+    "pending": 5,
     "staked": 239.84,
     "pnl": 16.42,
     "roi": 0.0685,
@@ -38,7 +38,7 @@
       "B|h2h|mid": 0.95,
       "F|h2h|dog": 1.55,
       "F|h2h|mid": 1.55,
-      "B|spreads|mid": 1.517,
+      "B|spreads|mid": 1.55,
       "F|btts|dog": 0.95,
       "F|dnb|dog": 0.95,
       "F|h2h|fav": 0.95,
@@ -772,7 +772,7 @@
   "journal": [
     {
       "date": "2026-12-31",
-      "at": 1798736240587,
+      "at": 1798739733461,
       "settled": 6,
       "greens": 3,
       "reds": 3,
@@ -789,14 +789,14 @@
         "5 resolvidas agora: 2G / 3R (-3.82€)."
       ],
       "changes": [
+        "Basquetebol · Handicap/Spread · odds 1.50–2.15: ajuste ROI (+63.2% em 4j) → peso 1.55",
         "Basquetebol · Handicap/Spread · odds 1.50–2.15: ajuste ROI (+63.2% em 4j) → peso 1.52",
         "Basquetebol · Vencedor · underdogs >2.15: ajuste ROI (+94.3% em 4j) → peso 1.55",
         "Basquetebol · Handicap/Spread · odds 1.50–2.15: ajuste ROI (+63.2% em 4j) → peso 1.43",
         "Basquetebol · Vencedor · underdogs >2.15: ajuste ROI (+94.3% em 4j) → peso 1.52",
         "Basquetebol · Handicap/Spread · odds 1.50–2.15: ajuste ROI (+63.2% em 4j) → peso 1.35",
         "🧠 Gradiente IA: +0 aposta(s) própria(s) e +6 observada(s) (shadow)",
-        "Basquetebol · Vencedor · underdogs >2.15: ajuste ROI (+94.3% em 4j) → peso 1.43",
-        "Basquetebol · Handicap/Spread · odds 1.50–2.15: ajuste ROI (+63.2% em 4j) → peso 1.27"
+        "Basquetebol · Vencedor · underdogs >2.15: ajuste ROI (+94.3% em 4j) → peso 1.43"
       ]
     },
     {

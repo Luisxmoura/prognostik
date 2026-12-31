@@ -1,6 +1,14 @@
 {
-  "updatedAt": 1798736240610,
+  "updatedAt": 1798739733485,
   "alerts": [
+    {
+      "id": "recheck_1798739733484",
+      "type": "recheck",
+      "at": 1798739733484,
+      "title": "🩺 Revisão pré-jogo: 0 ajustada(s) · 1 anulada(s)",
+      "body": "🚫 Atlanta Hawks -10.5 (nova baixa crítica no onze)",
+      "badge": "🩺 Revisão"
+    },
     {
       "id": "conv_sim_basket_1798736239320_cubl",
       "type": "conviction",
@@ -192,14 +200,6 @@
       "title": "🟢 GREEN (+2.88€) — ⚽ Especialista Futebol",
       "body": "Mais de 7.5 remates à baliza (Aston Villa - Liverpool) · 🏁 17 rem. baliza (7-10) · 2 - 5 · Banca 85.56€",
       "badge": "🟢 GREEN"
-    },
-    {
-      "id": "set_sim_valor_1798649163245_xats_RED",
-      "type": "settled",
-      "at": 1798679021946,
-      "title": "🔴 RED (-6.50€) — 💎 Caçador de Valor",
-      "body": "Crystal Palace +1.5 golos (Crystal Palace - Bournemouth) · 🏁 0 - 2 · Banca 109.98€",
-      "badge": "🔴 RED"
     }
   ]
 }
