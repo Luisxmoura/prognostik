@@ -10,14 +10,14 @@
     "greens": 17,
     "reds": 14,
     "voids": 0,
-    "pending": 0,
+    "pending": 6,
     "staked": 239.84,
     "pnl": 16.42,
     "roi": 0.0685,
     "winRate": 0.5484,
-    "clvAvg": 0.0027,
-    "clvCount": 28,
-    "clvBeatRate": 0.1429
+    "clvAvg": 0.0022,
+    "clvCount": 34,
+    "clvBeatRate": 0.1176
   },
   "strategy": {
     "minProb": 0.38,
@@ -34,11 +34,11 @@
     "mode": "singles",
     "weights": {
       "B|h2h|fav": 1.04,
-      "B|h2h|dog": 1.517,
+      "B|h2h|dog": 1.55,
       "B|h2h|mid": 0.95,
       "F|h2h|dog": 1.55,
       "F|h2h|mid": 1.55,
-      "B|spreads|mid": 1.35,
+      "B|spreads|mid": 1.517,
       "F|btts|dog": 0.95,
       "F|dnb|dog": 0.95,
       "F|h2h|fav": 0.95,
@@ -772,7 +772,7 @@
   "journal": [
     {
       "date": "2026-12-31",
-      "at": 1798709262128,
+      "at": 1798736240587,
       "settled": 6,
       "greens": 3,
       "reds": 3,
@@ -782,21 +782,21 @@
       "lessons": [
         "Calibração: 17G vs 16.8 esperados em 31 apostas (equilibrado).",
         "Brier IA 0.231 vs Mercado 0.229 (31 próprias + 486 observadas).",
-        "CLV médio: +0.3% em 28 apostas (14% acima do fecho).",
+        "CLV médio: +0.2% em 34 apostas (12% acima do fecho).",
         "Gestão de banca 📈 Expansão (116.42€): stakes 6.50€–14.00€ · até 6 apostas/dia.",
         "1 resolvidas agora: 1G / 0R (+6.44€).",
         "Drawdown de 14.4%: stake reduzida para proteger banca.",
         "5 resolvidas agora: 2G / 3R (-3.82€)."
       ],
       "changes": [
+        "Basquetebol · Handicap/Spread · odds 1.50–2.15: ajuste ROI (+63.2% em 4j) → peso 1.52",
+        "Basquetebol · Vencedor · underdogs >2.15: ajuste ROI (+94.3% em 4j) → peso 1.55",
+        "Basquetebol · Handicap/Spread · odds 1.50–2.15: ajuste ROI (+63.2% em 4j) → peso 1.43",
         "Basquetebol · Vencedor · underdogs >2.15: ajuste ROI (+94.3% em 4j) → peso 1.52",
         "Basquetebol · Handicap/Spread · odds 1.50–2.15: ajuste ROI (+63.2% em 4j) → peso 1.35",
         "🧠 Gradiente IA: +0 aposta(s) própria(s) e +6 observada(s) (shadow)",
         "Basquetebol · Vencedor · underdogs >2.15: ajuste ROI (+94.3% em 4j) → peso 1.43",
-        "Basquetebol · Handicap/Spread · odds 1.50–2.15: ajuste ROI (+63.2% em 4j) → peso 1.27",
-        "Basquetebol · Vencedor · underdogs >2.15: ajuste ROI (+94.3% em 4j) → peso 1.35",
-        "Basquetebol · Handicap/Spread · odds 1.50–2.15: ajuste ROI (+63.2% em 4j) → peso 1.20",
-        "Basquetebol · Handicap/Spread · odds 1.50–2.15: peso 1.03 → 1.07 ↑ (GREEN)"
+        "Basquetebol · Handicap/Spread · odds 1.50–2.15: ajuste ROI (+63.2% em 4j) → peso 1.27"
       ]
     },
     {
