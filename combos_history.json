@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798786574264,
+  "updatedAt": 1798821834921,
   "days": [
     {
       "date": "2027-01-01",
@@ -806,8 +806,8 @@
               "label": "Mais de 8.5 cantos",
               "odd": 1.46,
               "pModel": 0.779,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "12 cantos (3-9) · 2 - 0"
             }
           ]
         },

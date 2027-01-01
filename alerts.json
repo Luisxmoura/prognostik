@@ -1,6 +1,14 @@
 {
-  "updatedAt": 1798786574297,
+  "updatedAt": 1798821834937,
   "alerts": [
+    {
+      "id": "set_sim_conservador_1798777089536_7kz0_GREEN",
+      "type": "settled",
+      "at": 1798821834936,
+      "title": "🟢 GREEN (+1.84€) — 🛡️ O Conservador",
+      "body": "Mais de 8.5 cantos (Millwall - Wolverhampton Wanderers) · 🏁 12 cantos (3-9) · 2 - 0 · Banca 73.06€",
+      "badge": "🟢 GREEN"
+    },
     {
       "id": "eod_retro_2027-01-01",
       "type": "retrospective",
@@ -192,14 +200,6 @@
       "title": "🩺 Revisão pré-jogo: 1 ajustada(s) · 0 anulada(s)",
       "body": "🔧 Dupla Estrategista Combinadas (stake 3.00€→2.00€)",
       "badge": "🩺 Revisão"
-    },
-    {
-      "id": "gold_new_gold_ouro_2026-12-31",
-      "type": "gold",
-      "at": 1798679021946,
-      "title": "👑 Aposta de Ouro (2026-12-31)",
-      "body": "Dupla Hipótese Derby County ou Empate (1X) (Derby County - Blackburn Rovers · Championship) @1.46 · 🕒 Amanhã 15:00 · Prob. 77.1% · Fund. 85/100 · 4 agentes",
-      "badge": "👑 Aposta Ouro"
     }
   ]
 }

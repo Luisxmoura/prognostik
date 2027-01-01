@@ -1,16 +1,16 @@
 {
-  "updatedAt": 1798786574297,
+  "updatedAt": 1798821836149,
   "bankStart": 100,
-  "bankCurrent": 15.85,
+  "bankCurrent": 17.69,
   "model": {
     "version": 1,
-    "settledCount": 1095,
-    "greens": 544,
-    "reds": 551,
+    "settledCount": 1110,
+    "greens": 551,
+    "reds": 559,
     "voids": 74,
-    "brierSum": 254.781382,
-    "brierBaseSum": 253.512212,
-    "slope": 0.9699,
+    "brierSum": 259.049213,
+    "brierBaseSum": 257.930039,
+    "slope": 0.9544,
     "buckets": {
       "sp:B": {
         "n": 490,
@@ -29,12 +29,12 @@
         "bias": 0.003
       },
       "od:mid": {
-        "n": 620,
-        "w": 327,
-        "e": 323.4391,
-        "pnl": -7.29,
-        "staked": 620,
-        "bias": 0.0228
+        "n": 627,
+        "w": 330,
+        "e": 327.1181,
+        "pnl": -8.37,
+        "staked": 627,
+        "bias": 0.0182
       },
       "sm:B_totals_over": {
         "n": 108,
@@ -53,20 +53,20 @@
         "bias": 0
       },
       "od:dog": {
-        "n": 341,
-        "w": 117,
-        "e": 108.2225,
-        "pnl": 31.79,
-        "staked": 341,
-        "bias": 0.1163
+        "n": 347,
+        "w": 120,
+        "e": 110.165,
+        "pnl": 35.44,
+        "staked": 347,
+        "bias": 0.1281
       },
       "od:fav": {
-        "n": 134,
-        "w": 100,
-        "e": 99.6378,
-        "pnl": -1.86,
-        "staked": 134,
-        "bias": 0.0133
+        "n": 136,
+        "w": 101,
+        "e": 101.0701,
+        "pnl": -2.5,
+        "staked": 136,
+        "bias": -0.0025
       },
       "sm:B_spreads": {
         "n": 110,
@@ -77,91 +77,91 @@
         "bias": 0
       },
       "sp:F": {
-        "n": 589,
-        "w": 291,
-        "e": 278.2993,
-        "pnl": 30.23,
-        "staked": 589,
-        "bias": 0.0856
+        "n": 602,
+        "w": 297,
+        "e": 284.3531,
+        "pnl": 32.8,
+        "staked": 602,
+        "bias": 0.0834
       },
       "sm:F_dc": {
-        "n": 112,
-        "w": 76,
-        "e": 68.0201,
-        "pnl": 15.01,
-        "staked": 112,
-        "bias": 0.2819
+        "n": 114,
+        "w": 77,
+        "e": 69.2769,
+        "pnl": 14.85,
+        "staked": 114,
+        "bias": 0.2684
       },
       "sm:F_totals_under": {
-        "n": 62,
-        "w": 31,
-        "e": 30.0892,
-        "pnl": 2.38,
-        "staked": 62,
-        "bias": 0.0533
+        "n": 63,
+        "w": 32,
+        "e": 30.5642,
+        "pnl": 3.4,
+        "staked": 63,
+        "bias": 0.0828
       },
       "sm:F_totals_over": {
-        "n": 62,
+        "n": 63,
         "w": 31,
-        "e": 31.9108,
-        "pnl": -1.02,
-        "staked": 62,
-        "bias": -0.0533
+        "e": 32.4358,
+        "pnl": -2.02,
+        "staked": 63,
+        "bias": -0.0828
       },
       "sm:F_h2h": {
-        "n": 180,
-        "w": 60,
-        "e": 59.9996,
-        "pnl": 11.01,
-        "staked": 180,
+        "n": 183,
+        "w": 61,
+        "e": 60.9996,
+        "pnl": 11.62,
+        "staked": 183,
         "bias": 0
       },
       "sm:F_dnb": {
-        "n": 65,
-        "w": 35,
-        "e": 34.0084,
-        "pnl": -0.72,
-        "staked": 65,
-        "bias": 0.0557
+        "n": 67,
+        "w": 36,
+        "e": 35.0084,
+        "pnl": -0.07,
+        "staked": 67,
+        "bias": 0.0541
       },
       "sm:F_team_totals": {
-        "n": 44,
-        "w": 26,
-        "e": 22.2712,
-        "pnl": 6.51,
-        "staked": 44,
-        "bias": 0.296
+        "n": 46,
+        "w": 27,
+        "e": 23.0682,
+        "pnl": 7.9,
+        "staked": 46,
+        "bias": 0.3001
       },
       "sm:F_btts_no": {
-        "n": 32,
-        "w": 15,
-        "e": 16.4924,
-        "pnl": -4.34,
-        "staked": 32,
-        "bias": -0.1556
+        "n": 33,
+        "w": 16,
+        "e": 16.9508,
+        "pnl": -3.28,
+        "staked": 33,
+        "bias": -0.0966
       },
       "sm:F_btts_yes": {
-        "n": 32,
+        "n": 33,
         "w": 17,
-        "e": 15.5076,
-        "pnl": 1.4,
-        "staked": 32,
-        "bias": 0.1556
+        "e": 16.0492,
+        "pnl": 0.4,
+        "staked": 33,
+        "bias": 0.0966
       },
       "sp:T": {
-        "n": 16,
-        "w": 8,
-        "e": 8,
-        "pnl": 2.37,
-        "staked": 16,
+        "n": 18,
+        "w": 9,
+        "e": 9,
+        "pnl": 1.73,
+        "staked": 18,
         "bias": 0
       },
       "sm:T_h2h": {
-        "n": 16,
-        "w": 8,
-        "e": 8,
-        "pnl": 2.37,
-        "staked": 16,
+        "n": 18,
+        "w": 9,
+        "e": 9,
+        "pnl": 1.73,
+        "staked": 18,
         "bias": 0
       }
     }
@@ -213,10 +213,10 @@
       "stakeTier": "media",
       "stakeReason": "Convicção média (5.5% de 71€ · 🛡️ Defensivo · Fund. 65)",
       "createdAt": 1798777089536,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "GREEN",
+      "score": "12 cantos (3-9) · 2 - 0",
+      "settledAt": 1798821805836,
+      "pnl": 1.84,
       "startersSnap": [
         "Lukas Jensen",
         "Jake Cooper",
@@ -5836,7 +5836,7 @@
           "clv": 0
         }
       ],
-      "recheckAt": 1798777107421,
+      "recheckAt": 1798821832889,
       "recheckStatus": "CONFIRMED",
       "recheckNote": "Confirmada (onzes, lesões e odds estáveis)"
     },
