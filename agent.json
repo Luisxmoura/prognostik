@@ -24,7 +24,7 @@
     "minEdge": -0.008,
     "minOdd": 1.45,
     "maxOdd": 3.6,
-    "stakePct": 0.0361,
+    "stakePct": 0.0307,
     "picksPerDay": 5,
     "sports": [
       "B",
@@ -61,29 +61,29 @@
       "w": 6,
       "pnl": -14.18
     },
-    "totalUpdates": 32,
-    "lastLearnedAt": 1798777089528
+    "totalUpdates": 33,
+    "lastLearnedAt": 1798786574210
   },
   "brain": {
     "pillarWeights": {
-      "form": 1.037,
-      "off": 1.122,
-      "def": 1.135,
-      "home": 1.154,
-      "inj": 1.049,
-      "h2hRest": 1.225
+      "form": 1.042,
+      "off": 1.132,
+      "def": 1.124,
+      "home": 1.134,
+      "inj": 1.102,
+      "h2hRest": 1.222
     },
     "leagueWeights": {
       "Basketball Euroleague": 0.971,
-      "NBA": 0.7,
+      "NBA": 0.702,
       "Championship": 1.029,
       "Belgium First Div": 0.91,
       "EPL": 0.835,
       "Primeira Liga - Portugal": 0.925
     },
     "marketWeights": {
-      "B|h2h": 0.832,
-      "B|totals": 0.832,
+      "B|h2h": 0.833,
+      "B|totals": 0.822,
       "F|h2h": 0.907,
       "F|dnb": 0.915,
       "F|dc": 1,
@@ -94,13 +94,13 @@
       "F|cards": 0.994,
       "F|corners": 0.962
     },
-    "brierModel": 124.622244,
-    "brierMarket": 123.59772,
-    "logLossModel": 352.629622,
-    "logLossMarket": 350.516918,
-    "evalCount": 540,
+    "brierModel": 125.507168,
+    "brierMarket": 124.479351,
+    "logLossModel": 354.980086,
+    "logLossMarket": 352.861145,
+    "evalCount": 543,
     "ownEvalCount": 35,
-    "shadowEvalCount": 505,
+    "shadowEvalCount": 508,
     "episodicMemory": [
       {
         "date": "2026-12-31",
@@ -733,7 +733,10 @@
       "sh:676fea61db81a60da331758e3f6c434b:h2h:home:",
       "sh:b7ccf8b2dade04b0ca055b43a1591b9b:spreads:home:5",
       "sh:b7ccf8b2dade04b0ca055b43a1591b9b:totals:under:225.5",
-      "sh:b7ccf8b2dade04b0ca055b43a1591b9b:h2h:home:"
+      "sh:b7ccf8b2dade04b0ca055b43a1591b9b:h2h:home:",
+      "sh:3d321437ea99e86cb237f71333fad8fc:totals:under:213.5",
+      "sh:3d321437ea99e86cb237f71333fad8fc:h2h:home:",
+      "sh:3d321437ea99e86cb237f71333fad8fc:h2h:away:"
     ]
   },
   "bankHistory": [
@@ -801,7 +804,7 @@
   "journal": [
     {
       "date": "2027-01-01",
-      "at": 1798777109692,
+      "at": 1798786574210,
       "settled": 1,
       "greens": 0,
       "reds": 1,
@@ -810,13 +813,15 @@
       "bank": 85.42,
       "lessons": [
         "Calibração: 17G vs 19.0 esperados em 35 apostas (equilibrado).",
-        "Brier IA 0.231 vs Mercado 0.229 (35 próprias + 505 observadas).",
+        "Brier IA 0.231 vs Mercado 0.229 (35 próprias + 508 observadas).",
         "CLV médio: +0.2% em 34 apostas (12% acima do fecho).",
         "Drawdown de 33.5%: stake reduzida para proteger banca.",
         "Gestão de banca 🛡️ Defensivo (85.42€): stakes 2.50€–6.00€ · até 4 apostas/dia.",
         "1 resolvidas agora: 0G / 1R (-5.00€)."
       ],
       "changes": [
+        "🧠 Gradiente IA: +0 aposta(s) própria(s) e +3 observada(s) (shadow)",
+        "Stake base 3.6% → 3.1% (🛡️ Defensivo)",
         "Stake base 4.3% → 3.6% (🛡️ Defensivo)",
         "Basquetebol · Vencedor · underdogs >2.15: peso 1.55 → 1.50 ↓ (RED)",
         "🧠 Gradiente IA: +1 aposta(s) própria(s) e +8 observada(s) (shadow)",
