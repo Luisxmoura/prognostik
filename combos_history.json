@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798821834921,
+  "updatedAt": 1798822996520,
   "days": [
     {
       "date": "2027-01-01",
@@ -153,8 +153,8 @@
               "label": "Vencedor Queens Park Rangers",
               "odd": 2.54,
               "pModel": 0.4218,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "0 - 1"
             },
             {
               "key": "3bdf7c83e4ff46b90b26ac63815eebb5:h2h:home:",
@@ -322,9 +322,9 @@
           "avgFund": 79,
           "stake": 2,
           "potentialReturn": 631.14,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -2,
+          "status": "RED",
+          "settledAt": 1798822985798,
           "legs": [
             {
               "key": "5b81cd2df3e19c274d7ffdd0519c5c16:team_totals:away_over:1.5",
@@ -343,8 +343,8 @@
               "odd": 3.37,
               "pModel": 0.4536,
               "fundScore": 63,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "2 - 1"
             },
             {
               "key": "21f498137d04d93d35bf418f2a99467a:team_totals:away_over:1.5",
@@ -653,8 +653,8 @@
               "label": "Vencedor Queens Park Rangers",
               "odd": 2.54,
               "pModel": 0.4243,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "0 - 1"
             },
             {
               "key": "08cff1d61a4e243b19aa2953d8cae7d2:h2h:home:",
@@ -752,10 +752,10 @@
             "Defesa (golos sofr./j): 0.8 vs 1.6"
           ],
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "score": null,
-          "settledAt": null
+          "pnl": 4.6,
+          "status": "GREEN",
+          "score": "1 - 1",
+          "settledAt": 1798822985798
         },
         "dobradinha": {
           "id": "gold_dob_2026-12-31",
@@ -767,9 +767,9 @@
           "ev": 0.2797,
           "avgFund": 75,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": 11.32,
+          "status": "GREEN",
+          "settledAt": 1798822985798,
           "legs": [
             {
               "key": "9db614aa2f2d00917bc7e7b8f09b820c:dc:dc1x:",
@@ -787,8 +787,8 @@
               "label": "Dupla Hipótese Derby County ou Empate (1X)",
               "odd": 1.46,
               "pModel": 0.7713,
-              "status": "PENDING",
-              "score": null
+              "status": "GREEN",
+              "score": "1 - 1"
             },
             {
               "key": "3db4d9ab526996b32653b5a59ab623f0:corners:over:8.5",

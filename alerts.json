@@ -1,6 +1,78 @@
 {
-  "updatedAt": 1798821834937,
+  "updatedAt": 1798822996540,
   "alerts": [
+    {
+      "id": "gold_set_gold_ouro_2026-12-31_GREEN",
+      "type": "gold_settled",
+      "at": 1798822996533,
+      "title": "🟢 Aposta de Ouro: GREEN (2026-12-31)",
+      "body": "Dupla Hipótese Derby County ou Empate (1X) (Derby County - Blackburn Rovers) @1.46 · 🏁 1 - 1",
+      "badge": "🟢 Ouro GREEN"
+    },
+    {
+      "id": "gold_set_gold_dob_2026-12-31_GREEN",
+      "type": "gold_settled",
+      "at": 1798822996533,
+      "title": "🟢 Dobradinha de Ouro: GREEN (2026-12-31)",
+      "body": "@2.13 · 🟢 Dupla Hipótese Derby County ou Empate (1X) (Derby County - Blackburn Rovers · 🏁 1 - 1) | 🟢 Mais de 8.5 cantos (Millwall - Wolverhampton Wanderers · 🏁 12 cantos (3-9) · 2 - 0)",
+      "badge": "🟢 Dobradinha GREEN"
+    },
+    {
+      "id": "gold_set_gold_euro_2027-01-01_RED",
+      "type": "gold_settled",
+      "at": 1798822996533,
+      "title": "🔴 Euromilhões Prognostik: RED (2027-01-01)",
+      "body": "@315.57 · 🔴 Cardiff City +1.5 golos (Southampton - Cardiff City · 🏁 2 - 1) | ⏳ Nice +1.5 golos (AS Monaco - Nice) | ⏳ Vencedor Marseille (Brest - Marseille) | ⏳ Vencedor Nottingham Forest (Nottingham Forest - Fulham) | ⏳ Vencedor Cagliari (Cagliari - Genoa) | ⏳ Vencedor Lorient (Lorient - Auxerre)",
+      "badge": "🔴 Euromilhões RED"
+    },
+    {
+      "id": "batch_valor_2027-01-01_sim_valor_1798822995808_2zle",
+      "type": "conviction",
+      "at": 1798822996533,
+      "title": "💎 Caçador de Valor — Previsões de Hoje (5 · por convicção & confiança)",
+      "body": "• Boston Celtics -8.5 (Utah Jazz - Boston Celtics · Amanhã 02:40) @1.94 · Stake 6.00€ · 🛡️ Moderada · Conf. 92%\n• Philadelphia 76ers -13.5 (Milwaukee Bucks - Philadelphia 76ers · Amanhã 01:10) @1.97 · Stake 6.00€ · 🛡️ Moderada · Conf. 92%\n• Detroit Pistons -6.5 (Detroit Pistons - Orlando Magic · Amanhã 00:40) @1.94 · Stake 6.00€ · 🛡️ Moderada · Conf. 84%\n• Menos de 217.5 pontos (Washington Wizards - San Antonio Spurs · Hoje 22:10) @1.92 · Stake 5.00€ · 🛡️ Moderada · Conf. 62%\n• Menos de 219.5 pontos (Toronto Raptors - Los Angeles Clippers · Amanhã 00:40) @1.92 · Stake 5.00€ · 🛡️ Moderada · Conf. 60%",
+      "badge": "🩺 Pré-jogo"
+    },
+    {
+      "id": "set_sim_conservador_1798777089536_rylh_GREEN",
+      "type": "settled",
+      "at": 1798822996533,
+      "title": "🟢 GREEN (+1.40€) — 🛡️ O Conservador",
+      "body": "DNB West Ham United (Empate Anula) (Bristol City - West Ham United) · 🏁 1 - 2 · Banca 74.46€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "set_sim_valor_1798736239320_wztn_GREEN",
+      "type": "settled",
+      "at": 1798822996533,
+      "title": "🟢 GREEN (+10.92€) — 💎 Caçador de Valor",
+      "body": "Cleveland Cavaliers -11.5 (Cleveland Cavaliers - Los Angeles Clippers) · 🏁 135 - 123 · Banca 96.34€",
+      "badge": "🟢 GREEN"
+    },
+    {
+      "id": "inj_6aaf2faa33b42f9639075b084d480ddb_away_de'aaron_fox",
+      "type": "injury",
+      "at": 1798822996533,
+      "title": "🚑 Baixa crítica: San Antonio Spurs",
+      "body": "De'Aaron Fox (12.7 pts (11%) · 30 min · 0/5 tit.) — Out para Washington Wizards - San Antonio Spurs",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_fd7f1e2627194d4c3aac56e52b2313f2_away_franz_wagner",
+      "type": "injury",
+      "at": 1798822996533,
+      "title": "🚑 Baixa crítica: Orlando Magic",
+      "body": "Franz Wagner (24.7 pts (23%) · 36 min · 0/5 tit.) — Out para Detroit Pistons - Orlando Magic",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_4bf3ad85e25b0ca7e0a5a6931312fc6c_home_scottie_barnes",
+      "type": "injury",
+      "at": 1798822996533,
+      "title": "🚑 Baixa crítica: Toronto Raptors",
+      "body": "Scottie Barnes (28.1 pts (25%) · 35 min · 0/5 tit.) — Out para Toronto Raptors - Los Angeles Clippers",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "set_sim_conservador_1798777089536_7kz0_GREEN",
       "type": "settled",
@@ -128,78 +200,6 @@
       "title": "💎 Caçador de Valor — Previsões de Hoje (6 · por convicção & confiança)",
       "body": "• Cleveland Cavaliers -11.5 (Cleveland Cavaliers - Los Angeles Clippers · Hoje 20:10) @1.95 · Stake 11.50€ · ⚡ Média · Conf. 92%\n• Atlanta Hawks -10.5 (Atlanta Hawks - Milwaukee Bucks · Hoje 20:10) @1.94 · Stake 11.50€ · ⚡ Média · Conf. 84%\n• Vencedor Indiana Pacers (Indiana Pacers - Orlando Magic · Hoje 20:10) @1.85 · Stake 9.50€ · ⚡ Média · Conf. 72%\n• Vencedor Miami Heat (Oklahoma City Thunder - Miami Heat · Amanhã 01:10) @2.17 · Stake 10.50€ · ⚡ Média · Conf. 64%\n• Menos de 230.5 pontos (Minnesota Timberwolves - Denver Nuggets · Hoje 21:10) @1.98 · Stake 9.00€ · ⚡ Média · Conf. 63%\n• Menos de 206.5 pontos (Charlotte Hornets - San Antonio Spurs · Hoje 18:10) @1.93 · Stake 7.50€ · 🛡️ Moderada · Conf. 57%",
       "badge": "🩺 Pré-jogo"
-    },
-    {
-      "id": "inj_387a0bb14c3c956ac5d8064d804c8442_home_coby_white",
-      "type": "injury",
-      "at": 1798736240605,
-      "title": "🚑 Baixa crítica: Charlotte Hornets",
-      "body": "Coby White (18.1 pts (17%) · 26 min · 2/5 tit.) — Out para Charlotte Hornets - San Antonio Spurs",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_387a0bb14c3c956ac5d8064d804c8442_away_de'aaron_fox",
-      "type": "injury",
-      "at": 1798736240605,
-      "title": "🚑 Baixa crítica: San Antonio Spurs",
-      "body": "De'Aaron Fox (12.7 pts (11%) · 30 min · 0/5 tit.) — Out para Charlotte Hornets - San Antonio Spurs",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_1cb16ad5e5d0dd34d9655220b5be52a7_home_jalen_johnson",
-      "type": "injury",
-      "at": 1798736240605,
-      "title": "🚑 Baixa crítica: Atlanta Hawks",
-      "body": "Jalen Johnson (19.7 pts (17%) · 33 min · 0/5 tit.) — Out para Atlanta Hawks - Milwaukee Bucks",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "gold_set_gold_euro_2026-12-31_RED",
-      "type": "gold_settled",
-      "at": 1798709262159,
-      "title": "🔴 Euromilhões Prognostik: RED (2026-12-31)",
-      "body": "@180.24 · ⏳ Cardiff City +1.5 golos (Southampton - Cardiff City) | ⏳ Stoke City +1.5 golos (West Bromwich Albion - Stoke City) | ⏳ Vencedor Derby County (Derby County - Blackburn Rovers) | ⏳ Vencedor West Ham United (Bristol City - West Ham United) | 🔴 New York Knicks -4.5 (Utah Jazz - New York Knicks · 🏁 111 - 115) | ⏳ Vencedor Leeds United (Leeds United - Everton)",
-      "badge": "🔴 Euromilhões RED"
-    },
-    {
-      "id": "set_tk_combinadas_1798659200884_1_GREEN",
-      "type": "settled",
-      "at": 1798709262159,
-      "title": "🟢 GREEN (+1.95€) — 🎯 Estrategista Combinadas",
-      "body": "Dupla Estrategista Combinadas · Banca 72.91€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "inj_4e10de9a396f152d6bb6b718c7a30d2f_home_scottie_barnes",
-      "type": "injury",
-      "at": 1798709262159,
-      "title": "🚑 Baixa crítica: Toronto Raptors",
-      "body": "Scottie Barnes (28.1 pts (25%) · 35 min · 0/5 tit.) — Out para Toronto Raptors - Washington Wizards",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "eod_retro_2026-12-31",
-      "type": "retrospective",
-      "at": 1798689622091,
-      "title": "🌙 Retrospetiva (2026-12-31): 6G/4R (+7.38€)",
-      "body": "Banca combinada 439.53€ · Revisão: 0✅ 0🔧 0🚫",
-      "badge": "🌙 Retrospetiva"
-    },
-    {
-      "id": "set_sim_valor_1798649163245_37yo_GREEN",
-      "type": "settled",
-      "at": 1798689622091,
-      "title": "🟢 GREEN (+6.44€) — 💎 Caçador de Valor",
-      "body": "Boston Celtics -11.5 (Chicago Bulls - Boston Celtics) · 🏁 100 - 115 · Banca 116.42€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "recheck_1798679021946",
-      "type": "recheck",
-      "at": 1798679021946,
-      "title": "🩺 Revisão pré-jogo: 1 ajustada(s) · 0 anulada(s)",
-      "body": "🔧 Dupla Estrategista Combinadas (stake 3.00€→2.00€)",
-      "badge": "🩺 Revisão"
     }
   ]
 }
