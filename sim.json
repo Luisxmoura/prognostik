@@ -1,16 +1,16 @@
 {
-  "updatedAt": 1798823000317,
+  "updatedAt": 1798846766374,
   "bankStart": 100,
-  "bankCurrent": 30.01,
+  "bankCurrent": 27.51,
   "model": {
     "version": 1,
-    "settledCount": 1221,
-    "greens": 602,
-    "reds": 619,
+    "settledCount": 1262,
+    "greens": 623,
+    "reds": 639,
     "voids": 76,
-    "brierSum": 281.144304,
-    "brierBaseSum": 279.425869,
-    "slope": 1.0079,
+    "brierSum": 289.364468,
+    "brierBaseSum": 287.664527,
+    "slope": 1.0188,
     "buckets": {
       "sp:B": {
         "n": 496,
@@ -29,12 +29,12 @@
         "bias": -0.0144
       },
       "od:mid": {
-        "n": 675,
-        "w": 356,
-        "e": 352.5842,
-        "pnl": -9.15,
-        "staked": 675,
-        "bias": 0.0201
+        "n": 694,
+        "w": 368,
+        "e": 362.6043,
+        "pnl": -5.98,
+        "staked": 694,
+        "bias": 0.0309
       },
       "sm:B_totals_over": {
         "n": 109,
@@ -53,20 +53,20 @@
         "bias": 0
       },
       "od:dog": {
-        "n": 392,
-        "w": 130,
-        "e": 124.5173,
-        "pnl": 17.56,
-        "staked": 392,
-        "bias": 0.0633
+        "n": 408,
+        "w": 134,
+        "e": 129.4836,
+        "pnl": 12.58,
+        "staked": 408,
+        "bias": 0.0502
       },
       "od:fav": {
-        "n": 154,
-        "w": 116,
-        "e": 114.2462,
-        "pnl": -0.53,
-        "staked": 154,
-        "bias": 0.0564
+        "n": 160,
+        "w": 121,
+        "e": 118.9481,
+        "pnl": -0.3,
+        "staked": 160,
+        "bias": 0.0639
       },
       "sm:B_spreads": {
         "n": 112,
@@ -77,91 +77,91 @@
         "bias": 0
       },
       "sp:F": {
-        "n": 707,
-        "w": 345,
-        "e": 334.3476,
-        "pnl": 16.98,
-        "staked": 707,
-        "bias": 0.0599
+        "n": 744,
+        "w": 364,
+        "e": 352.0359,
+        "pnl": 16.76,
+        "staked": 744,
+        "bias": 0.064
       },
       "sm:F_dc": {
-        "n": 131,
-        "w": 86,
-        "e": 79.4632,
-        "pnl": 10.88,
-        "staked": 131,
-        "bias": 0.1989
+        "n": 137,
+        "w": 89,
+        "e": 83.2425,
+        "pnl": 9.08,
+        "staked": 137,
+        "bias": 0.168
       },
       "sm:F_totals_under": {
-        "n": 72,
+        "n": 75,
         "w": 36,
-        "e": 34.946,
-        "pnl": 2.15,
-        "staked": 72,
-        "bias": 0.0538
+        "e": 36.4776,
+        "pnl": -0.85,
+        "staked": 75,
+        "bias": -0.0235
       },
       "sm:F_totals_over": {
-        "n": 72,
-        "w": 36,
-        "e": 37.054,
-        "pnl": -1.61,
-        "staked": 72,
-        "bias": -0.0538
+        "n": 75,
+        "w": 39,
+        "e": 38.5224,
+        "pnl": 1.35,
+        "staked": 75,
+        "bias": 0.0235
       },
       "sm:F_h2h": {
-        "n": 210,
-        "w": 70,
-        "e": 69.9997,
-        "pnl": 5.67,
-        "staked": 210,
+        "n": 219,
+        "w": 73,
+        "e": 72.9997,
+        "pnl": 3.7,
+        "staked": 219,
         "bias": 0
       },
       "sm:F_dnb": {
-        "n": 79,
-        "w": 43,
-        "e": 41.5786,
-        "pnl": -0.06,
-        "staked": 79,
-        "bias": 0.0667
+        "n": 85,
+        "w": 46,
+        "e": 44.5786,
+        "pnl": -0.94,
+        "staked": 85,
+        "bias": 0.0623
       },
       "sm:F_team_totals": {
-        "n": 59,
-        "w": 32,
-        "e": 29.3061,
-        "pnl": 2.47,
-        "staked": 59,
-        "bias": 0.1648
+        "n": 63,
+        "w": 36,
+        "e": 31.2151,
+        "pnl": 6.87,
+        "staked": 63,
+        "bias": 0.2758
       },
       "sm:F_btts_no": {
-        "n": 42,
+        "n": 45,
         "w": 19,
-        "e": 21.6275,
-        "pnl": -6.42,
-        "staked": 42,
-        "bias": -0.2173
+        "e": 23.2077,
+        "pnl": -9.42,
+        "staked": 45,
+        "bias": -0.3277
       },
       "sm:F_btts_yes": {
-        "n": 42,
-        "w": 23,
-        "e": 20.3725,
-        "pnl": 3.9,
-        "staked": 42,
-        "bias": 0.2173
+        "n": 45,
+        "w": 26,
+        "e": 21.7923,
+        "pnl": 6.97,
+        "staked": 45,
+        "bias": 0.3277
       },
       "sp:T": {
-        "n": 18,
-        "w": 9,
-        "e": 9,
-        "pnl": 1.73,
-        "staked": 18,
+        "n": 22,
+        "w": 11,
+        "e": 11,
+        "pnl": 0.37,
+        "staked": 22,
         "bias": 0
       },
       "sm:T_h2h": {
-        "n": 18,
-        "w": 9,
-        "e": 9,
-        "pnl": 1.73,
-        "staked": 18,
+        "n": 22,
+        "w": 11,
+        "e": 11,
+        "pnl": 0.37,
+        "staked": 22,
         "bias": 0
       }
     }
@@ -221,7 +221,17 @@
       "settledAt": null,
       "pnl": 0,
       "closeOdd": 1.94,
-      "clv": 0
+      "clv": 0,
+      "startersSnap": [
+        "Duncan Robinson",
+        "Isaiah Joe",
+        "Ausar Thompson",
+        "Daniss Jenkins",
+        "John Collins"
+      ],
+      "recheckAt": 1798846763248,
+      "recheckStatus": "CONFIRMED",
+      "recheckNote": "Confirmada (onze, lesões e odd estáveis)"
     },
     {
       "id": "sim_valor_1798822995808_o6hl",
@@ -331,7 +341,17 @@
       "settledAt": null,
       "pnl": 0,
       "closeOdd": 1.92,
-      "clv": 0
+      "clv": 0,
+      "startersSnap": [
+        "RJ Barrett",
+        "Collin Murray-Boyles",
+        "Immanuel Quickley",
+        "Jakob Poeltl",
+        "Jamal Shead"
+      ],
+      "recheckAt": 1798846763248,
+      "recheckStatus": "CONFIRMED",
+      "recheckNote": "Confirmada (onze, lesões e odd estáveis)"
     },
     {
       "id": "sim_valor_1798822995808_og00",
@@ -387,7 +407,17 @@
       "settledAt": null,
       "pnl": 0,
       "closeOdd": 1.97,
-      "clv": 0
+      "clv": 0,
+      "startersSnap": [
+        "Tyrese Maxey",
+        "VJ Edgecombe",
+        "Jaylen Brown",
+        "Dominick Barlow",
+        "Adem Bona"
+      ],
+      "recheckAt": 1798846763248,
+      "recheckStatus": "CONFIRMED",
+      "recheckNote": "Confirmada (onze, lesões e odd estáveis)"
     },
     {
       "id": "sim_valor_1798822995808_2zle",
@@ -5987,9 +6017,9 @@
       "stakeReason": "Convicção moderada (3.3% de 73€ · 🛡️ Defensivo · Fund. 81)",
       "fundScore": 81,
       "createdAt": 1798777089536,
-      "status": "PENDING",
-      "settledAt": null,
-      "pnl": 0,
+      "status": "RED",
+      "settledAt": 1798846750396,
+      "pnl": -2.5,
       "legs": [
         {
           "key": "034a89f890744ec2a0a8d455e3990c1f:dc:dcx2:",
@@ -6034,8 +6064,8 @@
             }
           },
           "formNote": "Forma U5: VDEDE vs EVDVE · Remates à baliza: 3.3 vs 2.3/j · Defesa (golos sofr./j): 1.8 vs 1.2 · Fund. 83/100 (+5.6%)",
-          "status": "PENDING",
-          "score": null,
+          "status": "RED",
+          "score": "4 - 2",
           "startersSnap": [
             "Liam Kitching",
             "Japhet Tanganga",
@@ -6095,8 +6125,8 @@
             }
           },
           "formNote": "Forma U5: VDVEV vs EDDVD · Remates à baliza: 5.7 vs 2.7/j · Fator casa/fora: 5-3-0 vs 1-3-5 · Fund. 79/100 (+4.9%)",
-          "status": "PENDING",
-          "score": null,
+          "status": "GREEN",
+          "score": "3 - 1",
           "startersSnap": [
             "James Trafford",
             "Nico Elvedi",

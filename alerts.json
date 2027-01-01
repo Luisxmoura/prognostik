@@ -1,6 +1,22 @@
 {
-  "updatedAt": 1798822996540,
+  "updatedAt": 1798846764464,
   "alerts": [
+    {
+      "id": "set_tk_combinadas_1798777089536_1_RED",
+      "type": "settled",
+      "at": 1798846764462,
+      "title": "🔴 RED (-2.50€) — 🎯 Estrategista Combinadas",
+      "body": "Dupla Estrategista Combinadas · Banca 70.41€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "inj_4bf3ad85e25b0ca7e0a5a6931312fc6c_home_jakob_poeltl",
+      "type": "injury",
+      "at": 1798846764462,
+      "title": "🚑 Baixa crítica: Toronto Raptors",
+      "body": "Jakob Poeltl (11.0 pts (10%) · 26 min · 3/5 tit.) — Out para Toronto Raptors - Los Angeles Clippers",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "gold_set_gold_ouro_2026-12-31_GREEN",
       "type": "gold_settled",
@@ -184,22 +200,6 @@
       "title": "🩺 Revisão pré-jogo: 0 ajustada(s) · 1 anulada(s)",
       "body": "🚫 Atlanta Hawks -10.5 (nova baixa crítica no onze)",
       "badge": "🩺 Revisão"
-    },
-    {
-      "id": "conv_sim_basket_1798736239320_cubl",
-      "type": "conviction",
-      "at": 1798736240605,
-      "title": "🏀 Especialista Basket: Vencedor Brooklyn Nets",
-      "body": "Sacramento Kings - Brooklyn Nets · 🕒 Hoje 23:10 @1.54 · Stake 9.50€ · 🔥 Alta · Conf. 92%",
-      "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "batch_valor_2026-12-31_sim_valor_1798736239320_wztn",
-      "type": "conviction",
-      "at": 1798736240605,
-      "title": "💎 Caçador de Valor — Previsões de Hoje (6 · por convicção & confiança)",
-      "body": "• Cleveland Cavaliers -11.5 (Cleveland Cavaliers - Los Angeles Clippers · Hoje 20:10) @1.95 · Stake 11.50€ · ⚡ Média · Conf. 92%\n• Atlanta Hawks -10.5 (Atlanta Hawks - Milwaukee Bucks · Hoje 20:10) @1.94 · Stake 11.50€ · ⚡ Média · Conf. 84%\n• Vencedor Indiana Pacers (Indiana Pacers - Orlando Magic · Hoje 20:10) @1.85 · Stake 9.50€ · ⚡ Média · Conf. 72%\n• Vencedor Miami Heat (Oklahoma City Thunder - Miami Heat · Amanhã 01:10) @2.17 · Stake 10.50€ · ⚡ Média · Conf. 64%\n• Menos de 230.5 pontos (Minnesota Timberwolves - Denver Nuggets · Hoje 21:10) @1.98 · Stake 9.00€ · ⚡ Média · Conf. 63%\n• Menos de 206.5 pontos (Charlotte Hornets - San Antonio Spurs · Hoje 18:10) @1.93 · Stake 7.50€ · 🛡️ Moderada · Conf. 57%",
-      "badge": "🩺 Pré-jogo"
     }
   ]
 }
