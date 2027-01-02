@@ -1,152 +1,152 @@
 {
-  "updatedAt": 1798903274114,
+  "updatedAt": 1798905464117,
   "bankStart": 100,
-  "bankCurrent": 27.79,
+  "bankCurrent": 22.79,
   "model": {
     "version": 1,
-    "settledCount": 1355,
-    "greens": 669,
-    "reds": 686,
+    "settledCount": 1387,
+    "greens": 685,
+    "reds": 702,
     "voids": 76,
-    "brierSum": 309.812161,
-    "brierBaseSum": 308.158889,
-    "slope": 1.0082,
+    "brierSum": 317.119337,
+    "brierBaseSum": 315.586308,
+    "slope": 1.0074,
     "buckets": {
       "sp:B": {
-        "n": 526,
-        "w": 263,
-        "e": 263.0001,
-        "pnl": -9.29,
-        "staked": 526,
+        "n": 532,
+        "w": 266,
+        "e": 266.0001,
+        "pnl": -10.08,
+        "staked": 532,
         "bias": 0
       },
       "sm:B_totals_under": {
-        "n": 114,
+        "n": 115,
         "w": 56,
-        "e": 56.9062,
-        "pnl": -4.7,
-        "staked": 114,
-        "bias": -0.0301
+        "e": 57.4211,
+        "pnl": -5.7,
+        "staked": 115,
+        "bias": -0.0468
       },
       "od:mid": {
-        "n": 738,
-        "w": 391,
-        "e": 385.9441,
-        "pnl": -6.85,
-        "staked": 738,
-        "bias": 0.0272
+        "n": 754,
+        "w": 401,
+        "e": 394.4806,
+        "pnl": -4.41,
+        "staked": 754,
+        "bias": 0.0344
       },
       "sm:B_totals_over": {
-        "n": 114,
-        "w": 58,
-        "e": 57.0938,
-        "pnl": -0.89,
-        "staked": 114,
-        "bias": 0.0301
+        "n": 115,
+        "w": 59,
+        "e": 57.5789,
+        "pnl": 0.1,
+        "staked": 115,
+        "bias": 0.0468
       },
       "sm:B_h2h": {
-        "n": 176,
-        "w": 88,
-        "e": 88.0001,
-        "pnl": -1.39,
-        "staked": 176,
+        "n": 178,
+        "w": 89,
+        "e": 89.0001,
+        "pnl": -2.1,
+        "staked": 178,
         "bias": 0
       },
       "od:dog": {
-        "n": 440,
-        "w": 144,
-        "e": 138.5731,
-        "pnl": 11.95,
-        "staked": 440,
-        "bias": 0.0562
+        "n": 453,
+        "w": 148,
+        "e": 142.9739,
+        "pnl": 10.64,
+        "staked": 453,
+        "bias": 0.0505
       },
       "od:fav": {
-        "n": 177,
-        "w": 134,
-        "e": 132.1353,
-        "pnl": -0.87,
-        "staked": 177,
-        "bias": 0.0531
+        "n": 180,
+        "w": 136,
+        "e": 134.3513,
+        "pnl": -1.18,
+        "staked": 180,
+        "bias": 0.0462
       },
       "sm:B_spreads": {
-        "n": 122,
-        "w": 61,
-        "e": 61,
-        "pnl": -2.31,
-        "staked": 122,
+        "n": 124,
+        "w": 62,
+        "e": 62,
+        "pnl": -2.38,
+        "staked": 124,
         "bias": 0
       },
       "sp:F": {
-        "n": 781,
-        "w": 382,
-        "e": 369.6524,
-        "pnl": 13.93,
-        "staked": 781,
-        "bias": 0.0629
+        "n": 807,
+        "w": 395,
+        "e": 381.8057,
+        "pnl": 15.54,
+        "staked": 807,
+        "bias": 0.0651
       },
       "sm:F_dc": {
-        "n": 143,
-        "w": 92,
-        "e": 87.0086,
-        "pnl": 7.08,
-        "staked": 143,
-        "bias": 0.1399
+        "n": 147,
+        "w": 94,
+        "e": 89.5458,
+        "pnl": 6.37,
+        "staked": 147,
+        "bias": 0.1217
       },
       "sm:F_totals_under": {
-        "n": 78,
+        "n": 80,
         "w": 36,
-        "e": 38.1356,
-        "pnl": -3.85,
-        "staked": 78,
-        "bias": -0.1013
+        "e": 39.0726,
+        "pnl": -5.85,
+        "staked": 80,
+        "bias": -0.1423
       },
       "sm:F_totals_over": {
-        "n": 78,
-        "w": 42,
-        "e": 39.8644,
-        "pnl": 5.19,
-        "staked": 78,
-        "bias": 0.1013
+        "n": 80,
+        "w": 44,
+        "e": 40.9274,
+        "pnl": 6.96,
+        "staked": 80,
+        "bias": 0.1423
       },
       "sm:F_h2h": {
-        "n": 228,
-        "w": 76,
-        "e": 75.9998,
-        "pnl": 1.06,
-        "staked": 228,
+        "n": 234,
+        "w": 78,
+        "e": 77.9998,
+        "pnl": 1.03,
+        "staked": 234,
         "bias": 0
       },
       "sm:F_dnb": {
-        "n": 91,
-        "w": 49,
-        "e": 47.5786,
-        "pnl": -2.29,
-        "staked": 91,
-        "bias": 0.0585
+        "n": 95,
+        "w": 51,
+        "e": 49.5786,
+        "pnl": -1.92,
+        "staked": 95,
+        "bias": 0.0562
       },
       "sm:F_team_totals": {
-        "n": 67,
-        "w": 39,
-        "e": 33.0654,
-        "pnl": 8.93,
-        "staked": 67,
-        "bias": 0.3235
+        "n": 71,
+        "w": 42,
+        "e": 34.6815,
+        "pnl": 11.69,
+        "staked": 71,
+        "bias": 0.3784
       },
       "sm:F_btts_no": {
-        "n": 48,
+        "n": 50,
         "w": 19,
-        "e": 24.8464,
-        "pnl": -12.42,
-        "staked": 48,
-        "bias": -0.4304
+        "e": 25.7446,
+        "pnl": -14.42,
+        "staked": 50,
+        "bias": -0.45
       },
       "sm:F_btts_yes": {
-        "n": 48,
-        "w": 29,
-        "e": 23.1536,
-        "pnl": 10.23,
-        "staked": 48,
-        "bias": 0.4304
+        "n": 50,
+        "w": 31,
+        "e": 24.2554,
+        "pnl": 11.68,
+        "staked": 50,
+        "bias": 0.45
       },
       "sp:T": {
         "n": 48,
@@ -167,6 +167,117 @@
     }
   },
   "picks": [
+    {
+      "id": "sim_basket_1798905461592_qui8",
+      "agentId": "basket",
+      "key": "96a3741b1258a8a7e316ccab01eeb271:h2h:away:",
+      "eventId": "96a3741b1258a8a7e316ccab01eeb271",
+      "sport": "B",
+      "sportKey": "basketball_nba",
+      "league": "NBA",
+      "home": "New Orleans Pelicans",
+      "away": "Miami Heat",
+      "commenceTime": "2027-01-03T00:10:00Z",
+      "threeWay": false,
+      "market": "h2h",
+      "side": "away",
+      "line": null,
+      "label": "Vencedor Miami Heat",
+      "odd": 1.41,
+      "bookmaker": "Betfair",
+      "refSource": "Pinnacle",
+      "pBase": 0.7027,
+      "pModel": 0.7748,
+      "ev": 0.0925,
+      "conf": 82,
+      "ctxDelta": 0.0684,
+      "fundScore": 79,
+      "scouting": {
+        "fundScore": 79,
+        "delta": 0.0684,
+        "reasons": [
+          "FG%/3P%: 44.7%/33.1% vs 47%/35.9%",
+          "Defesa (pts sofr./j): 112 vs 126.4",
+          "Médico: casa 25% vs fora 6% em falta (imp. 3.1 vs 0.5)"
+        ],
+        "injurySummary": "1 titular(es)/rotação fora (Pelle Larsson) — impacto baixo · ~6% da equipa afetada",
+        "pillars": {
+          "form": 0,
+          "off": 0.0175,
+          "def": -0.0179,
+          "home": 0.0203,
+          "inj": 0.0339,
+          "h2hRest": 0
+        }
+      },
+      "formNote": "FG%/3P%: 44.7%/33.1% vs 47%/35.9% · Defesa (pts sofr./j): 112 vs 126.4 · Médico: casa 25% vs fora 6% em falta (imp. 3.1 vs 0.5) · Fund. 79/100 (+6.8%)",
+      "stake": 10,
+      "stakeTier": "alta",
+      "stakeReason": "Convicção alta (10.0% de 101€ · ⚖️ Base · Fund. 79)",
+      "createdAt": 1798905461592,
+      "status": "PENDING",
+      "score": null,
+      "settledAt": null,
+      "pnl": 0,
+      "closeOdd": 1.41,
+      "clv": 0
+    },
+    {
+      "id": "sim_basket_1798905461592_jxvb",
+      "agentId": "basket",
+      "key": "9d23a2619260a71988e5161681c994de:h2h:away:",
+      "eventId": "9d23a2619260a71988e5161681c994de",
+      "sport": "B",
+      "sportKey": "basketball_nba",
+      "league": "NBA",
+      "home": "Chicago Bulls",
+      "away": "Los Angeles Lakers",
+      "commenceTime": "2027-01-03T01:10:00Z",
+      "threeWay": false,
+      "market": "h2h",
+      "side": "away",
+      "line": null,
+      "label": "Vencedor Los Angeles Lakers",
+      "odd": 1.4,
+      "bookmaker": "Unibet (NL)",
+      "refSource": "Pinnacle",
+      "pBase": 0.7137,
+      "pModel": 0.8174,
+      "ev": 0.1444,
+      "conf": 82,
+      "ctxDelta": 0.1,
+      "fundScore": 92,
+      "scouting": {
+        "fundScore": 92,
+        "delta": 0.1,
+        "reasons": [
+          "Forma U5: DDDVD vs VVVDD",
+          "FG%/3P%: 46.1%/35.1% vs 47.9%/36.2%",
+          "Fator casa/fora: 6-11 vs 14-3",
+          "Médico: casa 23% vs fora 7% em falta (imp. 4.2 vs 0.9)"
+        ],
+        "injurySummary": "1 estrela(s) em dúvida: Walker Kessler (12.1 pts (10%) · 32 min · 4/5 tit.) — impacto baixo · ~7% da equipa afetada",
+        "pillars": {
+          "form": 0.016,
+          "off": 0.0046,
+          "def": 0.003,
+          "home": 0.025,
+          "inj": 0.0426,
+          "h2hRest": 0
+        }
+      },
+      "formNote": "Forma U5: DDDVD vs VVVDD · FG%/3P%: 46.1%/35.1% vs 47.9%/36.2% · Fator casa/fora: 6-11 vs 14-3 · Fund. 92/100 (+10.0%)",
+      "stake": 10,
+      "stakeTier": "alta",
+      "stakeReason": "Convicção alta (10.0% de 101€ · ⚖️ Base · Fund. 92)",
+      "createdAt": 1798905461592,
+      "status": "PENDING",
+      "score": null,
+      "settledAt": null,
+      "pnl": 0,
+      "closeOdd": 1.4,
+      "clv": 0
+    },
     {
       "id": "sim_valor_1798903265529_tog5",
       "agentId": "valor",
@@ -373,8 +484,8 @@
       "recheckAt": 1798903270203,
       "recheckStatus": "CONFIRMED",
       "recheckNote": "Confirmada (onze, lesões e odd estáveis)",
-      "closeOdd": 2.56,
-      "clv": 0
+      "closeOdd": 2.68,
+      "clv": -0.0448
     },
     {
       "id": "sim_conservador_1798903265529_qld1",
@@ -429,8 +540,8 @@
       "score": null,
       "settledAt": null,
       "pnl": 0,
-      "closeOdd": 1.22,
-      "clv": 0
+      "closeOdd": 1.24,
+      "clv": -0.0161
     },
     {
       "id": "sim_futebol_1798903265529_udb3",
@@ -549,8 +660,8 @@
       "score": null,
       "settledAt": null,
       "pnl": 0,
-      "closeOdd": 3.52,
-      "clv": 0
+      "closeOdd": 3.35,
+      "clv": 0.0507
     },
     {
       "id": "sim_conservador_1798903265529_wu47",
@@ -605,8 +716,8 @@
       "score": null,
       "settledAt": null,
       "pnl": 0,
-      "closeOdd": 1.32,
-      "clv": 0
+      "closeOdd": 1.29,
+      "clv": 0.0233
     },
     {
       "id": "sim_futebol_1798903265529_xcz2",
@@ -848,10 +959,10 @@
       "stakeTier": "moderada",
       "stakeReason": "Convicção moderada (5.0% de 96€ · ⚖️ Base · Fund. 60)",
       "createdAt": 1798822995808,
-      "status": "PENDING",
-      "score": null,
-      "settledAt": null,
-      "pnl": 0,
+      "status": "RED",
+      "score": "130 - 95",
+      "settledAt": 1798905443236,
+      "pnl": -5,
       "closeOdd": 1.92,
       "clv": 0,
       "startersSnap": [

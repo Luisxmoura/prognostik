@@ -1,6 +1,46 @@
 {
-  "updatedAt": 1798903270916,
+  "updatedAt": 1798905461827,
   "alerts": [
+    {
+      "id": "batch_basket_2027-01-02_sim_basket_1798905461592_jxvb",
+      "type": "conviction",
+      "at": 1798905461823,
+      "title": "🏀 Especialista Basket — Previsões de Hoje (2 · por convicção & confiança)",
+      "body": "• Vencedor Los Angeles Lakers (Chicago Bulls - Los Angeles Lakers · Amanhã 01:10) @1.40 · Stake 10.00€ · 🔥 Alta · Conf. 92%\n• Vencedor Miami Heat (New Orleans Pelicans - Miami Heat · Amanhã 00:10) @1.41 · Stake 10.00€ · 🔥 Alta · Conf. 79%",
+      "badge": "🔥 Alta convicção"
+    },
+    {
+      "id": "set_sim_valor_1798822995808_3qie_RED",
+      "type": "settled",
+      "at": 1798905461823,
+      "title": "🔴 RED (-5.00€) — 💎 Caçador de Valor",
+      "body": "Menos de 219.5 pontos (Toronto Raptors - Los Angeles Clippers) · 🏁 130 - 95 · Banca 91.62€",
+      "badge": "🔴 RED"
+    },
+    {
+      "id": "inj_52c3d3c0342683f1f7798a376a252ea6_home_coby_white",
+      "type": "injury",
+      "at": 1798905461823,
+      "title": "🚑 Baixa crítica: Charlotte Hornets",
+      "body": "Coby White (18.1 pts (17%) · 26 min · 1/5 tit.) — Out para Charlotte Hornets - Cleveland Cavaliers",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_8d6588822c9860e0e6caa1e7dc4f0d7f_home_rui_hachimura",
+      "type": "injury",
+      "at": 1798905461823,
+      "title": "🚑 Baixa crítica: Denver Nuggets",
+      "body": "Rui Hachimura (14.1 pts (12%) · 30 min · 1/5 tit.) — Out para Denver Nuggets - New York Knicks",
+      "badge": "🚑 Baixa crítica"
+    },
+    {
+      "id": "inj_b5d81f5defb6f0f0b18af7d1fd1e1a69_away_jonathan_kuminga",
+      "type": "injury",
+      "at": 1798905461823,
+      "title": "🚑 Baixa crítica: Minnesota Timberwolves",
+      "body": "Jonathan Kuminga (14.3 pts (12%) · 32 min · 2/5 tit.) — Out para Indiana Pacers - Minnesota Timberwolves",
+      "badge": "🚑 Baixa crítica"
+    },
     {
       "id": "batch_futebol_2027-01-02_sim_futebol_1798903265529_xcz2",
       "type": "conviction",
@@ -160,46 +200,6 @@
       "title": "🟢 GREEN (+10.92€) — 💎 Caçador de Valor",
       "body": "Cleveland Cavaliers -11.5 (Cleveland Cavaliers - Los Angeles Clippers) · 🏁 135 - 123 · Banca 96.34€",
       "badge": "🟢 GREEN"
-    },
-    {
-      "id": "inj_6aaf2faa33b42f9639075b084d480ddb_away_de'aaron_fox",
-      "type": "injury",
-      "at": 1798822996533,
-      "title": "🚑 Baixa crítica: San Antonio Spurs",
-      "body": "De'Aaron Fox (12.7 pts (11%) · 30 min · 0/5 tit.) — Out para Washington Wizards - San Antonio Spurs",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_fd7f1e2627194d4c3aac56e52b2313f2_away_franz_wagner",
-      "type": "injury",
-      "at": 1798822996533,
-      "title": "🚑 Baixa crítica: Orlando Magic",
-      "body": "Franz Wagner (24.7 pts (23%) · 36 min · 0/5 tit.) — Out para Detroit Pistons - Orlando Magic",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "inj_4bf3ad85e25b0ca7e0a5a6931312fc6c_home_scottie_barnes",
-      "type": "injury",
-      "at": 1798822996533,
-      "title": "🚑 Baixa crítica: Toronto Raptors",
-      "body": "Scottie Barnes (28.1 pts (25%) · 35 min · 0/5 tit.) — Out para Toronto Raptors - Los Angeles Clippers",
-      "badge": "🚑 Baixa crítica"
-    },
-    {
-      "id": "set_sim_conservador_1798777089536_7kz0_GREEN",
-      "type": "settled",
-      "at": 1798821834936,
-      "title": "🟢 GREEN (+1.84€) — 🛡️ O Conservador",
-      "body": "Mais de 8.5 cantos (Millwall - Wolverhampton Wanderers) · 🏁 12 cantos (3-9) · 2 - 0 · Banca 73.06€",
-      "badge": "🟢 GREEN"
-    },
-    {
-      "id": "eod_retro_2027-01-01",
-      "type": "retrospective",
-      "at": 1798777109736,
-      "title": "🌙 Retrospetiva (2027-01-01): 1G/1R (+0.13€)",
-      "body": "Banca combinada 415.61€ · Revisão: 3✅ 0🔧 0🚫",
-      "badge": "🌙 Retrospetiva"
     }
   ]
 }
