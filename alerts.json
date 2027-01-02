@@ -1,6 +1,38 @@
 {
-  "updatedAt": 1798870692852,
+  "updatedAt": 1798903270916,
   "alerts": [
+    {
+      "id": "batch_futebol_2027-01-02_sim_futebol_1798903265529_xcz2",
+      "type": "conviction",
+      "at": 1798903270907,
+      "title": "⚽ Especialista Futebol — Previsões de Hoje (3 · por convicção & confiança)",
+      "body": "• Empate ou Marseille (X2) (Brest - Marseille · Hoje 16:00) @1.55 · Stake 2.50€ · 🛡️ Moderada · Conf. 92%\n• Mais de 3.5 cartões (AS Roma - Frosinone · Hoje 17:00) @1.61 · Stake 2.50€ · 🛡️ Moderada · Conf. 72%\n• Menos de 10.5 cantos (Monza - AC Milan · Hoje 19:45) @1.60 · Stake 2.50€ · 🛡️ Moderada · Conf. 67%",
+      "badge": "🩺 Pré-jogo"
+    },
+    {
+      "id": "batch_conservador_2027-01-02_sim_conservador_1798903265529_wu47",
+      "type": "conviction",
+      "at": 1798903270907,
+      "title": "🛡️ O Conservador — Previsões de Hoje (2 · por convicção & confiança)",
+      "body": "• DNB Lorient (Lorient - Auxerre · Hoje 20:00) @1.32 · Stake 5.00€ · 🔥 Alta · Conf. 92%\n• DNB Toulouse (Toulouse - Angers · Hoje 20:00) @1.22 · Stake 5.00€ · 🔥 Alta · Conf. 78%",
+      "badge": "🔥 Alta convicção"
+    },
+    {
+      "id": "batch_valor_2027-01-02_sim_valor_1798903265529_l6zs",
+      "type": "conviction",
+      "at": 1798903270907,
+      "title": "💎 Caçador de Valor — Previsões de Hoje (4 · por convicção & confiança)",
+      "body": "• Mais de 8.5 remates à baliza (Espanyol - Barcelona · Hoje 20:00) @2.17 · Stake 5.00€ · 🛡️ Moderada · Conf. 60%\n• Aston Villa +1.5 golos (Bournemouth - Aston Villa · Hoje 17:30) @2.56 · Stake 5.00€ · 🛡️ Moderada · Conf. 57%\n• Nice +1.5 golos (AS Monaco - Nice · Hoje 20:00) @3.52 · Stake 5.00€ · 🛡️ Moderada · Conf. 54%\n• Mais de 2.5 golos (Troyes - Rennes · Hoje 20:00) @1.72 · Stake 5.00€ · 🛡️ Moderada · Conf. 50%",
+      "badge": "🩺 Pré-jogo"
+    },
+    {
+      "id": "conv_tk_combinadas_1798903265529_1",
+      "type": "conviction",
+      "at": 1798903270907,
+      "title": "🎯 Estrategista Combinadas: Dupla Estrategista Combinadas",
+      "body": "2 jogos @1.96 · Stake 3.00€ · ⚡ Média · Conf. 78%",
+      "badge": "🩺 Pré-jogo"
+    },
     {
       "id": "set_sim_valor_1798822995808_2zle_GREEN",
       "type": "settled",
@@ -168,38 +200,6 @@
       "title": "🌙 Retrospetiva (2027-01-01): 1G/1R (+0.13€)",
       "body": "Banca combinada 415.61€ · Revisão: 3✅ 0🔧 0🚫",
       "badge": "🌙 Retrospetiva"
-    },
-    {
-      "id": "gold_new_gold_ouro_2027-01-01",
-      "type": "gold",
-      "at": 1798777109736,
-      "title": "👑 Aposta de Ouro (2027-01-01)",
-      "body": "Dupla Hipótese Empate ou Marseille (X2) (Brest - Marseille · Ligue 1 - France) @1.55 · 🕒 Amanhã 16:00 · Prob. 73.9% · Fund. 90/100 · 4 agentes",
-      "badge": "👑 Aposta Ouro"
-    },
-    {
-      "id": "gold_new_gold_dob_2027-01-01",
-      "type": "gold",
-      "at": 1798777109736,
-      "title": "⚡ Dobradinha de Ouro @2.25 (2027-01-01)",
-      "body": "• Dupla Hipótese Empate ou Marseille (X2) (Brest - Marseille) @1.55 | • Mais de 8.5 cantos (AS Monaco - Nice) @1.45 · Prob. 57.8% · Fund. 77/100",
-      "badge": "⚡ Dobradinha"
-    },
-    {
-      "id": "gold_new_gold_euro_2027-01-01",
-      "type": "gold",
-      "at": 1798777109736,
-      "title": "🎰 Euromilhões Prognostik @315.57 (2027-01-01)",
-      "body": "• Cardiff City +1.5 golos (Southampton - Cardiff City) @3.37 | • Nice +1.5 golos (AS Monaco - Nice) @3.52 | • Vencedor Marseille (Brest - Marseille) @2.65 | • Vencedor Nottingham Forest (Nottingham Forest - Fulham) @1.99 | • Vencedor Cagliari (Cagliari - Genoa) @2.85 | • Vencedor Lorient (Lorient - Auxerre) @1.77 · 2€ → 631.14€ · Prob. 1.65% · Fund. 79/100",
-      "badge": "🎰 Euromilhões"
-    },
-    {
-      "id": "batch_conservador_2027-01-01_sim_conservador_1798777089536_rylh",
-      "type": "conviction",
-      "at": 1798777109736,
-      "title": "🛡️ O Conservador — Previsões de Hoje (2 · por convicção & confiança)",
-      "body": "• DNB West Ham United (Bristol City - West Ham United · Hoje 15:00) @1.31 · Stake 4.50€ · 🔥 Alta · Conf. 91%\n• Mais de 8.5 cantos (Millwall - Wolverhampton Wanderers · Hoje 12:30) @1.46 · Stake 4.00€ · ⚡ Média · Conf. 65%",
-      "badge": "🔥 Alta convicção"
     }
   ]
 }

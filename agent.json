@@ -10,14 +10,14 @@
     "greens": 20,
     "reds": 20,
     "voids": 1,
-    "pending": 1,
+    "pending": 5,
     "staked": 305.34,
     "pnl": -3.38,
     "roi": -0.0111,
     "winRate": 0.5,
-    "clvAvg": 0.0019,
-    "clvCount": 39,
-    "clvBeatRate": 0.1026
+    "clvAvg": 0.0018,
+    "clvCount": 42,
+    "clvBeatRate": 0.0952
   },
   "strategy": {
     "minProb": 0.38,
@@ -42,7 +42,7 @@
       "F|btts|dog": 0.95,
       "F|dnb|dog": 0.95,
       "F|h2h|fav": 0.95,
-      "B|totals|mid": 0.584,
+      "B|totals|mid": 0.473,
       "F|cards|dog": 0.99,
       "F|dc|dog": 0.94,
       "F|totals|dog": 1.04,
@@ -61,48 +61,50 @@
       "w": 6,
       "pnl": -14.18
     },
-    "totalUpdates": 38,
-    "lastLearnedAt": 1798870692789
+    "totalUpdates": 39,
+    "lastLearnedAt": 1798903265514
   },
   "brain": {
     "pillarWeights": {
-      "form": 1.013,
-      "off": 1.139,
-      "def": 1.013,
-      "home": 1.057,
-      "inj": 1.053,
-      "h2hRest": 1.199
+      "form": 1.01,
+      "off": 1.222,
+      "def": 1.077,
+      "home": 1.132,
+      "inj": 1.138,
+      "h2hRest": 1.192
     },
     "leagueWeights": {
       "Basketball Euroleague": 0.971,
       "NBA": 0.751,
       "Championship": 0.949,
       "Belgium First Div": 0.91,
-      "EPL": 0.841,
+      "EPL": 0.858,
       "Primeira Liga - Portugal": 0.925,
-      "WTA Qual. · Auckland": 1.001
+      "WTA Qual. · Auckland": 1.001,
+      "Serie A - Italy": 1.005,
+      "La Liga - Spain": 1.008
     },
     "marketWeights": {
       "B|h2h": 0.827,
       "B|totals": 0.794,
-      "F|h2h": 0.883,
+      "F|h2h": 0.885,
       "F|dnb": 0.908,
-      "F|dc": 0.932,
-      "F|totals": 0.98,
+      "F|dc": 0.915,
+      "F|totals": 0.979,
       "B|spreads": 1.029,
-      "F|btts": 0.996,
-      "F|team_totals": 1.009,
+      "F|btts": 1.026,
+      "F|team_totals": 1.028,
       "F|cards": 0.994,
       "F|corners": 0.962,
       "T|h2h": 1.001
     },
-    "brierModel": 149.2086,
-    "brierMarket": 147.909343,
-    "logLossModel": 423.875434,
-    "logLossMarket": 421.011894,
-    "evalCount": 658,
+    "brierModel": 155.628111,
+    "brierMarket": 154.334269,
+    "logLossModel": 442.8818,
+    "logLossMarket": 440.01304,
+    "evalCount": 692,
     "ownEvalCount": 40,
-    "shadowEvalCount": 618,
+    "shadowEvalCount": 652,
     "episodicMemory": [
       {
         "date": "2027-01-02",
@@ -853,7 +855,41 @@
       "own:sim_valor_1798822995808_2zle",
       "sh:1ab2241c43e97bc22420e000a1521e9e:spreads:home:8.5",
       "sh:1ab2241c43e97bc22420e000a1521e9e:h2h:away:",
-      "sh:73848306120bddb1683f27c1ce84357a:h2h:home:"
+      "sh:73848306120bddb1683f27c1ce84357a:h2h:home:",
+      "sh:af77ba575e7ab544baf7f063b89d1d3c:team_totals:away_over:1.5",
+      "sh:af77ba575e7ab544baf7f063b89d1d3c:team_totals:home_over:1.5",
+      "sh:af77ba575e7ab544baf7f063b89d1d3c:btts:yes:",
+      "sh:af77ba575e7ab544baf7f063b89d1d3c:dnb:away:",
+      "sh:af77ba575e7ab544baf7f063b89d1d3c:dnb:home:",
+      "sh:af77ba575e7ab544baf7f063b89d1d3c:dc:dcx2:",
+      "sh:af77ba575e7ab544baf7f063b89d1d3c:dc:dc1x:",
+      "sh:af77ba575e7ab544baf7f063b89d1d3c:totals:under:2.5",
+      "sh:af77ba575e7ab544baf7f063b89d1d3c:totals:over:2.5",
+      "sh:af77ba575e7ab544baf7f063b89d1d3c:h2h:draw:",
+      "sh:af77ba575e7ab544baf7f063b89d1d3c:h2h:away:",
+      "sh:af77ba575e7ab544baf7f063b89d1d3c:h2h:home:",
+      "sh:ff08e916069f446df13d7d0f27d89022:team_totals:away_over:1.5",
+      "sh:ff08e916069f446df13d7d0f27d89022:btts:yes:",
+      "sh:ff08e916069f446df13d7d0f27d89022:dnb:away:",
+      "sh:ff08e916069f446df13d7d0f27d89022:dnb:home:",
+      "sh:ff08e916069f446df13d7d0f27d89022:dc:dcx2:",
+      "sh:ff08e916069f446df13d7d0f27d89022:dc:dc1x:",
+      "sh:ff08e916069f446df13d7d0f27d89022:totals:under:2.5",
+      "sh:ff08e916069f446df13d7d0f27d89022:totals:over:2.5",
+      "sh:ff08e916069f446df13d7d0f27d89022:h2h:draw:",
+      "sh:ff08e916069f446df13d7d0f27d89022:h2h:home:",
+      "sh:ff08e916069f446df13d7d0f27d89022:h2h:away:",
+      "sh:463e4b62d1ce56e5db8c960ad4543782:team_totals:home_over:1.5",
+      "sh:463e4b62d1ce56e5db8c960ad4543782:btts:yes:",
+      "sh:463e4b62d1ce56e5db8c960ad4543782:dnb:away:",
+      "sh:463e4b62d1ce56e5db8c960ad4543782:dnb:home:",
+      "sh:463e4b62d1ce56e5db8c960ad4543782:dc:dcx2:",
+      "sh:463e4b62d1ce56e5db8c960ad4543782:dc:dc1x:",
+      "sh:463e4b62d1ce56e5db8c960ad4543782:totals:under:3.5",
+      "sh:463e4b62d1ce56e5db8c960ad4543782:totals:over:3.5",
+      "sh:463e4b62d1ce56e5db8c960ad4543782:h2h:draw:",
+      "sh:463e4b62d1ce56e5db8c960ad4543782:h2h:away:",
+      "sh:463e4b62d1ce56e5db8c960ad4543782:h2h:home:"
     ]
   },
   "bankHistory": [
@@ -927,7 +963,7 @@
   "journal": [
     {
       "date": "2027-01-02",
-      "at": 1798870692827,
+      "at": 1798903270888,
       "settled": 4,
       "greens": 2,
       "reds": 2,
@@ -936,22 +972,22 @@
       "bank": 96.62,
       "lessons": [
         "Calibração: 20G vs 22.0 esperados em 40 apostas (equilibrado).",
-        "Brier IA 0.227 vs Mercado 0.225 (40 próprias + 618 observadas).",
-        "CLV médio: +0.2% em 39 apostas (10% acima do fecho).",
+        "Brier IA 0.225 vs Mercado 0.223 (40 próprias + 652 observadas).",
+        "CLV médio: +0.2% em 42 apostas (10% acima do fecho).",
         "Drawdown de 24.8%: stake reduzida para proteger banca.",
         "1 resolvidas agora: 1G / 0R (+5.64€).",
         "Drawdown de 29.2%: stake reduzida para proteger banca.",
         "3 resolvidas agora: 1G / 2R (-5.36€)."
       ],
       "changes": [
+        "Basquetebol · Totais · odds 1.50–2.15: ajuste ROI (-63.4% em 4j) → peso 0.47",
+        "🧠 Gradiente IA: +0 aposta(s) própria(s) e +34 observada(s) (shadow)",
+        "Basquetebol · Totais · odds 1.50–2.15: ajuste ROI (-63.4% em 4j) → peso 0.53",
         "Basquetebol · Totais · odds 1.50–2.15: ajuste ROI (-63.4% em 4j) → peso 0.58",
         "🧠 Gradiente IA: +1 aposta(s) própria(s) e +3 observada(s) (shadow)",
         "Basquetebol · Totais · odds 1.50–2.15: ajuste ROI (-63.4% em 4j) → peso 0.65",
         "Basquetebol · Totais · odds 1.50–2.15: ajuste ROI (-63.4% em 4j) → peso 0.72",
-        "Basquetebol · Totais · odds 1.50–2.15: peso 0.94 → 0.89 ↓ (RED)",
-        "Basquetebol · Handicap/Spread · odds 1.50–2.15: peso 1.55 → 1.50 ↓ (RED)",
-        "🧠 Gradiente IA: +3 aposta(s) própria(s) e +8 observada(s) (shadow)",
-        "Basquetebol · Handicap/Spread · odds 1.50–2.15: ajuste ROI (+55.9% em 7j) → peso 1.55"
+        "Basquetebol · Totais · odds 1.50–2.15: peso 0.94 → 0.89 ↓ (RED)"
       ]
     },
     {

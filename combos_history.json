@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798870692831,
+  "updatedAt": 1798903270893,
   "days": [
     {
       "date": "2027-01-02",
@@ -1512,9 +1512,9 @@
           "pModel": 0.0698,
           "ev": 0.4379,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -10,
+          "status": "RED",
+          "settledAt": 1798903265509,
           "legs": [
             {
               "key": "c44277ff0597923c6275930c59af3302:h2h:home:",
@@ -1551,8 +1551,8 @@
               "label": "Menos de 2.5 golos",
               "odd": 2.6,
               "pModel": 0.431,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "4 - 2"
             },
             {
               "key": "b8be5d6fc3274b3e4ab7f0d8b405a186:h2h:away:",
@@ -1841,8 +1841,8 @@
               "label": "Vencedor Zuzanna Pawlikowska",
               "odd": 1.08,
               "pModel": 0.8741,
-              "status": "PENDING",
-              "score": null
+              "status": "VOID",
+              "score": "Sem resultado oficial"
             },
             {
               "key": "fc024ad509a94c943ee4a8f95afbd47a:h2h:home:",
@@ -1993,9 +1993,9 @@
           "pModel": 0.1051,
           "ev": 0.7909,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -10,
+          "status": "RED",
+          "settledAt": 1798903265509,
           "legs": [
             {
               "key": "bcbe960e6a5b39536305f784e72be6c9:totals:under:2.5",
@@ -2051,8 +2051,8 @@
               "label": "Menos de 2.5 golos",
               "odd": 2.6,
               "pModel": 0.4602,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "4 - 2"
             }
           ]
         }
@@ -2525,9 +2525,9 @@
           "pModel": 0.0764,
           "ev": 0.8856,
           "stake": 10,
-          "pnl": 0,
-          "status": "PENDING",
-          "settledAt": null,
+          "pnl": -10,
+          "status": "RED",
+          "settledAt": 1798903265509,
           "legs": [
             {
               "key": "efabfbb5bd7d70d3ca419c19f0080f97:totals:under:2.5",
@@ -2564,8 +2564,8 @@
               "label": "Menos de 2.5 golos",
               "odd": 2.23,
               "pModel": 0.5251,
-              "status": "PENDING",
-              "score": null
+              "status": "RED",
+              "score": "1 - 2"
             },
             {
               "key": "f75d58e41afc77de7f5e1fbf892a579d:totals:under:2.5",
