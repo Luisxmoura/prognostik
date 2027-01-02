@@ -5,16 +5,16 @@
   "color": "#10b981",
   "role": "Especialista em +EV, CLV, Steam Moves e mercados alternativos (Cantos, Cartões, BTTS, Remates).",
   "bankStart": 100,
-  "bankCurrent": 90.98,
+  "bankCurrent": 96.62,
   "stats": {
-    "greens": 19,
+    "greens": 20,
     "reds": 20,
     "voids": 1,
-    "pending": 2,
-    "staked": 299.34,
-    "pnl": -9.02,
-    "roi": -0.0301,
-    "winRate": 0.4872,
+    "pending": 1,
+    "staked": 305.34,
+    "pnl": -3.38,
+    "roi": -0.0111,
+    "winRate": 0.5,
     "clvAvg": 0.0019,
     "clvCount": 39,
     "clvBeatRate": 0.1026
@@ -42,7 +42,7 @@
       "F|btts|dog": 0.95,
       "F|dnb|dog": 0.95,
       "F|h2h|fav": 0.95,
-      "B|totals|mid": 0.721,
+      "B|totals|mid": 0.584,
       "F|cards|dog": 0.99,
       "F|dc|dog": 0.94,
       "F|totals|dog": 1.04,
@@ -52,30 +52,30 @@
   },
   "learning": {
     "highFund": {
-      "n": 25,
-      "w": 13,
-      "pnl": 5.16
+      "n": 26,
+      "w": 14,
+      "pnl": 10.8
     },
     "lowFund": {
       "n": 14,
       "w": 6,
       "pnl": -14.18
     },
-    "totalUpdates": 37,
-    "lastLearnedAt": 1798861869424
+    "totalUpdates": 38,
+    "lastLearnedAt": 1798870692789
   },
   "brain": {
     "pillarWeights": {
-      "form": 0.936,
-      "off": 1.138,
-      "def": 0.974,
-      "home": 1.026,
-      "inj": 0.994,
-      "h2hRest": 1.201
+      "form": 1.013,
+      "off": 1.139,
+      "def": 1.013,
+      "home": 1.057,
+      "inj": 1.053,
+      "h2hRest": 1.199
     },
     "leagueWeights": {
       "Basketball Euroleague": 0.971,
-      "NBA": 0.734,
+      "NBA": 0.751,
       "Championship": 0.949,
       "Belgium First Div": 0.91,
       "EPL": 0.841,
@@ -83,27 +83,36 @@
       "WTA Qual. · Auckland": 1.001
     },
     "marketWeights": {
-      "B|h2h": 0.839,
+      "B|h2h": 0.827,
       "B|totals": 0.794,
       "F|h2h": 0.883,
       "F|dnb": 0.908,
       "F|dc": 0.932,
       "F|totals": 0.98,
-      "B|spreads": 1.008,
+      "B|spreads": 1.029,
       "F|btts": 0.996,
       "F|team_totals": 1.009,
       "F|cards": 0.994,
       "F|corners": 0.962,
       "T|h2h": 1.001
     },
-    "brierModel": 148.005337,
-    "brierMarket": 146.620759,
-    "logLossModel": 420.427675,
-    "logLossMarket": 417.401803,
-    "evalCount": 654,
-    "ownEvalCount": 39,
-    "shadowEvalCount": 615,
+    "brierModel": 149.2086,
+    "brierMarket": 147.909343,
+    "logLossModel": 423.875434,
+    "logLossMarket": 421.011894,
+    "evalCount": 658,
+    "ownEvalCount": 40,
+    "shadowEvalCount": 618,
     "episodicMemory": [
+      {
+        "date": "2027-01-02",
+        "status": "GREEN",
+        "league": "NBA",
+        "market": "Handicap/Spread",
+        "match": "Utah Jazz - Boston Celtics",
+        "odd": 1.94,
+        "lesson": "Padrão validado em NBA (Handicap/Spread): acerto com Fund. 92 (Forma U5: DVDVD vs VVVVV · FG%/3P%: 46.3%/35.4% vs 45.6%/37.8%)."
+      },
       {
         "date": "2027-01-02",
         "status": "RED",
@@ -184,15 +193,6 @@
         "match": "Crystal Palace - Arsenal",
         "odd": 1.48,
         "lesson": "Atenção em EPL (Vencedor): falhou com prob. 80% (Remates à baliza: 4.3 vs 5.7/j · Fator casa/fora: 2-0-5 vs 4-3-1)."
-      },
-      {
-        "date": "2026-12-27",
-        "status": "RED",
-        "league": "EPL",
-        "market": "Empate Anula",
-        "match": "Manchester United - Nottingham Forest",
-        "odd": 2.75,
-        "lesson": "Atenção em EPL (Empate Anula): falhou com prob. 56% (Forma U5: DDEVD vs VEEEV · Remates à baliza: 6.3 vs 4/j)."
       }
     ],
     "trainedIds": [
@@ -849,7 +849,11 @@
       "sh:fd7f1e2627194d4c3aac56e52b2313f2:h2h:away:",
       "sh:fd7f1e2627194d4c3aac56e52b2313f2:h2h:home:",
       "sh:6aaf2faa33b42f9639075b084d480ddb:totals:over:217.5",
-      "sh:6aaf2faa33b42f9639075b084d480ddb:h2h:away:"
+      "sh:6aaf2faa33b42f9639075b084d480ddb:h2h:away:",
+      "own:sim_valor_1798822995808_2zle",
+      "sh:1ab2241c43e97bc22420e000a1521e9e:spreads:home:8.5",
+      "sh:1ab2241c43e97bc22420e000a1521e9e:h2h:away:",
+      "sh:73848306120bddb1683f27c1ce84357a:h2h:home:"
     ]
   },
   "bankHistory": [
@@ -915,35 +919,39 @@
     },
     {
       "date": "2027-01-02",
-      "bank": 90.98,
-      "greens": 19,
+      "bank": 96.62,
+      "greens": 20,
       "reds": 20
     }
   ],
   "journal": [
     {
       "date": "2027-01-02",
-      "at": 1798861869453,
-      "settled": 3,
-      "greens": 1,
+      "at": 1798870692827,
+      "settled": 4,
+      "greens": 2,
       "reds": 2,
       "voids": 0,
-      "pnl": -5.36,
-      "bank": 90.98,
+      "pnl": 0.28,
+      "bank": 96.62,
       "lessons": [
-        "Calibração: 19G vs 21.3 esperados em 39 apostas (equilibrado).",
-        "Brier IA 0.226 vs Mercado 0.224 (39 próprias + 615 observadas).",
+        "Calibração: 20G vs 22.0 esperados em 40 apostas (equilibrado).",
+        "Brier IA 0.227 vs Mercado 0.225 (40 próprias + 618 observadas).",
         "CLV médio: +0.2% em 39 apostas (10% acima do fecho).",
+        "Drawdown de 24.8%: stake reduzida para proteger banca.",
+        "1 resolvidas agora: 1G / 0R (+5.64€).",
         "Drawdown de 29.2%: stake reduzida para proteger banca.",
         "3 resolvidas agora: 1G / 2R (-5.36€)."
       ],
       "changes": [
+        "Basquetebol · Totais · odds 1.50–2.15: ajuste ROI (-63.4% em 4j) → peso 0.58",
+        "🧠 Gradiente IA: +1 aposta(s) própria(s) e +3 observada(s) (shadow)",
+        "Basquetebol · Totais · odds 1.50–2.15: ajuste ROI (-63.4% em 4j) → peso 0.65",
         "Basquetebol · Totais · odds 1.50–2.15: ajuste ROI (-63.4% em 4j) → peso 0.72",
         "Basquetebol · Totais · odds 1.50–2.15: peso 0.94 → 0.89 ↓ (RED)",
         "Basquetebol · Handicap/Spread · odds 1.50–2.15: peso 1.55 → 1.50 ↓ (RED)",
         "🧠 Gradiente IA: +3 aposta(s) própria(s) e +8 observada(s) (shadow)",
-        "Basquetebol · Handicap/Spread · odds 1.50–2.15: ajuste ROI (+55.9% em 7j) → peso 1.55",
-        "Basquetebol · Totais · odds 1.50–2.15: ajuste ROI (-63.4% em 4j) → peso 0.80"
+        "Basquetebol · Handicap/Spread · odds 1.50–2.15: ajuste ROI (+55.9% em 7j) → peso 1.55"
       ]
     },
     {

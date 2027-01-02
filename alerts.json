@@ -1,6 +1,14 @@
 {
-  "updatedAt": 1798861869504,
+  "updatedAt": 1798870692852,
   "alerts": [
+    {
+      "id": "set_sim_valor_1798822995808_2zle_GREEN",
+      "type": "settled",
+      "at": 1798870692851,
+      "title": "🟢 GREEN (+5.64€) — 💎 Caçador de Valor",
+      "body": "Boston Celtics -8.5 (Utah Jazz - Boston Celtics) · 🏁 107 - 121 · Banca 96.62€",
+      "badge": "🟢 GREEN"
+    },
     {
       "id": "eod_retro_2027-01-02",
       "type": "retrospective",
@@ -192,14 +200,6 @@
       "title": "🛡️ O Conservador — Previsões de Hoje (2 · por convicção & confiança)",
       "body": "• DNB West Ham United (Bristol City - West Ham United · Hoje 15:00) @1.31 · Stake 4.50€ · 🔥 Alta · Conf. 91%\n• Mais de 8.5 cantos (Millwall - Wolverhampton Wanderers · Hoje 12:30) @1.46 · Stake 4.00€ · ⚡ Média · Conf. 65%",
       "badge": "🔥 Alta convicção"
-    },
-    {
-      "id": "conv_tk_combinadas_1798777089536_1",
-      "type": "conviction",
-      "at": 1798777109736,
-      "title": "🎯 Estrategista Combinadas: Dupla Estrategista Combinadas",
-      "body": "2 jogos @1.77 · Stake 2.50€ · 🛡️ Moderada · Conf. 81%",
-      "badge": "🩺 Pré-jogo"
     }
   ]
 }
